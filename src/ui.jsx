@@ -28750,7 +28750,7 @@ function EduSphereScreens() {
     return (
       <div style={{ ...page }}><PageChrome idleWarning={idleWarning} logoutIn={logoutIn} walkthrough={!!(record && record.preview)} /><div className="edu-wrap" style={{ ...wrap }}>
         <button type="button" onClick={() => setScreen('overview')} style={{ background: 'none', border: 'none', color: C.green, fontFamily: FONT, fontSize: 15, cursor: 'pointer', padding: 0 }}>Back to overview</button>
-        <p style={{ color: C.muted, margin: '-22px 0 0', fontSize: 14, textAlign: 'right' }}>Module {mod.order} of {course.modules.length}</p>
+        <p style={{ color: C.muted, margin: '-22px 0 0', fontSize: 14, textAlign: 'right' }}>Module {modulePlace(mod.id).place} of {modulePlace(mod.id).of}</p>
         {/* A title another lesson in the student's assigned courses shares (sharesTitle, pass NR, the screen read's SHOULD CONSIDER 8)
             shows its course under it, as a sentence says it ("Fourth grade history", a band elective's subject first since round one's
             code read, "Technology for grades 9 to 12"): Look back from grade 7's The first Texans opens grade 4's, and the page read "The
@@ -31845,6 +31845,8 @@ function EduSphereScreens() {
         {/* The summary a parent or principal can read without decoding anything: a list, then sentences */}
         {(() => {
           const parts = summaryParts(rep);
+          // A course named by its title stands out from the words around it, as a book's title does (Mikey, pass LE), so its commas read as its own.
+          const marked = (line) => { const here = (parts.titles || []).filter((t) => line.includes(t)); return here.length ? line.split(new RegExp(`(${here.join('|')})`)).map((piece, i) => (here.includes(piece) ? <strong key={i} data-summary-course="" style={{ fontWeight: 600 }}>{wholeHyphens(piece)}</strong> : <React.Fragment key={i}>{wholeHyphens(piece)}</React.Fragment>)) : wholeHyphens(line); };
           return (
             <div style={{ ...card, padding: 0, overflow: 'hidden' }} data-tour="summary">
               <button type="button" className="edu-fold-head" onClick={() => setOpenSummary(!openSummary)} aria-expanded={openSummary}
@@ -31858,7 +31860,7 @@ function EduSphereScreens() {
                   {/* Centered bullets (2026-09-30, pass GW, Mikey): the tinted box stays full width, and the list inside it shrinks to the width of its longest line
                       and sits in the middle, so the bullets line up on the left while the block stays close to the centered sentences above and below. On a
                       phone the list simply grows to the box's width and wraps as before. */}
-                  {parts.items.length > 0 && <div data-summary-list="mastered" style={{ margin: '0 0 10px', padding: '10px 12px', borderRadius: 10, ...(C.mode === 'dark' ? { background: '#AAD8C5', border: '1px solid #AAD8C5', color: '#16201B' } : { background: C.tipBg, border: `1px solid ${C.tipLine}` }) }}><ul style={{ margin: '0 auto', padding: '0 0 0 20px', width: 'fit-content', maxWidth: '100%', boxSizing: 'border-box', textAlign: 'left', listStyleType: 'disc', fontSize: 15, lineHeight: 1.7 }}>{parts.items.map((it) => <li key={it} style={{ display: 'list-item' }}>{wholeHyphens(it)}</li>)}</ul></div>}
+                  {parts.items.length > 0 && <div data-summary-list="mastered" style={{ margin: '0 0 10px', padding: '10px 12px', borderRadius: 10, ...(C.mode === 'dark' ? { background: '#AAD8C5', border: '1px solid #AAD8C5', color: '#16201B' } : { background: C.tipBg, border: `1px solid ${C.tipLine}` }) }}><ul style={{ margin: '0 auto', padding: '0 0 0 20px', width: 'fit-content', maxWidth: '100%', boxSizing: 'border-box', textAlign: 'left', listStyleType: 'disc', fontSize: 15, lineHeight: 1.7 }}>{parts.items.map((it) => <li key={it} style={{ display: 'list-item' }}>{marked(it)}</li>)}</ul></div>}
                   {/* Air between the summary's thoughts (2026-09-29, Mikey): the ground to make up and the practice so far sit together, the reflection
                       line stands alone, the coloring line stands alone, and the tried-but-not-passed list gets its own room below. */}
                   {/* Short faint rules between the summary's thoughts (2026-09-30, pass GY, Mikey): one between the practice lines and the
@@ -31866,7 +31868,7 @@ function EduSphereScreens() {
                   {parts.rest && (() => { const lines = parts.rest.split(/(?<=\.)\s+/).filter(Boolean); const cut = lines.findIndex((l) => /reflection question/i.test(l)); const first = cut < 0 ? lines : lines.slice(0, cut); const second = cut < 0 ? [] : lines.slice(cut); return (
                     <div style={{ margin: 0, fontSize: 16, lineHeight: 1.6, textAlign: 'center' }}>
                       {/* Each line balanced (pass NR, SHOULD CONSIDER 4): "Practice so far: 7 rounds, 2 / passed." left its last word alone. */}
-                      {first.length > 0 && <div>{first.map((line) => <p key={line} style={{ margin: '2px 0', textWrap: 'balance' }}>{wholeHyphens(line)}</p>)}</div>}
+                      {first.length > 0 && <div>{first.map((line) => <p key={line} style={{ margin: '2px 0', textWrap: 'balance' }}>{marked(line)}</p>)}</div>}
                       {first.length > 0 && second.length > 0 && <div aria-hidden="true" data-summary-rule="" style={{ width: 120, height: 1, background: C.line, opacity: 0.7, margin: '14px auto' }} />}
                       {second.length > 0 && <div>{second.map((line) => <p key={line} style={{ margin: '2px 0', textWrap: 'balance' }}>{wholeHyphens(line)}</p>)}</div>}
                     </div>); })()}

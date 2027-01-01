@@ -22,7 +22,7 @@
 // set two people apart there.
 // Run: node tools/look-echoes.mjs     every echo, oldest rows first, for a reader; tests/ledger.test.mjs holds a new row to none
 import { readFileSync } from 'node:fs';
-import { COURSES } from '../src/logic.mjs';
+import { courseParts, COURSES } from '../src/logic.mjs';
 
 // The kinds of person a prompt names, and the group each belongs to (a teacher is left out, since the word says nobody's age; the
 // man of a man bun is a hairstyle, never a second man, since the third read found Dex's dad read as no one).
@@ -76,7 +76,10 @@ const family = (table, text) => { for (const [name, re] of table) if (re.test(te
 // family (null when no skin is written, or when the words name no family) and skinWords, the words that say its skin (null when none).
 export function personReads(artText = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8'), courses = COURSES) {
   const prek = courses.filter((c) => /^PK/.test(c.grade)); const where = new Map();
-  prek.forEach((c, place) => { for (const m of c.modules) where.set(m.id, { course: c.id, place, subject: c.subject, grade: c.grade }); });
+  // A course cut into parts in pass RC is read here as the one course it was: its parts share one place and its first part's subject, so two lessons
+  // that parted are still held to look nothing alike. (Read part by part, pre-K 3's science and its counting would have stopped being compared.)
+  const whole = (c) => courses.find((x) => x.id === courseParts(c.id)[0]) || c; const wholes = [...new Set(prek.map(whole))];
+  prek.forEach((c) => { const w = whole(c); for (const m of c.modules) where.set(m.id, { course: c.id, place: wholes.indexOf(w), subject: w.subject, grade: c.grade }); });
   const out = [];
   for (const line of artText.split('\n')) { const cells = line.split('|').map((x) => x.trim()); if (!/^[SP]\d+$/.test(cells[1] || '') || !where.has(cells[2])) continue;
     const prompt = cells[4] || ''; const hits = []; let m; ROLE.lastIndex = 0;
@@ -102,7 +105,8 @@ export function personReads(artText = readFileSync(new URL('../docs/ART-REQUESTS
 // The looks read, as before the third read.
 export const personLooks = (artText, courses) => personReads(artText, courses).filter((x) => x.read);
 // Two looks a child could meet near together (EARMARKS A97, pass NF): in the same course, the course one place before it in COURSES, or the
-// course of the same subject in the other pre-K grade (Listen and point and First Sounds and Letters, Very first steps and First Steps).
+// course of the same subject in the other pre-K grade (Listen and point and First Sounds and Letters, Very first steps and First Steps). Since
+// pass RC each of those four is several smaller courses, and the place and the subject here are still the four's (personReads, above).
 export const coursesNear = (a, b) => Math.abs(a.place - b.place) <= 1 || (a.subject === b.subject && a.grade !== b.grade);
 // The reading through pass NE, the same course or the one place before it in COURSES, which the ledger test's older checks keep, since their
 // waiting counts and named pairs were taken by it (the wide reading's own check holds a new row to none and counts the older pairs only it finds).

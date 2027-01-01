@@ -2644,6 +2644,13 @@ export const COURSES = [
 // Every module from every course, in one flat list, each stamped with its courseId.
 export const MODULES = COURSES.flatMap((c) => c.modules.map((m) => ({ ...m, courseId: c.id })));
 
+// Where a lesson stands in its course, for the line at the top of a lesson, "Module 3 of 14". Its order number is not that since pass RC: a course cut from
+// a longer one keeps its lessons' old numbers, and the page would have said Module 45 of 14.
+export function modulePlace(moduleId) {
+  const mod = MODULES.find((m) => m.id === moduleId); if (!mod) return null;
+  const inOrder = [...getCourse(mod.courseId).modules].sort((a, b) => a.order - b.order);
+  return { place: inOrder.findIndex((m) => m.id === moduleId) + 1, of: inOrder.length };
+}
 export function getCourse(courseId) { return COURSES.find((c) => c.id === courseId) || null; }
 
 // A pre-reader course is one where the student cannot yet read. Everything on screen has
@@ -3147,7 +3154,7 @@ export const GAMES = [
   { id: 'sense-psychology-k', kind: 'sense', title: 'Which Sense', sense: 'things', young: true, minGrade: 'K', after: 'my-brain-and-senses' },   // psychology K to 2 (pass GP): each thing belongs to one sense
   { id: 'turn-speech-k', kind: 'turn', title: 'Whose Turn Next', turn: 'friends', young: true, minGrade: 'K', after: 'my-turn-and-kind-words' },   // speech K to 2 (pass GT): the circle is the rule
   { id: 'spot-arts-k', kind: 'spot', title: 'Spot It', spot: 'scenes', young: true, minGrade: 'K', after: 'lines-shapes-and-colors' },   // art and music K to 2 (pass GE): find the line, shape or color a voice asks for   // economics K to 2 (pass FV): count out the exact price   // computer science K to 2 (pass FS): the child programs the robot
-  { id: 'pairs-first-steps', kind: 'pairs', title: 'Look Closely', pairs: 3, pics: 'first-steps', young: true, after: ['match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'bigger-and-smaller'] },   // First Steps (pass ML): matching is the rule, dealt from its own lessons' pictures
+  { id: 'pairs-first-steps', kind: 'pairs', title: 'Look Closely', pairs: 3, pics: 'first-steps', young: true, after: ['bigger-and-smaller', 'reading-a-picture-graph'] },   // Numbers, sizes and time since pass RC (First Steps', pass ML): matching is the rule, dealt from its own lessons' pictures
   { id: 'dots-boat', kind: 'dots', title: 'Boat', shape: 'boat' },
   { id: 'pairs-more', kind: 'pairs', title: 'More Pairs', pairs: 4 },
   { id: 'sort-color', kind: 'sort', title: 'Red and Blue', by: 'color', after: 'red-and-blue' },
@@ -3163,7 +3170,7 @@ export const GAMES = [
   { id: 'walk-tech-1', kind: 'walk', title: 'Walk It Again', walk: 'again', young: true, minGrade: '1', after: 'steps-that-come-back' },
   { id: 'pairs-health-1', kind: 'pairs', title: 'Healthy Pairs', pairs: 4, pics: 'healthy', young: true, minGrade: '1' },   // My body, my feelings, my choices (pass QX, engineer YK): a golf ball and a tennis ball are not a pair
   { id: 'spot-arts-1', kind: 'spot', title: 'Spot the Design', spot: 'design', young: true, minGrade: '1', after: 'look-and-find' },   // Making art on purpose (pass QX, engineer YJ): find the big one, the small one and the one with a color of its own
-  { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1', after: ['symbols-of-our-country', 'america-the-beautiful', 'the-lone-star'] },   // Stories of Texas and America (pass QW, engineer XL): the Texas flag and the flag of Chile are not a pair
+  { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1', after: ['the-comanche', 'the-bluebonnet-legend', 'the-lone-star'] },   // Stories of Texas since pass RC (pass QW, engineer XL): the Texas flag and the flag of Chile are not a pair
   { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K', after: 'who-and-where-k' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
   { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
   { id: 'jump-sums', kind: 'jump', title: 'Frog Jumps: Sums', jump: 'sums', young: true, minGrade: '1', after: 'adding-to-20' },
@@ -4745,7 +4752,9 @@ export function insidePolygon(points, x, y) {
 // random numbers (makeRng), the same board for the same round on every device; the rules test deals hundreds of them.
 export const PAIR_PICS = {
   'first-steps': {
-    pics: ['pic:whale', 'pic:fish', 'pic:turtle', 'pic:frog', 'pic:duck', 'pic:bear', 'pic:fox', 'pic:rabbit', 'pic:cat', 'pic:snail', 'pic:owl', 'pic:bee', 'shape:triangle', 'shape:circle', 'solid:cube', 'solid:sphere', 'solid:cone', 'solid:cylinder'],
+    // The pictures of Bigger and smaller, and the fish of Reading a picture graph. The turtle, the frog and the four solids left in pass RC, since the
+    // lessons that draw them stayed in Shapes, patterns and matching when this game went to Numbers, sizes and time.
+    pics: ['pic:whale', 'pic:fish', 'pic:duck', 'pic:bear', 'pic:fox', 'pic:rabbit', 'pic:cat', 'pic:snail', 'pic:owl', 'pic:bee', 'shape:triangle', 'shape:circle'],
     almost: [['pic:fox', 'pic:cat'], ['pic:whale', 'pic:fish']],
   },
   // Little Word Pairs (pass QU, engineer C), the game of Say It, Draw It, Write It: the pictures of Little words, big jobs. Two pictures of every board
@@ -4760,11 +4769,12 @@ export const PAIR_PICS = {
     pics: ['civic:hth.golf', 'civic:hth.tennis', 'civic:hth.slow', 'civic:hth.fast', 'civic:hth.cuke', 'civic:hth.celery', 'civic:hth.shoes', 'civic:hth.helmet', 'civic:hth.vest', 'civic:hth.mittens'],
     almost: [['civic:hth.golf', 'civic:hth.tennis'], ['civic:hth.slow', 'civic:hth.fast'], ['civic:hth.cuke', 'civic:hth.celery']],
   },
-  // Symbol Pairs (pass QW, engineer XL), the game of Stories of Texas and America: pictures its lessons' lines draw. Each board holds two that are easy to
-  // mix up: two flags with one star, two flags of red, white and blue, or two big views of the land.
+  // Symbol Pairs (pass QW, engineer XL), the game of Stories of Texas since pass RC: pictures its lessons' lines draw. Each board holds two that are easy to
+  // mix up: two flags with one star, or two flags of red, white and blue. The bell, the statue, the eagle and the song's four views stayed behind with
+  // their lessons in Stories of America; the bluebonnet, the doll, the tipi and the Comanche family's animals took their place.
   symbols: {
-    pics: ['civic:sym.bell', 'civic:sym.statue', 'civic:sym.eagle', 'civic:one.tx', 'civic:one.us', 'civic:one.cl', 'civic:song.grain', 'civic:song.mountains', 'civic:song.sea', 'civic:song.skies'],
-    almost: [['civic:one.tx', 'civic:one.cl'], ['civic:one.us', 'civic:one.tx'], ['civic:song.grain', 'civic:song.sea']],
+    pics: ['civic:one.tx', 'civic:one.us', 'civic:one.cl', 'civic:leg.flower', 'civic:leg.doll', 'civic:leg.blue', 'civic:plains.tipi', 'civic:plains.horse', 'civic:plains.dog', 'civic:plains.herd'],
+    almost: [['civic:one.tx', 'civic:one.cl'], ['civic:one.us', 'civic:one.tx']],
   },
   // Long Ago Pairs (pass QX, engineer YA), the game of Stories from long ago: pictures its lessons' lines draw. Two of every board are easy to mix up: a longhouse and
   // a house of clay, a pot and the same pot black from the fire, or a hide and a shoe made of hide.
@@ -6101,8 +6111,11 @@ export function greenredRounds(round) {
 // unless it is tied to a course that needs a parent's consent (the human sexuality elective), because those questions
 // must never reach a student who was not assigned that course.
 // -----------------------------------------------------------------------------------------------------------------
+// The courses a question was written for. A course cut into parts in pass RC is named here by its old id, and the question was written for its lessons
+// wherever they stand now, so it belongs to every part (courseParts); the questions themselves keep the id they had.
+export function wonderCourseIds(w) { return [...new Set((w.courseIds || []).flatMap((id) => courseParts(id)))]; }
 export function wonderAllowed(w, courseId, stage) {
-  if (w.courseIds.includes(courseId)) return true;
+  if (wonderCourseIds(w).includes(courseId)) return true;
   if ((w.stage || 'early') !== stage) return false;
   return !w.courseIds.some((id) => { const c = getCourse(id); return !!(c && c.consent); });
 }
@@ -6583,10 +6596,13 @@ export function coloringUnlocked(events) {
 }
 // The courses of one subject, one after another as a child meets them (pass QV, joiner JV5): grade by grade, and inside a grade in the order the
 // screens list them, but the second half of a course that became two (COURSE_SPLITS, below) comes right after its first. So grade 1's math runs
-// Numbers to 120, Adding and subtracting to 20, and then Shapes, measuring and graphs.
+// Numbers to 120, Adding and subtracting to 20, and then Shapes, measuring and graphs. Since pass RC a part can belong to another subject (pre-K 3's
+// science came out of its math course), and such a part stands on its own subject's path; and a part that was cut again brings its own parts after it.
+const splitWithin = (s) => getCourse(s.from).subject === getCourse(s.to).subject;
 export function subjectPath(subject) {
-  const second = (c) => COURSE_SPLITS.some((s) => s.to === c.id);
-  return COURSES.filter((c) => c.subject === subject && !second(c)).sort(byGradeOrder).flatMap((c) => [c, ...COURSE_SPLITS.filter((s) => s.from === c.id).map((s) => getCourse(s.to))]);
+  const second = (c) => COURSE_SPLITS.some((s) => s.to === c.id && splitWithin(s));
+  const withParts = (c) => [c, ...COURSE_SPLITS.filter((s) => s.from === c.id && splitWithin(s)).flatMap((s) => withParts(getCourse(s.to)))];
+  return COURSES.filter((c) => c.subject === subject && !second(c)).sort(byGradeOrder).flatMap(withParts);
 }
 // In plain terms: finishing a course opens its next one, once, and passing its lessons again opens nothing more. The next one is the course after it on
 // its subject's path: first a course of the same grade the child does not have yet, else the first course of the next grade up. If that one is on
@@ -6600,6 +6616,14 @@ export function subjectPath(subject) {
 // from the ones on now, reading-1 opened Stories and Books, and then Writing after the next round and grade 2 after the one after, since the course just
 // opened was already on. A course finished in a round that opened nothing (a quick check, or an educator's mark on a piece of writing) opens its next one
 // at the next round, unless the child is in a higher grade of that subject by then.
+// Since pass RC (Mikey's answer to Q172), where one long course was cut into parts (COURSE_SPLITS' whole rows, courseParts):
+//   - The parts of one subject count as one course for what opens next: nothing past them opens until the last is finished, as nothing did while they
+//     were one. Finishing one part opens the next part, where the child does not have it.
+//   - From pre-K, the next grade's parts in the subject open together, as they did when they were one: finishing pre-K 4 math opens Counting to 100 and
+//     Shapes, measuring and sorting. And a pre-K finish never opens an elective, so a child who finishes pre-K 4's art is not given kindergarten's.
+//   - A pre-K part that was whole before the cut opens nothing at the child's next round, or a kindergartner who finished pre-K long ago would find four
+//     more courses switched on at once. It opens its next one when another part of its old course is finished, so a child who was halfway loses nothing.
+// Every other path opens exactly as it did.
 export function coursesToUnlock(events) {
   const enabled = enabledCourseIds(events); const grade = (c) => GRADES.indexOf(c.grade);
   const done = deriveProgress(events).passedIds; // a pass is enough to unlock the next course; the star is separate
@@ -6610,9 +6634,14 @@ export function coursesToUnlock(events) {
   const whenFinished = (id) => { let low = 0; let high = events.length; while (high - low > 1) { const mid = (low + high) >> 1; if (finished(id, deriveProgress(events.slice(0, mid)).passedIds)) high = mid; else low = mid; }
     const then = events.slice(0, high); return then.some((e) => e.type === 'courses_enabled') ? enabledCourseIds(then) : enabled; };
   const half = (s) => (enabled.includes(s.from) && !enabled.includes(s.to) && !courseTurnedOff(events, s.to)) || [s.from, s.to].some((x) => enabled.includes(x) && !finished(x));
+  const isPreK = (c) => c.grade.startsWith('PK');
+  // Whether a finished course was finished by a round of practice, which opened what it opens there and then.
+  const byRound = (id) => { let low = 0; let high = events.length; while (high - low > 1) { const mid = (low + high) >> 1; if (finished(id, deriveProgress(events.slice(0, mid)).passedIds)) high = mid; else low = mid; } return events[high - 1].type === 'attempt_completed'; };
   const out = [];
   for (const id of enabled) {
     if (!finished(id)) continue;
+    const parts = courseParts(id);
+    if (parts.length > 1 && isPreK(getCourse(id)) && !justFinished(id) && !parts.some((x) => enabled.includes(x) && finished(x) && justFinished(x)) && byRound(id)) continue;
     const c = getCourse(id); const after = subjectPath(c.subject); const rest = after.slice(after.indexOf(c) + 1);
     // A course that needs a parent's consent never opens by itself: only an educator, at its consent box, can assign it (pass QT; until
     // then finishing grade 4's Health opened the human sexuality course for grades 6 to 8).
@@ -6622,8 +6651,10 @@ export function coursesToUnlock(events) {
     if (!justFinished(id)) { if (rest.some((x) => grade(x) > grade(c) && enabled.includes(x.id))) continue; next = nextFor(whenFinished(id)); }
     if (!next || enabled.includes(next.id) || out.includes(next.id)) continue;
     if (courseTurnedOff(events, next.id) && !justFinished(id)) continue;
-    const waits = grade(next) > grade(c) && COURSE_SPLITS.some((s) => { const a = getCourse(s.to); return a.subject === c.subject && a.grade === c.grade && half(s); });
-    if (!waits) out.push(next.id);
+    const waits = COURSE_SPLITS.some((s) => { const a = getCourse(s.to); return a.subject === c.subject && a.grade === c.grade && splitWithin(s) && (grade(next) > grade(c) || (parts.includes(s.to) && !parts.includes(next.id))) && half(s); });
+    if (waits || (isPreK(c) && next.elective && !c.elective)) continue;
+    out.push(next.id);
+    if (isPreK(c) && grade(next) > grade(c)) out.push(...courseParts(next.id).filter((x) => getCourse(x).subject === next.subject && !enabled.includes(x) && !out.includes(x) && !courseTurnedOff(events, x)));
   }
   return out;
 }
@@ -6652,8 +6683,9 @@ export function matchesCourseSearch(course, query) {
   return words.every((w) => tokens.some((t) => (/^\d+$/.test(w) ? t === w : t.startsWith(w))));
 }
 
-// Pre-K first, college last, then by subject. Every course list on an educator screen uses this.
-export function byGradeOrder(a, b) { return GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title); }
+// Pre-K first, college last, then by subject. Every course list on an educator screen uses this. Pre-K's courses stand in the course list's own order
+// (pass RC): with nine small courses a grade, by subject a new child's Next up said Paint, clay and crayons before Red and blue.
+export function byGradeOrder(a, b) { const place = (c) => (c.grade.startsWith('PK') ? COURSES.findIndex((x) => x.id === c.id) : 0); return GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || place(a) - place(b) || a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title); }
 
 // A grade whose courses all start hidden (pre-K 3) is never a starter; an educator switches it on for the children who need it.
 function gradeStartsHidden(grade) { const inGrade = COURSES.filter((c) => c.grade === grade); return inGrade.length > 0 && inGrade.every((c) => c.startsHidden); }
@@ -26828,6 +26860,10 @@ function GRADE1_READING_MODULES() { return [
 function READING_1B_MODULES() { return [
   {
     id: 'two-words-in-one',
+    // The first lesson of Longer words and sentences since pass RC. In one course it waited for the lesson before it; now it names that lesson, so a
+    // first grader does not meet it on the first day.
+    requires: ['three-at-the-start'],
+    requiresWhy: 'Two words in one builds on Spring, squid, shrimp, three, since a child has to read each little word before joining two of them into one.',
     order: 17,
     title: 'Two words in one',
     tagline: 'Joined whole, or squeezed',
@@ -108476,7 +108512,7 @@ export function stageForGrade(grade) {
 // belongs to a later grade last (3), so a three-year-old is not asked about grade 1's voting while a question of her own waits, and
 // grade 1 still has its own when she gets there. A question written for several courses goes by the youngest of them.
 export function wonderCloseness(w, courseId) {
-  const ids = w.courseIds || [];
+  const ids = wonderCourseIds(w);
   if (ids.includes(courseId)) return 0;
   if (!ids.length) return 1;
   const gradeOf = (id) => { const c = getCourse(id); return c ? GRADES.indexOf(c.grade) : -1; };
@@ -108534,7 +108570,7 @@ export function nextWonder(events, courseId, review, preReader = false) {
 
 export function wonderFor(courseId, seed, review) {
   const state = wonderReviewState(review);
-  const list = WONDER.filter((w) => w.courseIds.includes(courseId) && isWonderOn(state, w.id));
+  const list = WONDER.filter((w) => wonderCourseIds(w).includes(courseId) && isWonderOn(state, w.id));
   if (list.length === 0) return null;
   return list[Math.abs(seed) % list.length];
 }
@@ -111656,10 +111692,33 @@ export function makeCoursesEnabledEvent(courseIds, at) {
 // Courses that began inside another one (pass QV, joiner JV4, at the lead's word). Adding and subtracting to 20 was four lessons of Numbers to 120
 // until pass QV. A student assigned Numbers to 120 before then was assigned those lessons too, so they stay in view: the record is read as holding
 // both courses, and nothing is written into it. A course split later adds its row here, and the rules test holds what each kind of student sees.
-export const COURSE_SPLITS = [{ from: 'numbers-1', to: 'adding-1' }, { from: 'civics-1', to: 'history-1' }, { from: 'civics-k', to: 'history-k' }];   // civics-1 gave its symbols lesson to history-1 in pass QW, and civics-k gave Columbus, Washington and the Texas leaders to history-k in pass QX
-// The courses one setting assigns: the ones it names, and beside each that has since become two, its other half, unless the setting says without.
+// civics-1 gave its symbols lesson to history-1 in pass QW, and civics-k gave Columbus, Washington and the Texas leaders to history-k in pass QX.
+// The rows marked whole are pass RC's (Mikey's answer to Q172: smaller courses, evenly cut). There the two really were one course until then, so what a
+// record says of the old one is true of every part: courseParts, below, reads them together, and what opens next waits for all of them (coursesToUnlock).
+export const COURSE_SPLITS = [
+  { from: 'numbers-1', to: 'adding-1' }, { from: 'civics-1', to: 'history-1' }, { from: 'civics-k', to: 'history-k' },
+  { from: 'very-first-steps-pk3', to: 'counting-pk3', whole: true }, { from: 'very-first-steps-pk3', to: 'feelings-pk3', whole: true }, { from: 'very-first-steps-pk3', to: 'science-pk3', whole: true }, { from: 'very-first-steps-pk3', to: 'my-world-pk3', whole: true }, { from: 'very-first-steps-pk3', to: 'arts-pk3', whole: true },
+  { from: 'listen-and-point-pk3', to: 'sounds-pk3', whole: true }, { from: 'listen-and-point-pk3', to: 'stories-pk3', whole: true },
+  { from: 'first-steps-pk', to: 'counting-pk4', whole: true }, { from: 'first-steps-pk', to: 'feelings-pk4', whole: true }, { from: 'first-steps-pk', to: 'science-pk4', whole: true }, { from: 'first-steps-pk', to: 'my-world-pk4', whole: true }, { from: 'first-steps-pk', to: 'arts-pk4', whole: true },
+  { from: 'first-sounds-pk', to: 'talking-pk4', whole: true }, { from: 'first-sounds-pk', to: 'letters-pk4', whole: true }, { from: 'first-sounds-pk', to: 'stories-pk4', whole: true },
+  { from: 'counting-k', to: 'shapes-k', whole: true },
+  { from: 'letters-k', to: 'words-k', whole: true },
+  { from: 'reading-1', to: 'reading-1b', whole: true },
+  { from: 'history-1', to: 'texas-1', whole: true },
+];
+// Every part of the course this one was cut from in pass RC, itself among them, the part that kept the old id first; any other course is its own only part.
+// So texas-1's parts are history-1 and texas-1, and never civics-1, which was a course of its own.
+export function courseParts(courseId) {
+  const row = COURSE_SPLITS.find((s) => s.whole && s.to === courseId); const root = row ? row.from : courseId;
+  return [root, ...COURSE_SPLITS.filter((s) => s.whole && s.from === root).map((s) => s.to)];
+}
+// The courses one setting assigns: the ones it names, and beside each that has since been cut, its other parts, unless the setting says without.
+// A part can have been cut again (civics-1 gave history-1, and history-1 gave texas-1), so the rows are followed to their end (pass RC); a part
+// the setting is without ends its own line there.
 function coursesOfSetting(e) {
-  return e.courseIds.filter((id) => getCourse(id)).flatMap((id) => [id, ...COURSE_SPLITS.filter((s) => s.from === id && !e.courseIds.includes(s.to) && !(e.without || []).includes(s.to)).map((s) => s.to)]);
+  const named = e.courseIds.filter((id) => getCourse(id)); const off = e.without || [];
+  const withParts = (id) => [id, ...COURSE_SPLITS.filter((s) => s.from === id && !named.includes(s.to) && !off.includes(s.to)).flatMap((s) => withParts(s.to))];
+  return named.flatMap(withParts);
 }
 // True when a setting once held this course and the latest one does not: somebody turned it off, rather than never having assigned it.
 export function courseTurnedOff(events, courseId) {
@@ -112906,34 +112965,46 @@ export function summaryParagraph(report) {
   const assigned = report.modules.filter((m) => report.enabledCourseIds.includes(m.courseId));
   if (assigned.length === 0) return `${name} has no courses switched on yet. Choose some below and they will appear here.`;
 
-  // Group by grade and subject, because that is how a person describes it out loud.
+  // Group by grade and subject, because that is how a person describes it out loud. Pre-K's courses are small and many since pass RC, and "pre-K 3 history"
+  // is nothing a family says, so there each course is named by its title, in the course list's order (EARMARKS A191); the ones nobody has begun are
+  // counted together in one phrase for their grade, after the ones begun.
   const groups = [];
+  const begun = new Set(assigned.filter((m) => m.attempts > 0 || m.passed || m.mastered).map((m) => m.courseId));
   for (const m of assigned) {
-    const course = getCourse(m.courseId);
-    const key = `${course.grade}|${course.subject}`;
+    const course = getCourse(m.courseId); const named = course.grade.startsWith('PK'); const rest = named && !begun.has(course.id);
+    const key = !named ? `${course.grade}|${course.subject}` : rest ? `${course.grade}|rest` : `${course.grade}|${course.id}`;
     let g = groups.find((x) => x.key === key);
-    if (!g) { g = { key, grade: course.grade, subject: course.subject, total: 0, mastered: 0, confidences: [] }; groups.push(g); }
+    if (!g) { g = { key, grade: course.grade, subject: course.subject, title: named && !rest ? titleCase(course.title) : null, rest, place: named ? COURSES.findIndex((c) => c.id === course.id) : 0, courses: new Set(), total: 0, mastered: 0, confidences: [] }; groups.push(g); }
+    g.courses.add(course.id);
     g.total += 1;
     if (m.mastered) g.mastered += 1;
     if (m.confidence.score !== null) g.confidences.push(m.confidence.score);
   }
-  groups.sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || a.subject.localeCompare(b.subject));
+  groups.sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || (a.rest ? 1 : 0) - (b.rest ? 1 : 0) || a.place - b.place || a.subject.localeCompare(b.subject));
+  // What a group is called: Kindergarten math, Counting, Big and Little in pre-K 3, or six more pre-K 3 courses not begun yet.
+  const called = (g) => {
+    if (g.title) return `${g.title} (${gradeInSentence(g.grade)})`;
+    if (!g.rest) return `${gradeInSentence(g.grade)} ${g.subject.toLowerCase()}`;
+    const n = g.courses.size; const more = groups.some((x) => x.title && x.grade === g.grade) ? ' more' : '';
+    return `${NUMBER_NAMES[n] || n}${more} ${gradeInSentence(g.grade)} ${n === 1 ? 'course' : 'courses'} not begun yet`;
+  };
 
-  // "1 of 5 modules in Kindergarten math and 2 of 4 in third grade reading"
+  // "1 of 5 modules in Kindergarten math and 2 of 4 in third grade reading". A title can hold commas and an and, so a list with one is joined by semicolons.
   const phrases = groups.map((g, i) => {
     const noun = i === 0 ? ` ${g.total === 1 ? 'module' : 'modules'}` : '';
-    return `${g.mastered} of ${g.total}${noun} in ${gradeInSentence(g.grade)} ${g.subject.toLowerCase()}`;
+    return `${g.mastered} of ${g.total}${noun} in ${called(g)}`;
   });
-  const list = phrases.length === 1 ? phrases[0] : `${phrases.slice(0, -1).join(', ')} and ${phrases[phrases.length - 1]}`;
+  const titled = groups.some((g) => g.title); const joined = (list) => (titled && list.length > 1 ? `${list.slice(0, -1).join('; ')}; and ${list[list.length - 1]}` : list.join(' and '));
+  const list = phrases.length === 1 ? phrases[0] : titled ? joined(phrases) : `${phrases.slice(0, -1).join(', ')} and ${phrases[phrases.length - 1]}`;
   let text = `${name} has mastered ${list}.`;
-  // The same facts as parts, for a screen that wants a bulleted list followed by sentences.
-  const parts = { lead: `${name} has mastered:`, items: groups.map((g) => `${g.mastered} of ${g.total} in ${gradeInSentence(g.grade)} ${g.subject.toLowerCase()}`), rest: '' };
+  // The same facts as parts, for a screen that wants a bulleted list followed by sentences, and the course titles in them, which the screen sets apart.
+  const parts = { lead: `${name} has mastered:`, items: groups.map((g) => `${g.mastered} of ${g.total} in ${called(g)}`), rest: '', titles: groups.map((g) => g.title).filter(Boolean) };
 
   // How sure we are, described the way a teacher would say it rather than as a number.
   const strong = groups.filter((g) => g.confidences.length && g.confidences.reduce((a, b) => a + b, 0) / g.confidences.length >= 4);
   const building = groups.filter((g) => g.confidences.length && g.confidences.reduce((a, b) => a + b, 0) / g.confidences.length < 3);
-  if (strong.length) text += ` Confidence is strongest in ${strong.map((g) => `${gradeInSentence(g.grade)} ${g.subject.toLowerCase()}`).join(' and ')}.`;
-  if (building.length) text += ` There is still ground to make up in ${building.map((g) => `${gradeInSentence(g.grade)} ${g.subject.toLowerCase()}`).join(' and ')}.`;
+  if (strong.length) text += ` Confidence is strongest in ${joined(strong.map(called))}.`;
+  if (building.length) text += ` There is still ground to make up in ${joined(building.map(called))}.`;
   if (!strong.length && !building.length && groups.some((g) => g.confidences.length)) text += ' Confidence is steady across the board so far.';
   if (!groups.some((g) => g.confidences.length)) text += ' There has not been enough practice yet to say much about confidence.';
 
@@ -113365,7 +113436,8 @@ export const COURSE_GAMES = {
   'history-5': ['order-timeline'],
   'math-4': ['path-even'],
   'multiplication-3': ['catch-multiples-3', 'balance-times'],   // pass MP (round one): multiples of 3 and times facts, which this course teaches
-  'very-first-steps-pk3': ['dots-kite', 'sort-color', 'set-cups'],   // four dots, as Three Dots teaches (pass MA; it was grade 1's); Red and Blue sorts by color, as the Red and Blue lesson says word for word (pass MB; it was Listen and Point's, which now has Step on the Circles)
+  'very-first-steps-pk3': ['dots-kite', 'sort-color'],   // four dots, as Three Dots teaches (pass MA; it was grade 1's); Red and Blue sorts by color, as the Red and Blue lesson says word for word (pass MB; it was Listen and Point's, which now has Step on the Circles)
+  'counting-pk3': ['set-cups'],   // pass RC: it went with Show how many, the lesson it plays
   'listen-and-point-pk3': ['path-circles', 'steps-party'],   // pass MB: circles and squares, as Circle and Square teaches
   'art-3': ['mix-art-3'],
   'art-4': ['mix-art-4'],
@@ -113375,7 +113447,8 @@ export const COURSE_GAMES = {
   'history-k': ['pairs-history-k'],   // pass QX: pictures of the course's homes, tools and old stories, two of every board easy to mix up
   'civics-1': ['path-goods'],
   'arts-1': ['spot-arts-1'],   // pass QX: what stands out, by its size or by a color of its own
-  'history-1': ['pairs-history-1'],   // pass QW: pictures of the course's symbols, two of every board easy to mix up
+  'history-1': [],   // none since pass RC, when Symbol Pairs went to Stories of Texas: a game of its own is to come
+  'texas-1': ['pairs-history-1'],   // pass RC: it went with What the Texas flag says, whose two flags with one star are its hardest pair
   'civics-2': ['jump-differences'],
   'music-1': ['maze-big', 'drum-music-1'],
   'music-4': ['pairs-music'],
@@ -113429,10 +113502,15 @@ export const COURSE_GAMES = {
   'tech-7': ['sprint-tech-7'],
   'civics-3': ['map-continents', 'sprint-civics-3'],
   'science-2': ['pairs-more'],
-  'first-steps-pk': ['pairs-first-steps', 'dots-fish', 'drum-first-steps'],   // the Fish since pass MM: ten dots, as Connect the Dots counts to ten and names a fish
-  'first-sounds-pk': ['spot-first-sounds', 'hitch-first-sounds'],   // Find the Letter since pass MM (the Fish counted, which this course does not teach)
-  'counting-k': ['maze-small', 'ten-counting-k', 'catch-circles'],   // pass RA: Fill the Ten, a bus with ten seats, as Making ten's frame has ten spaces, and Catch the Circles, as Shapes teaches
-  'letters-k': ['swap-letters-k'],
+  'first-steps-pk': ['dots-fish'],   // the Fish since pass MM: ten dots, as Connect the Dots counts to ten and names a fish
+  'counting-pk4': ['pairs-first-steps'],   // pass RC: Look Closely went with Bigger and smaller, whose pictures it deals
+  'arts-pk4': ['drum-first-steps'],   // pass RC: Drum It Back went with Copy the beat
+  'first-sounds-pk': ['hitch-first-sounds'],
+  'letters-pk4': ['spot-first-sounds'],   // pass RC: Find the Letter went with Big letters and the three tracing lessons
+  'counting-k': ['maze-small', 'ten-counting-k'],   // pass RA: Fill the Ten, a bus with ten seats, as Making ten's frame has ten spaces
+  'shapes-k': ['catch-circles'],   // as Shapes teaches; it came with Shapes from Counting in pass RC
+  'letters-k': [],   // none since pass RC, when Change One Letter went to Sounds and first words: a game of its own is to come
+  'words-k': ['swap-letters-k'],   // pass RC: it went with Change a letter
   'stories-k': ['jigsaw-stories-k'],   // pass QU: put a tale's place back together, by day or at night
   'writing-1': ['buckets-writing-1'],   // pass QV: naming words in one bucket, doing words in the other
   'stories-1': ['order-stories-1'],   // pass QV: a small story's four parts, put in order
@@ -113441,16 +113519,26 @@ export const COURSE_GAMES = {
 // The games that went from one course to another (pass RA, engineer RG1). In plain terms: a game belongs to the course that teaches its
 // rule, so now and then one moves, and a child who had it open where it was keeps it (keptGames, below). COURSE_GAMES, above, says
 // where each game is now, and its after, in GAMES, names the lesson it plays there; a row here is only what was. A game that goes to
-// another course takes a row in the same change. The first three moved in passes QV and QZ, the last three in pass RA.
+// another course takes a row in the same change. The first three moved in passes QV and QZ, the next three in pass RA, and the last seven in
+// pass RC, each with the lesson it plays when its course was cut. from is the course a child had it in, and a course cut since then is read
+// whole (courseParts), since the game waited for all of it. after, on a row, is the lessons the game named there, where it names others now: a
+// child who had passed those had it open, and keeps it.
 export const GAME_MOVES = [
   { game: 'jump-sums', from: 'music-1', to: 'adding-1' },
   { game: 'pairs-shapes', from: 'letters-k', to: 'psychology-k' },
   { game: 'jigsaw-9', from: 'reading-1', to: 'shapes-1' },
-  { game: 'catch-circles', from: 'science-k', to: 'counting-k' },
+  { game: 'catch-circles', from: 'science-k', to: 'shapes-k' },   // by way of Counting, its course from pass RA to pass RC (the row below)
   { game: 'balance-ten', from: 'science-1', to: 'adding-1' },
   // Big and Small, which matched no lesson of Me and my community, was made over as Sort It Again and went to Looking at the world, after
   // Sorting things; Lead the Parade is Me and my community's own game now (pass RA, engineers RG2 and RG3).
   { game: 'sort-size', from: 'civics-k', to: 'science-k' },
+  { game: 'catch-circles', from: 'counting-k', to: 'shapes-k' },
+  { game: 'set-cups', from: 'very-first-steps-pk3', to: 'counting-pk3' },
+  { game: 'drum-first-steps', from: 'first-steps-pk', to: 'arts-pk4' },
+  { game: 'pairs-first-steps', from: 'first-steps-pk', to: 'counting-pk4', after: ['match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'bigger-and-smaller'] },
+  { game: 'spot-first-sounds', from: 'first-sounds-pk', to: 'letters-pk4' },
+  { game: 'swap-letters-k', from: 'letters-k', to: 'words-k' },
+  { game: 'pairs-history-1', from: 'history-1', to: 'texas-1', after: ['symbols-of-our-country', 'america-the-beautiful', 'the-lone-star'] },
 ];
 // The starters belong to no course and are open from the first day: the Star for young learners, and Pong from grade 2 up
 // (pass MC), so an older student always has a game to play while every course keeps one of its own to unlock.
@@ -113533,7 +113621,8 @@ export function courseGameOpen(progress, course) {
 // moves takes a row in GAME_MOVES, and this keeps it for every child who had earned it. progress is handed in where it is worked out already.
 export function keptGames(events, enrolled = null, progress = deriveProgress(events)) {
   const played = new Set(activeEvents(events).filter((e) => e.type === 'played' && e.game).map((e) => e.game));
-  return GAME_MOVES.filter((m) => (!enrolled || enrolled.has(m.from)) && (played.has(m.game) || courseGameOpen(progress, getCourse(m.from)))).map((m) => m.game);
+  return GAME_MOVES.filter((m) => (!enrolled || enrolled.has(m.from)) && (played.has(m.game) || courseParts(m.from).every((id) => courseGameOpen(progress, getCourse(id)))
+    || !!m.after && m.after.every((id) => progress.passedIds.includes(id)))).map((m) => m.game);
 }
 // Which games on a student's list are open: the starters, the list's first game when it may open on day one, the maze that is open from
 // day one, every young game whose lessons are each passed once (GAME_SWITCHES), every game of a course whose games are open

@@ -22321,7 +22321,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   }
   // The Fish (pass MM, round one's game check): it moved from First Sounds and Letters, which does not teach counting, to First
   // Steps, whose Connect the Dots counts to ten and names a fish, so it has ten dots where it had eleven.
-  ok('the Fish is First Steps\' own game, with ten dots, the count Connect the Dots teaches', L.DOT_SHAPES.fish.length === 10 && L.COURSE_GAMES['first-steps-pk'].join() === 'dots-fish' && L.gameCourse('dots-fish') === 'first-steps-pk', L.DOT_SHAPES.fish.length);
+  ok('the Fish is First Steps\' own game, with ten dots, the count Connect the Dots teaches', L.DOT_SHAPES.fish.length === 10 && L.COURSE_GAMES['first-steps-pk'].includes('dots-fish') && L.gameCourse('dots-fish') === 'first-steps-pk', L.DOT_SHAPES.fish.length);
   // Find the Letter (pass MM, First Sounds and Letters' game): only the thirteen capitals the course's letter lessons draw; five a
   // board, exactly two of L, T and F on every board; three different asks, each on its board; no letter asked twice in a round;
   // the same round for the same seed. The voice's shape words are the course's own (Big Letters' More Info reasons for its seven,

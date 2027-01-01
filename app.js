@@ -19867,7 +19867,7 @@ const GAMES = [
     { id: 'sense-psychology-k', kind: 'sense', title: 'Which Sense', sense: 'things', young: true, minGrade: 'K', after: 'my-brain-and-senses' },
     { id: 'turn-speech-k', kind: 'turn', title: 'Whose Turn Next', turn: 'friends', young: true, minGrade: 'K', after: 'my-turn-and-kind-words' },
     { id: 'spot-arts-k', kind: 'spot', title: 'Spot It', spot: 'scenes', young: true, minGrade: 'K', after: 'lines-shapes-and-colors' },
-    { id: 'pairs-first-steps', kind: 'pairs', title: 'Look Closely', pairs: 3, pics: 'first-steps', young: true, after: ['bigger-and-smaller', 'reading-a-picture-graph'] },
+    { id: 'pairs-first-steps', kind: 'pairs', title: 'Look Closely', pairs: 3, pics: 'first-steps', young: true, after: ['match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids'] },
     { id: 'dots-boat', kind: 'dots', title: 'Boat', shape: 'boat' },
     { id: 'pairs-more', kind: 'pairs', title: 'More Pairs', pairs: 4 },
     { id: 'sort-color', kind: 'sort', title: 'Red and Blue', by: 'color', after: 'red-and-blue' },
@@ -19882,7 +19882,7 @@ const GAMES = [
     { id: 'walk-tech-1', kind: 'walk', title: 'Walk It Again', walk: 'again', young: true, minGrade: '1', after: 'steps-that-come-back' },
     { id: 'pairs-health-1', kind: 'pairs', title: 'Healthy Pairs', pairs: 4, pics: 'healthy', young: true, minGrade: '1' },
     { id: 'spot-arts-1', kind: 'spot', title: 'Spot the Design', spot: 'design', young: true, minGrade: '1', after: 'look-and-find' },
-    { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1', after: ['the-comanche', 'the-bluebonnet-legend', 'the-lone-star'] },
+    { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1', after: ['symbols-of-our-country', 'america-the-beautiful'] },
     { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K', after: 'who-and-where-k' },
     { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
     { id: 'jump-sums', kind: 'jump', title: 'Frog Jumps: Sums', jump: 'sums', young: true, minGrade: '1', after: 'adding-to-20' },
@@ -21352,7 +21352,7 @@ function insidePolygon(points, x, y) {
 }
 const PAIR_PICS = {
     'first-steps': {
-        pics: ['pic:whale', 'pic:fish', 'pic:duck', 'pic:bear', 'pic:fox', 'pic:rabbit', 'pic:cat', 'pic:snail', 'pic:owl', 'pic:bee', 'shape:triangle', 'shape:circle'],
+        pics: ['pic:whale', 'pic:fish', 'pic:turtle', 'pic:frog', 'pic:duck', 'pic:bear', 'pic:fox', 'pic:rabbit', 'pic:cat', 'pic:snail', 'pic:owl', 'shape:triangle', 'shape:circle', 'solid:cube', 'solid:sphere', 'solid:cone', 'solid:cylinder'],
         almost: [['pic:fox', 'pic:cat'], ['pic:whale', 'pic:fish']],
     },
     'little-words': {
@@ -21364,8 +21364,8 @@ const PAIR_PICS = {
         almost: [['civic:hth.golf', 'civic:hth.tennis'], ['civic:hth.slow', 'civic:hth.fast'], ['civic:hth.cuke', 'civic:hth.celery']],
     },
     symbols: {
-        pics: ['civic:one.tx', 'civic:one.us', 'civic:one.cl', 'civic:leg.flower', 'civic:leg.doll', 'civic:leg.blue', 'civic:plains.tipi', 'civic:plains.horse', 'civic:plains.dog', 'civic:plains.herd'],
-        almost: [['civic:one.tx', 'civic:one.cl'], ['civic:one.us', 'civic:one.tx']],
+        pics: ['civic:sym.bell', 'civic:sym.statue', 'civic:sym.eagle', 'civic:song.grain', 'civic:song.mountains', 'civic:song.sea', 'civic:song.skies'],
+        almost: [['civic:song.grain', 'civic:song.sea']],
     },
     longago: {
         pics: ['civic:first.long', 'civic:first.daub', 'civic:plains.tipi', 'civic:first.pot', 'civic:first.soot', 'civic:first.point', 'civic:plains.hide', 'civic:first.shoe', 'civic:mis.corn', 'civic:tale.owl', 'civic:tale.beetle', 'civic:tale.coyote'],
@@ -22370,7 +22370,7 @@ function breakevenRounds(round) {
 }
 const SWAP_WORDS = {
     one: ['cat', 'hat', 'bat', 'can', 'van', 'pan', 'fan', 'cap', 'cup', 'map', 'mop', 'net', 'nut', 'hut', 'hen', 'pen', 'bag', 'bug', 'rug', 'bus'],
-    ladder: ['cat', 'hat', 'bat', 'can', 'van', 'pan', 'fan', 'cap', 'map', 'pin', 'pine', 'cane', 'cape', 'tape', 'cub', 'cube', 'tub', 'cup', 'nut', 'hut', 'net', 'bath', 'path', 'cab', 'crab', 'crib', 'ship', 'shop', 'chip', 'chin'],
+    ladder: ['cat', 'hat', 'bat', 'can', 'van', 'pan', 'fan', 'cap', 'map', 'pin', 'pine', 'cane', 'cape', 'tape', 'cub', 'cube', 'tub', 'cup', 'hut', 'bath', 'path', 'cab', 'crab', 'crib', 'ship', 'shop', 'chip', 'chin'],
 };
 const SWAP_LENGTH = { one: 6, ladder: 8 };
 const SWAP_LETTERS = 5;
@@ -23348,7 +23348,7 @@ function coursesToUnlock(events) {
         if (waits || (isPreK(c) && next.elective && !c.elective))
             continue;
         out.push(next.id);
-        if (isPreK(c) && grade(next) > grade(c))
+        if (!parts.includes(next.id))
             out.push(...courseParts(next.id).filter((x) => getCourse(x).subject === next.subject && !enabled.includes(x) && !out.includes(x) && !courseTurnedOff(events, x)));
     }
     return out;
@@ -128366,6 +128366,8 @@ function gatingPrerequisites(moduleId, enabledIds) {
     return all.filter((id) => { const p = getModule(id); return !p || p.courseId === mod.courseId || enabledIds.includes(p.courseId); });
 }
 function moduleStatuses(progress, enabledIds) {
+    const through = (id) => !!progress.perModule[id] && (progress.perModule[id].passed || progress.perModule[id].movedPast);
+    const neighborWas = Object.assign({}, ...COURSE_SPLITS.map((s) => s.was || {}));
     return MODULES.map((m) => {
         if (progress.perModule[m.id].mastered)
             return { id: m.id, status: 'mastered' };
@@ -128373,7 +128375,8 @@ function moduleStatuses(progress, enabledIds) {
             return { id: m.id, status: 'passed' };
         if (progress.unlockedIds.includes(m.id))
             return { id: m.id, status: 'available' };
-        const ready = gatingPrerequisites(m.id, enabledIds).every((id) => progress.perModule[id] && (progress.perModule[id].passed || progress.perModule[id].movedPast));
+        const gates = gatingPrerequisites(m.id, enabledIds);
+        const ready = gates.every(through) || !!neighborWas[m.id] && through(neighborWas[m.id]) && gates.every((id) => through(id) || !(m.requires || []).includes(id));
         return { id: m.id, status: ready ? 'available' : 'locked' };
     });
 }
@@ -128414,8 +128417,8 @@ const COURSE_SPLITS = [
     { from: 'listen-and-point-pk3', to: 'sounds-pk3', whole: true }, { from: 'listen-and-point-pk3', to: 'stories-pk3', whole: true },
     { from: 'first-steps-pk', to: 'counting-pk4', whole: true }, { from: 'first-steps-pk', to: 'feelings-pk4', whole: true }, { from: 'first-steps-pk', to: 'science-pk4', whole: true }, { from: 'first-steps-pk', to: 'my-world-pk4', whole: true }, { from: 'first-steps-pk', to: 'arts-pk4', whole: true },
     { from: 'first-sounds-pk', to: 'talking-pk4', whole: true }, { from: 'first-sounds-pk', to: 'letters-pk4', whole: true }, { from: 'first-sounds-pk', to: 'stories-pk4', whole: true },
-    { from: 'counting-k', to: 'shapes-k', whole: true },
-    { from: 'letters-k', to: 'words-k', whole: true },
+    { from: 'counting-k', to: 'shapes-k', whole: true, was: { 'coins-k': 'picture-graphs-k' } },
+    { from: 'letters-k', to: 'words-k', whole: true, was: { 'tracing-small-letters': 'vowel-sounds-k', 'wait-for-the-last-sound': 'trace-small-tall' } },
     { from: 'reading-1', to: 'reading-1b', whole: true },
     { from: 'history-1', to: 'texas-1', whole: true },
 ];
@@ -129873,8 +129876,7 @@ const COURSE_GAMES = {
     'history-k': ['pairs-history-k'],
     'civics-1': ['path-goods'],
     'arts-1': ['spot-arts-1'],
-    'history-1': [],
-    'texas-1': ['pairs-history-1'],
+    'history-1': ['pairs-history-1'],
     'civics-2': ['jump-differences'],
     'music-1': ['maze-big', 'drum-music-1'],
     'music-4': ['pairs-music'],
@@ -129928,8 +129930,7 @@ const COURSE_GAMES = {
     'tech-7': ['sprint-tech-7'],
     'civics-3': ['map-continents', 'sprint-civics-3'],
     'science-2': ['pairs-more'],
-    'first-steps-pk': ['dots-fish'],
-    'counting-pk4': ['pairs-first-steps'],
+    'first-steps-pk': ['pairs-first-steps', 'dots-fish'],
     'arts-pk4': ['drum-first-steps'],
     'first-sounds-pk': ['hitch-first-sounds'],
     'letters-pk4': ['spot-first-sounds'],
@@ -129952,10 +129953,8 @@ const GAME_MOVES = [
     { game: 'catch-circles', from: 'counting-k', to: 'shapes-k' },
     { game: 'set-cups', from: 'very-first-steps-pk3', to: 'counting-pk3' },
     { game: 'drum-first-steps', from: 'first-steps-pk', to: 'arts-pk4' },
-    { game: 'pairs-first-steps', from: 'first-steps-pk', to: 'counting-pk4', after: ['match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'bigger-and-smaller'] },
     { game: 'spot-first-sounds', from: 'first-sounds-pk', to: 'letters-pk4' },
     { game: 'swap-letters-k', from: 'letters-k', to: 'words-k' },
-    { game: 'pairs-history-1', from: 'history-1', to: 'texas-1', after: ['symbols-of-our-country', 'america-the-beautiful', 'the-lone-star'] },
 ];
 const STARTER_GAMES = ['dots-star', 'pong'];
 const DAY_ONE_EXCEPTIONS = ['path-circles'];
@@ -130004,8 +130003,7 @@ function courseGameOpen(progress, course) {
 }
 function keptGames(events, enrolled = null, progress = deriveProgress(events)) {
     const played = new Set(activeEvents(events).filter((e) => e.type === 'played' && e.game).map((e) => e.game));
-    return GAME_MOVES.filter((m) => (!enrolled || enrolled.has(m.from)) && (played.has(m.game) || courseParts(m.from).every((id) => courseGameOpen(progress, getCourse(id)))
-        || !!m.after && m.after.every((id) => progress.passedIds.includes(id)))).map((m) => m.game);
+    return GAME_MOVES.filter((m) => (!enrolled || enrolled.has(m.from)) && (played.has(m.game) || courseParts(m.from).every((id) => courseGameOpen(progress, getCourse(id))))).map((m) => m.game);
 }
 function unlockedGameIds(events, list = [], switches = GAME_SWITCHES) {
     const progress = deriveProgress(events);
@@ -159061,7 +159059,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2027-01-01 08:14 AM CST';
+const BUILD_STAMP = '2027-01-01 09:22 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

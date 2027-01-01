@@ -15565,7 +15565,9 @@ const KID_ANIMATION = () => `
    px on a phone), so the page's wobble swung a Step on the Circles chip about 30 px, out of its cell (pass MK, the second read). */
 @keyframes edu-wobble-chip { 0%, 100% { transform: translateX(0) rotate(0deg); } 20% { transform: translateX(-1.6px) rotate(-8deg); } 40% { transform: translateX(1.6px) rotate(8deg); } 60% { transform: translateX(-1px) rotate(-4deg); } 80% { transform: translateX(1px) rotate(4deg); } }
 .edu-wobble-chip { animation: edu-wobble-chip 0.55s ease-in-out; }
-/* All Aboard (pass QZ): a full train waits while its words are said, then rolls off the way its engine faces. */
+/* Push It or Pull It (pass RC): from the third toy on, its two pictures leave out the arrow that says which way the toy goes. */
+        .edu-no-arrow [data-on1="arrow"] { display: none; }
+        /* All Aboard (pass QZ): a full train waits while its words are said, then rolls off the way its engine faces. */
 .edu-gc-leave { animation: edu-gc-leave 2.2s ease-in 0.5s both; }
 @keyframes edu-gc-leave { from { transform: translateX(0); } to { transform: translateX(-115%); } }
 /* An SVG piece that takes taps keeps the browser's focus ring for the keyboard only (pass MM, Find the Letter in the real page):
@@ -23546,7 +23548,7 @@ function useGaDrag(off, onTap, onDrop) {
   const letGo = () => { if (!drag) return; const { what, x, y } = drag; const [x0, y0] = from.current || [x, y]; setDrag(null); if (onlyTapped(x0, y0, x, y)) onTap(what); else onDrop(what, x, y); };
   return { drag, lift, scene, hands: { onPointerMove: carry, onPointerUp: letGo, onPointerCancel: () => setDrag(null) } };
 }
-function GaBoard({ g, start, end, texts, again, askKey, label, dots, high = 100, sceneRef, hands, attrs, children }) {
+function GaBoard({ g, start, end, texts, again, askKey, label, dots, high = 100, sceneRef, hands, attrs, children, below = null }) {
   useAskAgain(again, `${g.k}|${g.words}|${askKey}`, g.demo || g.off);
   return (
     <div className="edu-game-box" style={{ ...GAME_BOX, ...GB_BOX, padding: 12 }} {...attrs} data-right-hold={g.praise ? '' : undefined}>
@@ -23554,6 +23556,7 @@ function GaBoard({ g, start, end, texts, again, askKey, label, dots, high = 100,
         <p data-demo-look="" data-ga-words="" style={{ margin: 0, fontSize: 18, fontWeight: 700, color: g.praise ? B.green : B.ink, textAlign: 'center' }}>{g.done ? `${end}${g.first ? ` ${g.first} right the first time.` : ''} Tap the round arrow for more.` : g.words || start}</p>
       </SpokenRow>
       <svg ref={sceneRef} viewBox={`0 0 100 ${high}`} style={GB_SCENE} role="group" aria-label={label} {...hands}>{children}</svg>
+      {below}
       {gameDots(g.count, g.k, g.done, dots)}
       <Done show={g.done} />
     </div>
@@ -23712,7 +23715,7 @@ function CopyMovesGame({ round, onScore = null, demo = false }) {
   );
 }
 
-// Animal Hide and Seek (Rhymes, sounds and first letters). The animals stand in the meadow, and then each one ducks into its bush. The voice makes
+// Hide and Seek (Rhymes, sounds and first letters). The animals stand in the meadow, and then each one ducks into its bush. The voice makes
 // a sound, and the child taps the bush where that animal hid. hideRounds deals the five boards, hideTry judges a tap and hideSay has the words
 // (logic.mjs). On a device with no voice the words ask for the sound in print, for the grown-up beside the child. The best counts the boards
 // with no miss.
@@ -23744,6 +23747,49 @@ function HideSeekGame({ round, onScore = null, demo = false }) {
     </GaBoard>
   );
 }
+
+// Push It or Pull It (Look, ask and try). A friend stands at one end of a path, and a toy waits on it. The child taps the picture of the push or of
+// the pull, the lesson's own two pictures, and the toy goes one place away from the friend or one place nearer. pushRounds deals the five toys,
+// pushTry does a move and pushSay has the words (logic.mjs). The best counts the toys that went home with no wrong move.
+const PUSH_X = { 3: [35, 61, 87], 4: [32, 51, 70, 89] };
+// The three toys of the lesson, drawn about the middle of their foot, 20 wide: a box, a wagon and a toy car.
+const pushToy = (toy) => { const st = { stroke: '#2E2E2E', strokeWidth: 1, strokeLinejoin: 'round' }; const wheel = (x) => <g key={x}><circle cx={x} cy="-3" r="3.4" fill="#3B3B3B" {...st} /><circle cx={x} cy="-3" r="1.3" fill="#C9CED3" /></g>;
+  return toy === 'box' ? <g><rect x="-9" y="-17" width="18" height="17" rx="1" fill="#C9975A" {...st} /><path d="M-2.4 -17 h4.8 v6 h-4.8 Z" fill="#E9C98E" {...st} strokeWidth="0.7" /></g>
+    : toy === 'wagon' ? <g><path d="M-10 -14 H10 L8.6 -5 H-8.6 Z" fill="#D9473B" {...st} /><path d="M-10.6 -14 H10.6" stroke="#2E2E2E" strokeWidth="2.4" strokeLinecap="round" />{[-5.6, 5.6].map(wheel)}</g>
+      : <g><path d="M-10 -5 V-10 Q-10 -12 -7.6 -12 L-5 -12.4 L-2.4 -17 H4 L7 -12 Q10.4 -11.6 10.4 -8.6 V-5 Z" fill="#3D7DD8" {...st} /><path d="M-3 -12 L-1.2 -15.4 H0.6 V-12 Z M2 -12 V-15.4 H3.2 L5 -12 Z" fill="#E8F4FB" stroke="#2E2E2E" strokeWidth="0.6" />{[-5.4, 5.6].map(wheel)}</g>; };
+function PushPullGame({ round, onScore = null, demo = false }) {
+  const toys = useMemo(() => pushRounds(round), [round]); const g = useGaGame({ items: toys, round, line: pushSay, onScore, demo }); const q = g.q; const calm = prefersReducedMotion();
+  const [at, setAt] = useState(q.at); const [has, setHas] = useState(false); const [acting, setActing] = useState(null); const [wrong, setWrong] = useState(null); const timers = useRef([]);
+  const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; }; const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+  useEffect(() => { clear(); setAt(q.at); setHas(false); setActing(null); setWrong(null); return clear; }, [q]);
+  // One move: for a push the friend walks up to the toy first, and for a pull the rope goes tight. The toy moves, and then the friend is back.
+  const go = (act) => {
+    if (g.off || acting) return; if (typeof playTap === 'function') playTap(); const r = pushTry(q, at, has, act); setActing(act); setWrong(null);
+    later(() => { setAt(r.at); setHas(r.has); }, act === 'push' && !calm ? 380 : 40); later(() => setActing(null), act === 'push' && !calm ? 1000 : 640);
+    if (r.sign === 'wrong') { setWrong(act); g.miss(pushSay('wrong', q, act, has)); later(() => setWrong(null), 2400); } else if (r.sign === 'home') g.win(pushSay('home', q, act)); else g.say(pushSay(r.sign, q, act));
+  };
+  const again = () => speak(pushSay(has ? 'got' : 'start', q)); const flip = (x) => (q.side === 'left' ? x : 100 - x); const X = PUSH_X[q.stops].map(flip); const dir = q.side === 'left' ? 1 : -1;
+  const kidX = acting === 'push' ? X[at] - dir * 19 : flip(11); const ease = calm ? 'none' : 'transform 0.4s ease'; const right = pushRight(q, at, has); const hand = acting || g.praise ? [kidX + dir * 17.6, 31] : [kidX + dir * 8, 40.6];   // the hand the rope is in, out wide or at rest
+  const pulls = acting === 'push' ? null : `M${hand[0]} ${hand[1]} Q${(hand[0] + X[at]) / 2} ${acting === 'pull' ? 36 : 49} ${X[at] - dir * 9} ${41}`;
+  return (
+    <GaBoard g={g} start={pushSay('start', q)} end="Every toy is home!" again={again} askKey={`${at}|${acting}`} label={`A friend at one end of a path, a ${q.toy} on it, and its little house`} dots="Toy" high={60} sceneRef={null} hands={{}}
+      texts={[pushSay('start', { load: 1 }), pushSay('wrong', { load: null }, 'pull'), pushSay('home', q, 'pull'), 'Every toy is home! 5 right the first time. Tap the round arrow for more.']}
+      attrs={{ 'data-push-answer': g.off || acting ? '' : right, 'data-push-at': at }}
+      below={<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 10, maxWidth: 380, marginLeft: 'auto', marginRight: 'auto' }}>
+        {(q.side === 'left' ? ['pull', 'push'] : ['push', 'pull']).map((act) => <button key={act} type="button" className={`edu-press${wrong === act && !calm ? ' edu-wobble' : ''}`} aria-label={act === 'push' ? 'Push' : 'Pull'} data-push-act={act} data-demo-tap={demo && !g.off && !acting && act === right ? '' : undefined} onClick={() => go(act)}
+          style={{ fontFamily: FONT, padding: 5, borderRadius: 12, border: wrong === act ? `3px dashed ${B.clay}` : `3px solid ${acting === act ? B.green : B.line}`, background: '#FFFFFF', cursor: 'pointer', minWidth: 0, overflow: 'hidden' }}><span className={q.arrows ? undefined : 'edu-no-arrow'} style={{ display: 'block' }}><ON1Move show={`${act}.${q.toy}.${q.side}`} size={150} paper /></span></button>)}
+      </div>}>
+      <rect width="100" height="60" rx="5" fill="#DCEEF9" /><path d="M0 40 H100 V55 Q100 60 95 60 H5 Q0 60 0 55 Z" fill="#A9D18E" /><path d="M0 49 H100 V57 H0 Z" fill="#E2CFA6" stroke="#B99B62" strokeWidth="0.8" />
+      {/* The little house, behind the path, and a dot for each place the toy can stop. */}
+      <g data-push-home="" transform={`translate(${X[q.home]} 49)`}><path d="M-10.6 0 V-24 L0 -34 L10.6 -24 V0 Z" fill="#F6C945" stroke="#2E2E2E" strokeWidth="1.2" strokeLinejoin="round" /><path d="M-13 -22.4 L0 -35.6 L13 -22.4" fill="none" stroke="#2E2E2E" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /><path d="M-13 -22.4 L0 -35.6 L13 -22.4" fill="none" stroke="#C9573E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /><path d="M-8 0 V-15 Q0 -23 8 -15 V0 Z" fill="#7A4E24" stroke="#2E2E2E" strokeWidth="0.9" /></g>
+      {X.map((x, i) => <circle key={i} cx={x} cy="55" r="1.4" fill="#B99B62" />)}
+      {q.load !== null && !has && gaPic('teddy', X[q.load], 41, 17)}
+      {pulls && <path d={pulls} fill="none" stroke="#7A4E24" strokeWidth="1.5" strokeLinecap="round" />}
+      <g data-push-toy="" style={{ transform: `translate(${X[at]}px, 53px)`, transition: ease }}>{has && <g className={calm ? undefined : 'edu-rise'}>{gaPic('teddy', 0, -18, 15)}</g>}{pushToy(q.toy)}</g>
+      <g style={{ transform: `translate(${kidX - 21}px, 12px)`, transition: ease }}><g transform="scale(0.42)"><MoveKid who={q.who} pose={acting || g.praise ? 'wide' : null} /></g></g>
+    </GaBoard>
+  );
+}
 // GA:end
 // The boards a game has to itself while its kind has others (GA, pass RC), by the game's id.
 const GA_BOARDS = { 'sort-my-world': PutBackGame, 'face-feelings': FindFeelingGame, 'drum-moves': CopyMovesGame, 'spot-animals': HideSeekGame };
@@ -23757,7 +23803,8 @@ const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGa
   ten: TenGame,
   shade: ShadeGame,   // RG2 (pass RA)
   // RG3 (pass RA)
-  ramp: RampGame, parade: ParadeGame };
+  ramp: RampGame, parade: ParadeGame,
+  push: PushPullGame };   // GA (pass RC)
 // How to play, in a line or two, by kind of game (and by deck for the matching games). On a screen with no keyboard (keys false,
 // pass MQ, round one's screen check: Which Sense's help ended "or press its number" on a phone, where no numbers show) the keys
 // are left out, as a game's welcome leaves them out: "tap the box, or press its number" becomes "or tap the box".
@@ -23821,6 +23868,7 @@ function gameInstructionsAll(game) {
   if (game.kind === 'spot') return 'A picture made of lines and shapes in six colors, and a voice that asks for one piece at a time: the circle, the zigzag line, the blue shape. Tap the piece it asks for and it lights up; a wrong one gets a red-brown ring. Three to find in every picture, four pictures, and the clock counts up.';
   // GB (pass QZ)
   if (game.kind === 'set') return 'Friends sit down for a picnic, and each one needs one cup. Drag a cup from the basket to a friend, or tap a friend to hand one over. The voice counts each cup as it lands, and the last number tells how many. When everyone has a cup, tap the jug, and everybody drinks. A second cup for one friend goes back to the basket. If you tap the jug too soon, a friend with no cup holds up two empty hands. Four blankets.';
+  if (game.kind === 'push') return 'A friend stands at one end of a path with a toy. A push moves the toy away from your friend, and a pull brings it toward your friend. Look at where the little house is, and tap the picture of the push or the pull until the toy is home. Some wagons pick up a teddy first. If the toy goes the wrong way, the other move brings it back. Five toys, no clock, and the dots show how far along you are.';
   if (game.kind === 'steps') return 'Listen to both steps before you start. Then bring the two things to the table in order, first one and then the other. Drag each one, or tap it. Tap a thing on the table to take it back before the second one is down. If the two are not right, they go back to the shelf and you can try again. Tap the speaker to hear the steps again. On a device with no voice, two small pictures show the steps. Five pairs, and then a party.';
   if (game.kind === 'share') return 'A pile of cookies and two or three plates, and one fair rule: the same on every plate. Tap a plate to put a cookie on it, or tap it again to take one back, until the pile is empty and every plate matches, then tap Check. Four rounds, and the clock counts up.';
   // Which Sense's instructions in plain words (pass MQ, Mikey: "the first part of the sentence and a couple of other sections kind of
@@ -24564,7 +24612,9 @@ const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search
   // RG2 (pass RA): the shades made on the first try, and the sorts with no miss.
   shade: ['shade', 'shades'], sort: ['sort', 'sorts'],
   // RG3 (pass RA): the flags the marks came near after the first hill, and the places found on the first try.
-  ramp: ['near flag', 'near flags'], parade: ['first try', 'first tries'] };
+  ramp: ['near flag', 'near flags'], parade: ['first try', 'first tries'],
+  // GA (pass RC): the toys that went home with no wrong move.
+  push: ['first try', 'first tries'] };
 const BEST_NONE = new Set(['loan', 'cpr', 'fund', 'price']);   // dollars (Set the Price's profit; Build the Fund's, which can fall below zero)
 function bestLine(game, kept) {
   // A young path board shows no clock, so its tile shows no seconds (pass MK, the game check: Step on the Circles' tile read 4s).
@@ -24644,6 +24694,7 @@ function GameThumb({ kind, game = null }) {
   if (game && game.kind === 'sort' && game.by === 'place') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g transform="translate(8 3)"><IconPic name="book" size={24} /></g><g transform="translate(20 27) scale(0.92)">{TIDY_BACK.box}</g><g transform="translate(11 13)"><IconPic name="block" size={17} /></g><g transform="translate(20 24) scale(0.92)">{TIDY_FRONT.box}</g></svg>;
   if (game && game.kind === 'sort' && game.by === 'again') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g transform="translate(1 1) scale(0.18)"><path d={QRS3_SHAPES.star} fill={QRS3_INKS.red[0]} stroke={QRS3_INKS.red[1]} strokeWidth="6" strokeLinejoin="round" /></g><g transform="translate(21 21) scale(0.18)"><path d={QRS3_SHAPES.ball} fill={QRS3_INKS.yellow[0]} stroke={QRS3_INKS.yellow[1]} strokeWidth="6" /></g><path d="M23 7 Q33 7 33 17 M29.6 13.6 L33 17.6 L36.4 13.6 M17 33 Q7 33 7 23 M3.6 26.4 L7 22.4 L10.4 26.4" fill="none" stroke={k} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   if (game && game.kind === 'set') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M5 27 L35 27 L39 39 L1 39 Z" fill="#F2A7A0" stroke="#B4473C" strokeWidth="0.8" strokeLinejoin="round" /><path d="M12.5 27 L10 39 M20 27 L20 39 M27.5 27 L30 39 M3 33 L37 33" stroke="#FFFFFF" strokeWidth="1.6" /><g transform="translate(3 1) scale(0.29)"><KidFace k={KID_LOOKS[2]} /></g><g transform="translate(30 27) scale(0.62)">{picnicCup('#3E7FD1', true)}</g></svg>;
+  if (game && game.kind === 'push') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g transform="translate(-7 7) scale(0.32)"><MoveKid who={1} pose="wide" /></g><g transform="translate(30 37) scale(0.9)">{pushToy('wagon')}</g><path d="M21 10 H33 M29 6 L33.6 10 L29 14" fill="none" stroke={k} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   if (game && game.kind === 'steps') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="1" y="27" width="38" height="4" rx="1.4" fill="#C98F4E" stroke="#8A5A26" strokeWidth="0.8" /><g transform="translate(0 9)"><IconPic name="hat" size={18} /></g><g transform="translate(22 9)"><IconPic name="ball" size={18} /></g><path d="M18 19h4M20.4 17l2 2-2 2" fill="none" stroke={k} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /><text x="9" y="38.6" fontSize="7.4" fontWeight="700" textAnchor="middle" fill={k} fontFamily="sans-serif">1</text><text x="31" y="38.6" fontSize="7.4" fontWeight="700" textAnchor="middle" fill={k} fontFamily="sans-serif">2</text></svg>;
   if (game && game.kind === 'share') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><ellipse cx="12" cy="26" rx="10" ry="6" fill={C.paperBoard} stroke={k} strokeWidth="1" /><ellipse cx="28" cy="26" rx="10" ry="6" fill={C.paperBoard} stroke={k} strokeWidth="1" /><circle cx="9" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="15" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="25" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="31" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="20" cy="10" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /></svg>;
   if (game && game.kind === 'spot' && game.spot === 'animals') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{gaPic('pic:owl', 20, 15, 25)}<g transform="translate(0 9) scale(0.4)">{hideBush(50, 50, '#7DBB58')}</g></svg>;

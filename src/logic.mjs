@@ -3337,6 +3337,7 @@ export const GAMES = [
   { id: 'parade-civics-k', kind: 'parade', title: 'Lead the Parade', young: true, minGrade: 'K', after: 'maps-and-globes' },
   // GA (pass RC): five games for the pre-K 3 courses that had none.
   { id: 'sort-my-world', kind: 'sort', title: 'Put It Back', by: 'place', young: true, after: 'clean-up-time' },   // My family and my school: every thing has a place where it goes, so everyone can find it
+  { id: 'face-feelings', kind: 'face', title: 'Find the Feeling', face: 'put', young: true, after: 'four-feelings' },   // Feelings, friends and staying healthy: a tear, a big smile, eyebrows that squeeze down or wide-open eyes show how somebody feels
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3791,12 +3792,17 @@ const INTROS = {
     { say: 'Five words appear for four seconds, and then they hide. Hold them in mind.', act: 'wait', ms: 4300, starts: true },
     { say: 'Then tap the one of the four words that was on the list.', act: 'tap' },
   ],
-  face: (g) => [
+  face: (g) => (g.face === 'put' ? [   // GA (pass RC)
+    { say: `Welcome to ${spokenTitle(g.title)}! Something happens to a friend, and you find the face that fits.`, act: 'look' },
+    { say: 'Listen to what happens, and look for the sign, like a tear or a big smile.', quiet: 'Look at what happens. Then look for the sign, like a tear or a big smile.', act: 'look', ask: 'after' },
+    { say: 'Then drag the face that fits up to your friend.', act: 'drag' },
+    { say: 'Need to hear it again? Tap the speaker next to the words.', act: 'replay' },
+  ] : [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you read how a face is feeling.`, act: 'look' },
     { say: 'Look at the eyebrows, the eyes and the mouth. You can drag the face down to its feeling.', act: 'drag' },
     { say: 'You can tap the word for the feeling.', act: 'tap' },
     { say: 'Or press its number on the keyboard. The numbers sit under the words.', act: 'key', keys: true },
-  ],
+  ]),
   filler: (g) => [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you catch filler words.`, act: 'look' },
     { say: 'A line from a talk has filler words in it, like um, like and you know. Tap every filler to strike it out.', act: 'taps', times: 2 },
@@ -4088,7 +4094,7 @@ export function gameItems(game, round, n = 3) {
     case 'sort': return game.by === 'place' ? from(tidyRooms(round), (q) => [q.homes, q.things, q.want]) : game.by === 'again' ? from(againRounds(round), (q) => q.things) : null;   // RG2 (pass RA)
     case 'stat': return from(statRounds(round), (q) => [q.scores, q.ask]);
     case 'recall': return from(recallRounds(round), (q) => q.answer);
-    case 'face': return from(feelingRounds(round), (q) => q.answer);
+    case 'face': return game.face === 'put' ? from(feelFriends(round), (q) => [q.who, q.parts]) : from(feelingRounds(round), (q) => q.answer);
     case 'sense': return from(senseRounds(round), (q) => q.thing);
     case 'filler': return from(fillerRounds(round), (q) => q.tokens.map((t) => t.text).join(' '));
     case 'room': return from(roomRounds(round), (q) => q.line);
@@ -4361,7 +4367,8 @@ export const DEMO_ROUNDS = {
   'shade-science-k': 502,
   'ramp-science-1': 500,
   'parade-civics-k': 501,
-  'sort-my-world': 501,
+  'sort-my-world': 500,
+  'face-feelings': 500,
 };
 // DEMO_ROUNDS:end
 export function demoRoundFor(game) {
@@ -4402,6 +4409,35 @@ export function tidySay(sign, room, thing = room.want) {
   return sign === 'start' ? 'Time to clean up! Put each thing back where it goes.' : sign === 'lands' ? w[0] : sign === 'wrong' ? `Not there. ${w[1]}`
     : sign === 'want' ? `All clean! Now your friend wants ${TIDY_WORDS[room.want][3]}. Where are ${TIDY_WORDS[room.want][2]}?` : sign === 'notHere' ? `Look again. ${TIDY_WORDS[room.want][1]}`
       : sign === 'found' ? `Here it is! ${TIDY_WORDS[room.want][1]}` : 'Every room is clean! Now everyone can find things the next time.';
+}
+
+// Find the Feeling (Feelings, friends and staying healthy, after Happy, sad, mad and scared). Something happens to a friend whose face is
+// still empty, and the child puts on the face that fits. Since two children can feel two ways about one thing, the words always give the sign
+// the lesson teaches, on the face (a tear, a big smile, eyebrows that squeeze down, eyes open wide) or in the body (hot, with tight fists;
+// a heart that beats fast, wanting to hide). Five friends: two faces to pick from, then three, then four; the fourth friend gives a body's sign;
+// and the fifth one's feeling changes, so a second face follows the first. No feeling is called wrong, only a face that does not fit.
+export const FEEL_FACES = ['happy', 'sad', 'mad', 'scared'];
+export const FEEL_CHOICES = [2, 3, 4, 4, 4];
+export const FEEL_SIGNS = { happy: 'a big smile', sad: 'a tear', mad: 'eyebrows that squeeze down', scared: 'wide-open eyes' };
+export function feelFriends(round) {
+  const rnd = lcgRandom(round * 5303 + 419); const body = pick(rnd, ['mad', 'scared']); const firsts = shuffle(rnd, FEEL_FACES.filter((f) => f !== body));
+  const last = pick(rnd, ['sad', 'mad', 'scared'].filter((f) => f !== body));
+  return FEEL_CHOICES.map((n, k) => {
+    const feel = k < 3 ? firsts[k] : k === 3 ? body : last; const parts = [{ feel, sign: k === 3 ? 'body' : 'face' }, ...(k === 4 ? [{ feel: 'happy', sign: 'face' }] : [])];
+    return { who: (round + k) % 4, parts, faces: shuffle(rnd, [feel, ...shuffle(rnd, FEEL_FACES.filter((f) => f !== feel)).slice(0, n - 1)]) };
+  });
+}
+// What happens, in the lesson's own words, for a girl or a boy (the looks of KID_LOOKS in ui.jsx: the first and the last are girls).
+export function feelSay(sign, q, part = 0, face = null) {
+  const girl = q.who === 0 || q.who === 3; const she = girl ? 'she' : 'he'; const her = girl ? 'her' : 'his'; const Her = capFirst(her); const p = q.parts[part];
+  if (sign === 'end') return 'You found every feeling! Every feeling is okay to have.';
+  if (sign === 'yes') return `${capFirst(she)} feels ${p.feel}. A ${p.feel} face has ${FEEL_SIGNS[p.feel]}.`;
+  if (sign === 'no') return `A ${face} face has ${FEEL_SIGNS[face]}. ${p.sign === 'body' ? `Listen again. ${p.feel === 'mad' ? `${Her} fists are tight.` : `${Her} heart beats fast.`}` : `Find the face with ${FEEL_SIGNS[p.feel]}.`}`;
+  const now = part ? 'Then a' : 'A';
+  const told = p.feel === 'happy' ? `${now} friend comes to play, and ${she} has a big smile.` : p.feel === 'sad' ? `${Her} balloon floats away, and a tear rolls out.`
+    : p.feel === 'mad' ? (p.sign === 'body' ? `Somebody grabs ${her} toy. ${capFirst(she)} feels hot, and ${her} fists are tight.` : `Somebody grabs ${her} toy, and ${her} eyebrows squeeze down.`)
+      : p.sign === 'body' ? `Boom goes the thunder! ${Her} heart beats fast, and ${she} wants to hide.` : `Boom goes the thunder, and ${her} eyes open wide.`;
+  return `${told} How does ${she} feel${part ? ' now' : ''}?`;
 }
 // GA:end
 
@@ -113567,6 +113603,7 @@ export const COURSE_GAMES = {
   'writing-k': ['pairs-writing-k'],   // pass QU: one little word makes two pictures different
   // GA (pass RC): a game for each pre-K 3 course that had none.
   'my-world-pk3': ['sort-my-world'],   // Put It Back: every thing has a place where it goes, as Clean-up time teaches
+  'feelings-pk3': ['face-feelings'],   // Find the Feeling: the four faces of Happy, sad, mad and scared, and what happened to somebody
 };
 // The games that went from one course to another (pass RA, engineer RG1). In plain terms: a game belongs to the course that teaches its
 // rule, so now and then one moves, and a child who had it open where it was keeps it (keptGames, below). COURSE_GAMES, above, says

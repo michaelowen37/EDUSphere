@@ -20985,7 +20985,7 @@ function KidMouth({ k, feel }) {
 }
 // One child: hair behind, shoulders, ears, face, cheeks, the hair over the forehead, then the feeling's brows, eyes and mouth (a
 // sad face adds a tear). Without a feeling the child smiles, as the friends of Whose Turn Next do.
-function KidFace({ k, feel = 'happy' }) {
+function KidFace({ k, feel = 'happy', blank = false }) {   // blank: a head with no face on it yet (Find the Feeling, pass RC)
   const ear = <g><path d="M28 44.4 C23.6 42.8 21.6 47.6 23 51.4 C24 54 26 55.6 28.8 55 Z" fill={k.skin} stroke={k.line} strokeWidth="1.2" strokeLinejoin="round" /><path d="M26.8 47.4 C24.8 47.4 24.6 50.4 26.2 52.2" fill="none" stroke={k.shade} strokeWidth="1.3" strokeLinecap="round" /></g>;
   return (
     <g>
@@ -20996,11 +20996,13 @@ function KidFace({ k, feel = 'happy' }) {
       <ellipse cx="36.6" cy="57" rx="4.6" ry="2.8" fill="#EE8F7E" opacity="0.38" />
       <ellipse cx="63.4" cy="57" rx="4.6" ry="2.8" fill="#EE8F7E" opacity="0.38" />
       {k.front}
+      {!blank && <g>
       <KidBrows k={k} feel={feel} />
       <KidFeelingEyes k={k} feel={feel} />
       <path d="M51.6 52 Q53.6 56 51 57.4 Q49.8 58 48.4 57.4" fill="none" stroke={k.shade} strokeWidth="1.5" strokeLinecap="round" />
       <KidMouth k={k} feel={feel} />
       {feel === 'sad' && <path d="M38.4 53.6 C37 56.4 36.4 58 37.6 59.2 C38.8 60.2 40.4 59.4 40.2 57.8 C40 56.6 39.2 55.2 38.4 53.6 Z" fill="#7FB6E8" stroke="#4E86BC" strokeWidth="0.8" />}
+      </g>}
     </g>
   );
 }
@@ -23616,9 +23618,49 @@ function PutBackGame({ round, onScore = null, demo = false }) {
     </GaBoard>
   );
 }
+
+// Find the Feeling (Feelings, friends and staying healthy). A friend stands with no face yet, beside a picture of what happened. Drag the face
+// that fits up to the friend, or tap it. A face that does not fit is tried on for a moment, and its sign is named. feelFriends deals the five
+// friends and feelSay has the words (logic.mjs). The best counts the friends found with no miss.
+const FEEL_DRAWN = { happy: 'happy', sad: 'sad', mad: 'angry', scared: 'scared' };   // the face each feeling wears in KidFace
+// What happened, drawn 40 wide and 46 tall: a friend with a ball, a balloon on its way up, a hand on the teddy, or a storm.
+const feelScene = (feel, who, calm) => (feel === 'happy' ? <g><g transform="translate(-1 2) scale(0.36)"><KidFace k={KID_LOOKS[(who + 1) % 4]} feel="happy" /></g>{gaPic('ball', 30, 36, 15)}</g>
+  : feel === 'sad' ? <g className={calm ? undefined : 'edu-rise'}>{gaPic('balloon', 24, 17, 30)}</g>
+    : feel === 'mad' ? <g>{gaPic('teddy', 17, 25, 29)}<path d="M41 34 L27 27" stroke="#2E2E2E" strokeWidth="9" strokeLinecap="round" /><path d="M41 34 L33 30" stroke={KID_LOOKS[(who + 2) % 4].shirt} strokeWidth="7" strokeLinecap="round" /><path d="M31 29 L27 27" stroke={KID_LOOKS[(who + 2) % 4].skin} strokeWidth="7" strokeLinecap="round" /><path d="M27 24 L21.6 23 M26 27 L20.6 27 M27 30 L22 31.4" stroke="#2E2E2E" strokeWidth="4" strokeLinecap="round" /><path d="M27 24 L21.6 23 M26 27 L20.6 27 M27 30 L22 31.4" stroke={KID_LOOKS[(who + 2) % 4].skin} strokeWidth="2.6" strokeLinecap="round" /></g>
+      : <g><path d="M8 20 Q-1 20 1 12 Q3 5 11 7 Q14 -1 23 1 Q31 2 31 9 Q40 9 38 16 Q37 20 31 20 Z" fill="#6B7688" stroke="#2E2E2E" strokeWidth="1" strokeLinejoin="round" /><path d="M21 21 L12 33 L18.4 33 L14 45 L28 29.6 L21.4 29.6 L27 21 Z" fill="#F4C52E" stroke="#2E2E2E" strokeWidth="1" strokeLinejoin="round" /></g>);
+const feelHead = (who, feel, x, y, w) => <svg x={x - w / 2} y={y - w * 0.57} width={w} height={w * 1.14} viewBox="20 12 60 68.4"><KidFace k={KID_LOOKS[who]} feel={FEEL_DRAWN[feel]} /></svg>;
+function FindFeelingGame({ round, onScore = null, demo = false }) {
+  const friends = useMemo(() => feelFriends(round), [round]); const g = useGaGame({ items: friends, round, line: feelSay, onScore, demo }); const q = g.q;
+  const [part, setPart] = useState(0); const [worn, setWorn] = useState(null); const [wrong, setWrong] = useState(null); const timer = useRef(null); const calm = prefersReducedMotion();
+  useEffect(() => { clearTimeout(timer.current); setPart(0); setWorn(null); setWrong(null); return () => clearTimeout(timer.current); }, [q]);
+  const p = q.parts[Math.min(part, q.parts.length - 1)];
+  const put = (face) => {
+    if (g.off) return; if (typeof playTap === 'function') playTap(); clearTimeout(timer.current); setWorn(face);
+    if (face === p.feel) { setWrong(null); if (part + 1 < q.parts.length) g.hold(feelSay('yes', q, part), () => { setPart(part + 1); setWorn(null); g.say(feelSay('start', q, part + 1)); }); else g.win(feelSay('yes', q, part)); return; }
+    setWrong(face); g.miss(feelSay('no', q, part, face)); timer.current = setTimeout(() => { setWorn(null); setWrong(null); }, 2200);
+  };
+  const d = useGaDrag(g.off, put, (face, x, y) => { if (y < 62) put(face); });
+  const n = q.faces.length; const at = (i) => [50 + (i - (n - 1) / 2) * (n > 3 ? 24 : 30), 81]; const again = () => speak(feelSay('start', q, part));
+  const order = [...q.faces].sort((a, b) => (d.drag && d.drag.what === a ? 1 : 0) - (d.drag && d.drag.what === b ? 1 : 0));
+  return (
+    <GaBoard g={g} start={feelSay('start', q)} end="You found every feeling!" again={again} askKey={`${part}|${worn}|${d.drag ? 1 : 0}`} label="A friend with no face yet, what happened, and faces to pick from" dots="Friend" sceneRef={d.scene} hands={d.hands}
+      texts={[{ who: 0, parts: [{ feel: 'scared', sign: 'body' }] }, { who: 0, parts: [{ feel: 'mad', sign: 'body' }] }].flatMap((x) => [feelSay('start', x), feelSay('no', x, 0, 'happy')]).concat(feelSay('no', { who: 0, parts: [{ feel: 'scared', sign: 'face' }] }, 0, 'mad'), 'You found every feeling! 5 right the first time. Tap the round arrow for more.')}
+      attrs={{ 'data-feel-answer': g.done ? '' : p.feel, 'data-feel-faces': q.faces.join(' ') }}>
+      <rect width="100" height="100" rx="5" fill="#DDEFF6" /><path d="M0 46 Q50 38 100 46 V64 H0 Z" fill="#BFDDA2" /><path d="M0 62 H100 V95 Q100 100 95 100 H5 Q0 100 0 95 Z" fill="#FBF1DC" /><path d="M0 62 H100" stroke="#C9A66B" strokeWidth="1" />
+      <g key={`${g.k}-${part}`} transform="translate(59 9)">{feelScene(p.feel, q.who, calm)}</g>
+      <g data-feel-friend="" data-demo-drop={demo ? '' : undefined}><rect x="2" y="2" width="54" height="58" fill="transparent" />
+        <g transform="translate(-1 2) scale(0.6)"><KidFace k={KID_LOOKS[q.who]} feel={FEEL_DRAWN[worn] || 'happy'} blank={!worn} />{!worn && <ellipse cx="50" cy="53" rx="15" ry="16" fill="#FFFFFF" opacity="0.55" stroke="#2E2E2E" strokeWidth="1.6" strokeDasharray="4 3" />}</g>
+        {wrong && gaMiss(4, 3, 50, 57)}</g>
+      {order.map((face) => { const i = q.faces.indexOf(face); const up = d.drag && d.drag.what === face; const [x, y] = up ? [d.drag.x, d.drag.y] : at(i); return (
+        <g key={`${g.k}-${face}`} role="button" tabIndex={0} aria-label={`A ${face} face`} data-feel-face={face} data-demo-drag={demo && !g.off && face === p.feel ? '' : undefined} onPointerDown={d.lift(face)} onKeyDown={pressKeys(() => put(face))} style={{ cursor: 'grab', touchAction: 'none', opacity: worn === face && !up ? 0.35 : 1 }}>
+          <rect x={x - 11.6} y={y - 15} width="23.2" height="30" rx="5" fill={up ? 'transparent' : '#FFFFFF'} stroke={up ? 'none' : '#C9A66B'} strokeWidth="0.8" />{feelHead(q.who, face, x, y, up ? 26 : 21)}{wrong === face && gaMiss(x - 11.6, y - 15, 23.2, 30)}
+        </g>); })}
+    </GaBoard>
+  );
+}
 // GA:end
 // The boards a game has to itself while its kind has others (GA, pass RC), by the game's id.
-const GA_BOARDS = { 'sort-my-world': PutBackGame };
+const GA_BOARDS = { 'sort-my-world': PutBackGame, 'face-feelings': FindFeelingGame };
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   set: SetGame, steps: StepsGame,   // GB (pass QZ)
   // GC (pass QZ)
@@ -23679,6 +23721,7 @@ function gameInstructionsAll(game) {
   if (game.kind === 'ask') return 'Something a friend said and four questions. Tap the question that is about what they said; a question about something else gets a red-brown edge. Six a round, and the clock counts up.';
   if (game.kind === 'room') return 'A line somebody said and four rooms: friends, class, a job interview, a text to a grandparent. Tap the room the line fits. Six lines a round, and the clock counts up. Drag the card onto its box, tap the box, or press its number.';
   if (game.kind === 'filler') return 'A line from a talk with filler words dropped into it: um, like, you know and their cousins. Tap every filler to strike it out; a real word gets a red-brown edge. When the line is clean, it shows without its fillers, and the next comes. Five lines, and the clock counts up.';
+  if (game.kind === 'face' && game.face === 'put') return 'Something happens to a friend whose face is still empty. Listen for the sign, a tear, a big smile, eyebrows that squeeze down or eyes open wide, and drag the face that fits up to your friend, or tap it. Sometimes the sign is in the body: tight fists, or a heart that beats fast. Five friends, no clock, and the last friend feels one way and then another. Every feeling is okay to have.';
   if (game.kind === 'face') return 'A face and four feeling words. Read the eyebrows, the eyes and the mouth, and tap the word for what the face is feeling. Six faces a round, every feeling once, and the clock counts up. Drag the face onto its feeling, tap the word, or press its number.';
   if (game.kind === 'recall') return 'Five words appear for four seconds and then hide. Hold them in mind, then tap the one of four that was on the list. Five lists, and the clock counts up.';
   if (game.kind === 'reason') return 'A claim and a reason. Ask whether the reason bears on the claim at all, because a reason can be true and still have nothing to do with it, and tap Supports it or Does not. Six pairs a round, and the clock counts up. Flick the card left or right, tap a button, or press an arrow key.';
@@ -24440,6 +24483,7 @@ function bestLine(game, kept) {
   if (game.kind === 'path' && game.young) return null;
   if (game.kind === 'spot' && game.spot === 'letters') return null;   // Find the Letter keeps no score (pass MM)
   if (game.kind === 'catch' && game.young) return kept.run > 0 ? `${kept.run} in a row` : null;   // a young catch shows its longest run (CatchGame), and nothing until it has one
+  if (GA_BOARDS[game.id]) return `${kept.best} ${kept.best === 1 ? 'first try' : 'first tries'}`;   // GA (pass RC): these boards keep no clock and count what came right the first time
   if (BEST_SECONDS.has(game.kind)) return `${kept.best}s`;
   if (BEST_WORDS[game.kind]) { const [one, many] = BEST_WORDS[game.kind]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
   if (BEST_NONE.has(game.kind)) return null;
@@ -24472,6 +24516,7 @@ function GameThumb({ kind, game = null }) {
   if (game && game.kind === 'because') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="9" y="10" width="22" height="4" rx="1.5" fill={k} opacity="0.85" /><rect x="9" y="18" width="22" height="4" rx="1.5" fill={B.green} opacity="0.9" /><rect x="9" y="25" width="22" height="4" rx="1.5" fill="none" stroke={k} strokeWidth="1" /><rect x="9" y="32" width="22" height="4" rx="1.5" fill={B.green} opacity="0.9" /></svg>;
   if (game && game.kind === 'reason') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="9" y="11" width="22" height="5" rx="2" fill={k} opacity="0.85" /><path d="M9 23h14" stroke={k} strokeWidth="1.5" strokeLinecap="round" /><path d="M26 21l3 3 5-5" fill="none" stroke={B.green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><path d="M9 29h10" stroke={k} strokeWidth="1.5" strokeLinecap="round" /></svg>;
   if (game && game.kind === 'recall') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="9" y="10" width="9" height="5" rx="1.5" fill={k} opacity="0.7" /><rect x="21" y="10" width="10" height="5" rx="1.5" fill={k} opacity="0.7" /><rect x="9" y="18" width="11" height="5" rx="1.5" fill={k} opacity="0.7" /><rect x="9" y="26" width="22" height="5" rx="1.5" fill="none" stroke={B.green} strokeWidth="1.2" strokeDasharray="2 1.5" /><text x="25" y="22.5" fontSize="7" fontWeight="700" fill={B.green}>?</text></svg>;
+  if (game && game.kind === 'face' && game.face === 'put') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{feelHead(3, 'happy', 11, 15, 19)}{feelHead(1, 'sad', 28, 25, 20)}</svg>;
   if (game && game.kind === 'face') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><circle cx="20" cy="21" r="15" fill="#F5CBA7" stroke={k} strokeWidth="1" /><circle cx="14" cy="18" r="1.8" fill={k} /><circle cx="26" cy="18" r="1.8" fill={k} /><path d="M13 26q7 6 14 0" fill="none" stroke={k} strokeWidth="1.6" strokeLinecap="round" /></svg>;
   if (game && game.kind === 'filler') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><path d="M9 14h8M21 14h10M9 21h6M9 28h14M27 28h4" stroke={k} strokeWidth="2.2" strokeLinecap="round" /><path d="M16 19l6 4M16 23l6-4" stroke={B.clay} strokeWidth="2" strokeLinecap="round" /></svg>;
   if (game && game.kind === 'room') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="6" width="14" height="12" rx="2" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="22" y="6" width="14" height="12" rx="2" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="4" y="22" width="14" height="12" rx="2" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="22" y="22" width="14" height="12" rx="2" fill={B.green} stroke={k} strokeWidth="1" /><path d="M25 28h8" stroke="#fff" strokeWidth="2" strokeLinecap="round" /></svg>;

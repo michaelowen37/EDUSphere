@@ -23545,9 +23545,9 @@ function useYoungSteps({ steps, askOf, end, onScore = null, demo = false }) {
   return { k, q, at, setAt, done, note, first, holding, open, later, right, wrong, tell, again, twice, words: done ? end : note ? note.text : askOf(q) };
 }
 // The words at the top of the five boards, with the speaker beside them. lines: every line the board can say, so the row keeps one height.
-function YoungWords({ g, lines }) {
+function YoungWords({ g, lines, speaker }) {
   return (
-    <SpokenRow margin="0 0 6px" minHeight={44} texts={lines} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{t}</p>} speaker={!g.holding && !g.done && canSpeak() && <HearAgain data-demo-replay="" onClick={g.again} />}>
+    <SpokenRow margin="0 0 6px" minHeight={44} texts={lines} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{t}</p>} speaker={!g.holding && !g.done && canSpeak() && speaker}>
       <p data-demo-look="" data-gb-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: g.note && g.note.good ? B.green : B.ink }}>{g.words}</p>
     </SpokenRow>
   );
@@ -23595,7 +23595,7 @@ function ThenGame({ round, onScore = null, demo = false }) {
   const size = q.choices.length > 2 ? 30 : 38;
   return (
     <div className="edu-game-box" data-then-next={g.done ? '' : q.next} data-then-page={g.done ? 'done' : g.k} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 10 }}>
-      <YoungWords g={g} lines={steps.flatMap((s) => [thenSay('ask', s), ...(s.surprise ? [thenSay('match', s), thenSay('surprise', s)] : [thenSay('right', s), thenSay('wrong', s)])])} />
+      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={g.again} />} lines={steps.flatMap((s) => [thenSay('ask', s), ...(s.surprise ? [thenSay('match', s), thenSay('surprise', s)] : [thenSay('right', s), thenSay('wrong', s)])])} />
       <svg viewBox="0 0 208 110" role="img" aria-label={g.done ? 'The book is closed.' : `An open book. ${q.say}`} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 330px) * 1.9)))', margin: '0 auto' }}>
         <path d="M2 4 Q52 -2 104 4 Q156 -2 206 4 V106 Q156 101 104 107 Q52 101 2 106 Z" fill="#B5523B" stroke="#5E2418" strokeWidth="2" strokeLinejoin="round" />
         {g.done ? <g><path d="M104 4 V107" stroke="#5E2418" strokeWidth="2" />{[['sun', 12], ['happy', 62], ['ball', 112], ['coat', 162]].map(([n, x]) => <g key={n} transform={`translate(${x - 2} 34) scale(0.38)`}><rect width="100" height="100" rx="8" fill="#FFFFFF" /><ThenArt name={n} /><rect width="100" height="100" rx="8" fill="none" stroke="#5E2418" strokeWidth="4" /></g>)}</g>
@@ -23633,7 +23633,7 @@ function LoadGame({ round, onScore = null, demo = false }) {
   const letGo = () => { if (!drag) return; const [x, y] = drag; const tapped = onlyTapped(from.current[0], from.current[1], x, y); setDrag(null); if (tapped ? !g.twice(`put${on}`) : y < 46) move('put'); };
   return (
     <div className="edu-game-box" data-load-want={g.done ? '' : q.want} data-load-on={on} data-load-truck={g.done ? 'done' : g.k} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
-      <YoungWords g={g} lines={[...steps.map((s) => loadSay('ask', s)), ...['few', 'many'].map((w) => loadSay(w, { start: 0, want: 7 }, 8)), loadSay('right', { want: 7 }), loadSay('end')]} />
+      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={g.again} />} lines={[...steps.map((s) => loadSay('ask', s)), ...['few', 'many'].map((w) => loadSay(w, { start: 0, want: 7 }, 8)), loadSay('right', { want: 7 }), loadSay('end')]} />
       <svg ref={scene} viewBox="0 0 200 168" role="group" aria-label="A truck with ten places, and a crate of blocks" onPointerMove={carry} onPointerUp={letGo} onPointerCancel={() => setDrag(null)} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.19)))', margin: '0 auto', touchAction: 'none' }}>
         <rect width="200" height="168" rx="8" fill="#DDEBF2" /><rect y="88" width="200" height="80" fill="#C7D9A8" /><rect y="84" width="200" height="15" fill="#B9B4AA" />
         <g key={g.k} className={calm ? undefined : 'edu-rise'} style={{ transform: gone && !calm ? 'translateX(230px)' : 'none', transition: gone && !calm ? 'transform 1.6s ease-in 0.9s' : 'none' }}>
@@ -23683,7 +23683,7 @@ function TeddyGame({ round, onScore = null, demo = false }) {
     </div>); };
   return (
     <div className="edu-game-box" data-teddy-spot={g.done ? '' : q.spot} data-teddy-way={q.way} data-teddy-room={g.done ? 'done' : g.k} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
-      <YoungWords g={g} lines={[...['room', 'map'].flatMap((way) => [teddySay('ask', { way }), teddySay('right', { way, spot: 'between' }), teddySay('wrong', { way }, 'between')]), teddySay('end')]} />
+      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={g.again} />} lines={[...['room', 'map'].flatMap((way) => [teddySay('ask', { way }), teddySay('right', { way, spot: 'between' }), teddySay('wrong', { way }, 'between')]), teddySay('end')]} />
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12, padding: '4px 0' }}>{side(true)}{side(false)}</div>
       {gameDots(steps.length, g.k, g.done, 'Room')}
       <Done show={g.done} />
@@ -23710,7 +23710,7 @@ function TubGame({ round, onScore = null, demo = false }) {
   const spot = { float: [34, 54], sink: [34, 84] };
   return (
     <div className="edu-game-box" data-tub-step={g.done ? 'done' : g.k} data-tub-thing={q.thing || ''} data-tub-want={q.want ? q.want.join(' ') : ''} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
-      <YoungWords g={g} lines={[tubSay('ask', { thing: 'mug' }), tubSay('guessed', { thing: 'mug' }, 'float'), tubSay('tried', { thing: 'mug' }, 'float'), tubSay('end')]} />
+      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={g.again} />} lines={[tubSay('ask', { thing: 'mug' }), tubSay('guessed', { thing: 'mug' }, 'float'), tubSay('tried', { thing: 'mug' }, 'float'), tubSay('end')]} />
       {q.thing ? <svg viewBox="0 0 150 104" role="group" aria-label="A tub of water" style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.44)))', margin: '0 auto' }}>
         <clipPath id={`${uid}t`}><rect width="150" height="104" rx="5" /></clipPath><g clipPath={`url(#${uid}t)`}>
           {oo3uiPieces(tub.filter((p) => p.what === 'room' || p.what === 'water'), OH1_INK, 1.2, `${uid}a`)}
@@ -23763,7 +23763,7 @@ function PlanGame({ round, onScore = null, demo = false }) {
   const long = steps.find((s) => s.change && s.friends.length === 3);
   return (
     <div className="edu-game-box" data-plan-step={g.done ? 'done' : g.k} data-plan-phase={phase} data-plan-answer={phase === 'who' && !g.holding ? q.plan.indexOf(part) : ''} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
-      <YoungWords g={{ ...g, again }} lines={[...steps.map((s) => planSay('ask', s)), planSay('change', long), ...steps.flatMap((s) => s.asks.flatMap((p) => [planSay('over', s, p, s.plan.indexOf(p)), planSay('wrong', s, p, 1)]))]} />
+      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={again} />} lines={[...steps.map((s) => planSay('ask', s)), planSay('change', long), ...steps.flatMap((s) => s.asks.flatMap((p) => [planSay('over', s, p, s.plan.indexOf(p)), planSay('wrong', s, p, 1)]))]} />
       <svg viewBox="0 0 200 90" role="img" aria-label="What the friends are making" style={{ display: 'block', width: 'min(100%, max(200px, calc((100vh - 400px) * 2.2)))', margin: '0 auto' }}><rect width="200" height="90" rx="8" fill="#F6F1E6" stroke="#8A7A58" strokeWidth="1.2" />{planArt(q.job, PLAN_JOBS[q.job].parts.map((p) => p[0]), g.done ? q.asks : did)}</svg>
       {!g.done && <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 8 }}>
         {q.friends.map((f, i) => { const miss = at.miss === i; const mine = !shown ? null : plan[i]; return (

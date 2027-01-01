@@ -5686,9 +5686,11 @@ export function breakevenRounds(round) {
 // (swapMove), the made word is sounded as it stands (swapRun), and swapRounds deals a whole game from its round number. The screens only draw.
 // -----------------------------------------------------------------------------------------------------------------
 // The words of each game. Every one has a drawing and is said in a lesson of the game's own course (the rules test reads both).
+// Nut and net left the ladder in pass RC, with the lessons that say them, which went to the second half of its course. No drawn word of the first half is one
+// letter from a ladder word but pig, which the game never makes (swapUnkind), so none took their place.
 export const SWAP_WORDS = {
   one: ['cat', 'hat', 'bat', 'can', 'van', 'pan', 'fan', 'cap', 'cup', 'map', 'mop', 'net', 'nut', 'hut', 'hen', 'pen', 'bag', 'bug', 'rug', 'bus'],
-  ladder: ['cat', 'hat', 'bat', 'can', 'van', 'pan', 'fan', 'cap', 'map', 'pin', 'pine', 'cane', 'cape', 'tape', 'cub', 'cube', 'tub', 'cup', 'nut', 'hut', 'net', 'bath', 'path', 'cab', 'crab', 'crib', 'ship', 'shop', 'chip', 'chin'],
+  ladder: ['cat', 'hat', 'bat', 'can', 'van', 'pan', 'fan', 'cap', 'map', 'pin', 'pine', 'cane', 'cape', 'tape', 'cub', 'cube', 'tub', 'cup', 'hut', 'bath', 'path', 'cab', 'crab', 'crib', 'ship', 'shop', 'chip', 'chin'],
 };
 // How many new words a game makes: six pictures on the line, eight rungs on the ladder.
 export const SWAP_LENGTH = { one: 6, ladder: 8 };

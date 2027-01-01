@@ -99,7 +99,7 @@ const LONG_CUT = { 'counting-pk3': ['very-first-steps-pk3', 14], 'feelings-pk3':
   'talking-pk4': ['first-sounds-pk', 13], 'letters-pk4': ['first-sounds-pk', 14], 'stories-pk4': ['first-sounds-pk', 16], 'shapes-k': ['counting-k', 9], 'words-k': ['letters-k', 23], 'reading-1b': ['reading-1', 17], 'texas-1': ['history-1', 14] };
 const LONG_KEPT = { 'very-first-steps-pk3': 12, 'listen-and-point-pk3': 14, 'first-steps-pk': 17, 'first-sounds-pk': 11, 'counting-k': 16, 'letters-k': 16, 'reading-1': 16, 'history-1': 15 };
 // The games that went with their lessons, each from the course a child may have earned it in to the one that teaches it now.
-const LONG_GAMES = { 'set-cups': ['very-first-steps-pk3', 'counting-pk3'], 'drum-first-steps': ['first-steps-pk', 'arts-pk4'], 'pairs-first-steps': ['first-steps-pk', 'counting-pk4'], 'spot-first-sounds': ['first-sounds-pk', 'letters-pk4'], 'catch-circles': ['counting-k', 'shapes-k'], 'swap-letters-k': ['letters-k', 'words-k'], 'pairs-history-1': ['history-1', 'texas-1'] };
+const LONG_GAMES = { 'set-cups': ['very-first-steps-pk3', 'counting-pk3'], 'drum-first-steps': ['first-steps-pk', 'arts-pk4'], 'spot-first-sounds': ['first-sounds-pk', 'letters-pk4'], 'catch-circles': ['counting-k', 'shapes-k'], 'swap-letters-k': ['letters-k', 'words-k'] };
 const cutParts = (...old) => old.flatMap((id) => [id, ...Object.keys(LONG_CUT).filter((to) => LONG_CUT[to][0] === id)]);
 const cutWhole = (id) => ({ ...L.getCourse(id), modules: cutParts(id).flatMap((c) => L.getCourse(c).modules).sort((a, b) => a.order - b.order) });
 // The pre-K 3 kinds whose questions say why each wrong choice does not fit (pass MH): every kind the two pre-K 3 courses use,
@@ -22301,15 +22301,14 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   ok('every course has a game students can see today, not only a map waiting for its painting', L.COURSES.every((c) => (L.COURSE_GAMES[c.id] || []).some((id) => kindOf(id) !== 'map')));
   const twoOfAKind = L.COURSES.filter((c) => new Set((L.COURSE_GAMES[c.id] || []).map(kindOf)).size < (L.COURSE_GAMES[c.id] || []).length).length;
   ok('no course holds two games of one kind (the element pairs left physics for the periodic table, 2026-09-25)', twoOfAKind === 0, `${twoOfAKind}`);
-  // Look Closely (pass ML, the game check; Find the Match until its second read): every picture it deals is one a lesson line of its course draws (Numbers, sizes and time since pass RC, First Steps until then), every board of
+  // Look Closely (pass ML, the game check; Find the Match until its second read): every picture it deals is one a lesson line of its course draws (Shapes, patterns and matching, First Steps until pass RC), every board of
   // three pairs holds two of each of three pictures, one couple of them almost alike (a fox and a cat, or a whale and a
   // fish), never a square with a rectangle, and the course's game is it.
   {
     const deck = L.PAIR_PICS['first-steps']; const drawn = new Set();
     const walk = (v) => { if (!v || typeof v !== 'object') return; if (Array.isArray(v)) { v.forEach(walk); return; } if (v.kind && v.name) drawn.add(`${v.kind}:${v.name}`);
-      // A picture graph names its rows in one string (fish2.pig2.dog3), each row a picture drawn so many times (pass RC: the fish of Reading a picture graph).
-      if (v.kind === 'graph') String(v.show).split('.').forEach((row) => drawn.add(`pic:${row.replace(/\d+$/, '')}`)); Object.values(v).forEach(walk); };
-    L.getCourse('counting-pk4').modules.forEach((m) => (L.MODULES.find((x) => x.id === m.id).lesson.script || []).forEach((line) => walk(line.show)));
+      Object.values(v).forEach(walk); };
+    L.getCourse('first-steps-pk').modules.forEach((m) => (L.MODULES.find((x) => x.id === m.id).lesson.script || []).forEach((line) => walk(line.show)));
     const undrawn = deck.pics.filter((t) => !drawn.has(t));
     let bad = 0; const couples = new Set();
     for (let r = 0; r < 400; r++) {
@@ -22318,7 +22317,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
       if (cards.length !== 6 || kinds.length !== 3 || !kinds.every((t) => cards.filter((c) => c === t).length === 2 && deck.pics.includes(t)) || !couple || (kinds.includes('shape:square') && kinds.includes('shape:rectangle'))) bad++;
     }
     const game = L.GAMES.find((g) => g.id === 'pairs-first-steps');
-    ok('Look Closely deals only pictures its course\'s lines draw, and every board holds an almost-alike couple (a fox and a cat, or a whale and a fish)', undrawn.length === 0 && bad === 0 && couples.size === 2 && game && game.young && !game.deck && L.COURSE_GAMES['counting-pk4'].join() === 'pairs-first-steps', `undrawn ${undrawn.join(',')}; bad boards ${bad}; couples ${[...couples].join(' ')}`);
+    ok('Look Closely deals only pictures its course\'s lines draw, and every board holds an almost-alike couple (a fox and a cat, or a whale and a fish; the bee, which left with Bigger and smaller, is drawn by none)', undrawn.length === 0 && bad === 0 && couples.size === 2 && game && game.young && !game.deck && L.COURSE_GAMES['first-steps-pk'].slice(0, 2).join() === 'pairs-first-steps,dots-fish' && !deck.pics.includes('pic:bee') && !drawn.has('pic:bee'), `undrawn ${undrawn.join(',')}; bad boards ${bad}; couples ${[...couples].join(' ')}`);
   }
   // The Fish (pass MM, round one's game check): it moved from First Sounds and Letters, which does not teach counting, to First
   // Steps, whose Connect the Dots counts to ten and names a fish, so it has ten dots where it had eleven.
@@ -23156,11 +23155,11 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     // Q45 (pass MM, Mikey: "Q45 - yes C"): from pre-K 3 to grade 2 a course's own game opens at its first celebration, when every
     // lesson is passed once; from grade 3 up it still waits for every star. Rounds on two days: the first passes, the second stars.
     { const passRound = (moduleId, at) => ({ type: 'attempt_completed', at, startedAt: at, moduleId, seed: 1, core: [], review: null, coreCorrect: 5, coreTotal: 5 });
-      const fsk = L.getCourse('counting-pk4'); const fsList = L.playList({ courses: [fsk], young: true });
+      const fsk = L.getCourse('first-steps-pk'); const fsList = L.playList({ courses: [fsk], young: true });
       const once = fsk.modules.map((m) => passRound(m.id, '2026-10-20T10:00:00.000Z'));
       const bus = L.getCourse('business-3'); const busList = L.playList({ courses: [bus], young: false });
       const bOnce = bus.modules.map((m) => passRound(m.id, '2026-10-20T10:00:00.000Z')); const bTwice = [...bOnce, ...bus.modules.map((m) => passRound(m.id, '2026-10-21T10:00:00.000Z'))];
-      ok("Q45: with Q170's switch turned off, Look Closely, in Numbers, sizes and time since pass RC, opens when every lesson of it is passed once, the first celebration, and not one lesson sooner", L.isCourseCompleted(L.deriveProgress(once).passedIds, fsk) && !L.isCourseFinished(L.deriveProgress(once).masteredIds, fsk) && L.unlockedGameIds(once, fsList, { afterLesson: false, mazesFromDayOne: false }).has('pairs-first-steps') && !L.unlockedGameIds(once.slice(0, -1), fsList, { afterLesson: false, mazesFromDayOne: false }).has('pairs-first-steps'));
+      ok("Q45: with Q170's switch turned off, Look Closely, in Shapes, patterns and matching, opens when every lesson of it is passed once, the first celebration, and not one lesson sooner", L.isCourseCompleted(L.deriveProgress(once).passedIds, fsk) && !L.isCourseFinished(L.deriveProgress(once).masteredIds, fsk) && L.unlockedGameIds(once, fsList, { afterLesson: false, mazesFromDayOne: false }).has('pairs-first-steps') && !L.unlockedGameIds(once.slice(0, -1), fsList, { afterLesson: false, mazesFromDayOne: false }).has('pairs-first-steps'));
       ok("Q45: from grade 3 up a course's game still waits for every star (Fill the Jar stays locked after one pass of every lesson and opens after the second day's)", !L.unlockedGameIds(bOnce, busList).has('savejar-business-3') && L.isCourseFinished(L.deriveProgress(bTwice).masteredIds, bus) && L.unlockedGameIds(bTwice, busList).has('savejar-business-3'));
       ok('Q45: every course from pre-K 3 to grade 2 opens its game at the first pass, and no course from grade 3 up does', L.COURSES.every((c) => L.gameOpensAtFirstPass(c) === ['PK3', 'PK4', 'K', '1', '2'].includes(c.grade)));
       const fsLocked = fsList.filter((g) => !L.unlockedGameIds([], fsList).has(g.id)); const busLocked = busList.filter((g) => !L.unlockedGameIds([], busList).has(g.id));
@@ -47004,7 +47003,7 @@ for (const cfg of [
   const seen = (events) => { const st = new Map(L.moduleStatuses(L.deriveProgress(events), L.enabledCourseIds(events)).map((x) => [x.id, x.status])); return st.get('symbols-of-our-country'); };
   ok('history-1 is grade 1\'s second history course, its lessons ordered one by one, and a child who had the symbols lesson in civics-1 still sees it and keeps what it earned (a gap in the order and a record that turned the course off planted)', !!c && c.grade === '1' && c.subject === 'History' && c.linear === false && !orderBad(c.modules) && orderBad(c.modules.slice(1)) && !L.getCourse('civics-1').modules.some((m) => IDS.includes(m.id)) && ['passed', 'mastered'].includes(seen(before)) && L.enabledCourseIds(before).includes('history-1') && !L.enabledCourseIds([...before, L.makeCoursesEnabledEvent(['civics-1'], '2026-12-30T10:00:00.000Z')]).includes('history-1'), `${seen(before)}`);
   const deck = L.PAIR_PICS.symbols; const drawn = new Set(L.gameLessons(L.GAMES.find((g) => g.id === 'pairs-history-1')).flatMap((id) => L.getModule(id).lesson.script).filter((l) => l.show && l.show.kind === 'civic').flatMap((l) => l.show.show.split('+')).map((t) => `civic:${t}`)); let offBoard = 0; for (let r = 0; r < 200; r++) { const cards = L.pairPicsBoard('symbols', r, 4); const kinds = [...new Set(cards)]; if (cards.length !== 8 || kinds.length !== 4 || !deck.almost.some(([a, b]) => kinds.includes(a) && kinds.includes(b))) offBoard += 1; }
-  ok('Symbol Pairs deals pictures the lines of the lessons it plays draw, two of every board easy to mix up (a picture no line draws planted)', offBoard === 0 && deck.pics.every((p) => drawn.has(p)) && !drawn.has('civic:sym.lamp') && L.COURSE_GAMES['texas-1'].join() === 'pairs-history-1', deck.pics.filter((p) => !drawn.has(p)).join());
+  ok('Symbol Pairs deals pictures the lines of the lessons it plays draw, two of every board easy to mix up (a picture no line draws planted)', offBoard === 0 && deck.pics.every((p) => drawn.has(p)) && !drawn.has('civic:sym.lamp') && !deck.pics.some((p) => /^civic:one\./.test(p)) && !drawn.has('civic:one.tx') && L.COURSE_GAMES['history-1'].join() === 'pairs-history-1', deck.pics.filter((p) => !drawn.has(p)).join());
 })(); }
 
 // Kindergarten's Stories from long ago, group A (pass QX, engineer YA; qxat): the course history-k, and A home from what is near, A pot for a hide and Three very old stories. In plain
@@ -49495,12 +49494,10 @@ for (const cfg of [
 { await (async () => {
   const lines = (c) => L.getCourse(c).modules.flatMap((m) => [...(m.lesson.script || []).map((s) => s.say), ...(m.lesson.paragraphs || [])]).join(' ').toLowerCase(); const uiText = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const icons = uiText.slice(uiText.indexOf('function IconPic('));
   const said = { one: new Set(lines('words-k').match(/[a-z]+/g)), ladder: new Set(lines('reading-1').match(/[a-z]+/g)) }; const drawn = (w) => L.swapPicture(w).kind === 'pic' || new RegExp(`\\n    ${w}: `).test(icons);
-  // Since pass RC Reading, first half, holds the game and its second half says nut and net (two-words-in-one, one-or-more); kindergarten's change-a-letter, the
-  // same game's first lesson, says both, so these two words alone may be read from there.
-  const metBefore = ['nut', 'net']; const firstSaid = [...(L.getModule('change-a-letter').lesson.script || []).map((s) => s.say), ...(L.getModule('change-a-letter').lesson.paragraphs || [])].join(' ').toLowerCase().match(/[a-z]+/g);
-  const unTaught = (words, kind) => words.filter((w) => !(said[kind].has(w) || (kind === 'ladder' && metBefore.includes(w) && firstSaid.includes(w))) || !drawn(w));
+  // Until pass RC the ladder held nut and net; the lessons that say them went to Longer words and sentences, so they are words the game's own course never says now.
+  const unTaught = (words, kind) => words.filter((w) => !said[kind].has(w) || !drawn(w));
   for (const kind of ['one', 'ladder']) {
-    ok(`GD ${kind}: every word is drawn and is said in a lesson of the game's own course`, unTaught(L.SWAP_WORDS[kind], kind).length === 0, unTaught(L.SWAP_WORDS[kind], kind).join(' ')); ok(`GD ${kind}, planted: a word no lesson says, or with no drawing, is named`, unTaught(['zebu', 'cat'], kind).join() === 'zebu');
+    ok(`GD ${kind}: every word is drawn and is said in a lesson of the game's own course`, unTaught(L.SWAP_WORDS[kind], kind).length === 0, unTaught(L.SWAP_WORDS[kind], kind).join(' ')); ok(`GD ${kind}, planted: a word no lesson says, or with no drawing, is named`, unTaught(['zebu', 'cat'], kind).join() === 'zebu' && unTaught(['nut', 'net', 'cat'], 'ladder').join() === 'nut,net');
     // Every move a child could make on a screen, right or wrong, and what is wrong with a screen, if anything is.
     const movesOf = (s) => [...s.letters.flatMap((t) => L.swapReach(s.tiles, t, kind).map((m) => ({ ...m, tile: t }))), ...L.swapLeft(s.tiles, kind)]; const sounds = (t) => L.swapSounds(t).filter((x, i, l) => x !== l[i - 1]).join('|');
     const faults = (s) => { const out = []; const moves = movesOf(s); const right = moves.filter((m) => L.swapRight(s, m));
@@ -50088,13 +50085,18 @@ function withRows(list, rows, run) { const was = list.splice(0, list.length, ...
     return [...say('lost its star', less(r.said.stars, a.stars)), ...say('has a star it never earned', less(a.stars, r.said.stars)), ...say('lost its pass', less(r.said.passed, a.passed)), ...say('is shut now', less(r.said.open, a.open)), ...say('opened by itself', less(a.open, r.said.open)),
       ...say('is a game locked again', less(r.said.games, a.games)), ...say('is a story shut again', less(r.said.stories, a.stories))]; };
   // In kindergarten's math and reading the lessons open one by one, so a lesson whose neighbor went to the other half has lost that one gate; these five are all of
-  // them, each still behind what it requires by name (the plan, section 2). A child whose teacher opened the neighbor by hand, out of turn, meets the same change from
-  // the other side: one of two lessons waits for its new neighbor (the lead has it in RC2's report; take the second row away when it is mended).
-  const NEW_NEIGHBOR = { 'opened by itself': ['shapes', 'beginning-sounds', 'wait-for-the-last-sound', 'coins-k', 'tracing-small-letters'], 'is shut now': ['coins-k', 'tracing-small-letters'] }; const neighbor = (x) => Object.entries(NEW_NEIGHBOR).some(([what, ids]) => x.endsWith(what) && ids.some((id) => x.endsWith(`: ${id} ${what}`)) && (what === 'opened by itself' || /every other lesson/.test(x)));
+  // them, each still behind what it requires by name (the plan, section 2). None is ever shut: a child whose teacher opened the old neighbor by hand, out of turn,
+  // keeps the lesson after it open, though another lesson stands before it now (the names in COURSE_SPLITS' was; taken out, planted, they shut one in these
+  // records, and each of the three for a child who passed just its old neighbor and what it requires).
+  const NEW_NEIGHBOR = ['shapes', 'beginning-sounds', 'wait-for-the-last-sound', 'coins-k', 'tracing-small-letters']; const neighbor = (x) => NEW_NEIGHBOR.some((id) => x.endsWith(`: ${id} opened by itself`));
   const lost = [...old.flatMap(assigned), ...old.flatMap(kept)].filter((x) => !neighbor(x)); const splits = L.COURSE_SPLITS; const missing = Object.keys(LONG_CUT).filter((to) => !splits.some((s) => s.to === to && s.from === LONG_CUT[to][0]));
+  const bare = splits.map(({ was: gone, ...row }) => row); const shutWithout = withRows(splits, bare, () => old.flatMap(kept)).filter((x) => / is shut now$/.test(x));
+  const byHand = () => ['coins-k:counting-k', 'tracing-small-letters:letters-k', 'wait-for-the-last-sound:letters-k'].filter((x) => { const [id, from] = x.split(':'); const line = was.lessons[from]; const passed = [line[line.indexOf(id) - 1], ...(L.getModule(id).requires || [])];
+    const events = [{ type: 'courses_enabled', at: R.timeOf(0), courseIds: [from] }, ...R.fullRecord(passed.map((m, i) => [m, R.minuteOf(1, i), 5, 5]))]; return L.moduleStatuses(L.deriveProgress(events), L.enabledCourseIds(events)).find((m) => m.id === id).status !== 'available'; });
+  const handShut = byHand(); const handShutBare = withRows(splits, bare, byHand);
   const unseen = Object.keys(LONG_CUT).filter((to) => withRows(splits, splits.filter((s) => s.to !== to), () => old.flatMap(assigned).length === 0));
-  ok(`no star, pass, assigned lesson, open lesson, open game or open story of a child from before the cut is lost, and none is handed to her (${old.length} records; each of the nineteen rows of COURSE_SPLITS taken out, planted, loses lessons)`,
-    old.length >= 90 && lost.length === 0 && missing.length === 0 && unseen.length === 0, JSON.stringify({ lost: lost.length, first: lost.slice(0, 12), missing, unseen }));
+  ok(`no star, pass, assigned lesson, open lesson, open game or open story of a child from before the cut is lost, and none is handed to her (${old.length} records; each of the nineteen rows of COURSE_SPLITS taken out, planted, loses lessons, and the three old neighbors taken out shut their lessons)`,
+    old.length >= 90 && lost.length === 0 && missing.length === 0 && unseen.length === 0 && shutWithout.some((x) => x.includes(': coins-k ')) && handShut.length === 0 && handShutBare.length === 3, JSON.stringify({ shutWithout, handShut, handShutBare, lost: lost.length, first: lost.slice(0, 12), missing, unseen }));
 
   // 2. Kindergarten stays in view for a child who finished pre-K, with either old course alone too: the pre-K screen holds kindergarten back while any
   // pre-K lesson she is assigned has no star. A new course made from two old ones would hand her lessons she never met; one such lesson is planted.
@@ -50138,7 +50140,7 @@ function withRows(list, rows, run) { const was = list.splice(0, list.length, ...
     const list = L.playList({ courses: [L.getCourse(from)], young: true, events }); return list.some((g) => g.id === game) && L.unlockedGameIds(events, list).has(game); };
   const gone = Object.keys(LONG_GAMES).filter((g) => !earned(g)); const moves = L.GAME_MOVES; const notMoved = Object.entries(LONG_GAMES).filter(([g, [from, to]]) => L.gameCourse(g) !== to || !moves.some((m) => m.game === g && m.from === from && m.to === to)).map(([g]) => g);
   const stillThere = Object.keys(LONG_GAMES).filter((g) => withRows(moves, moves.filter((m) => m.game !== g), () => earned(g)));
-  ok('each of the seven games that went with its lesson is still on the list and open for a child who had earned it where it was (each move\'s row taken out, planted, locks it again)', gone.length === 0 && notMoved.length === 0 && stillThere.length === 0, JSON.stringify({ gone, notMoved, stillThere }));
+  ok('each of the five games that went with its lesson is still on the list and open for a child who had earned it where it was (each move\'s row taken out, planted, locks it again)', gone.length === 0 && notMoved.length === 0 && stillThere.length === 0, JSON.stringify({ gone, notMoved, stillThere }));
 
   // 6. What a teacher turned off stays off. History off beside civics, from before the cut, leaves the Texas half off too; and today a first half given alone
   // stays alone. Planted: a reader that never hears "without".
@@ -50185,16 +50187,16 @@ function withRows(list, rows, run) { const was = list.splice(0, list.length, ...
   const R = await import('../tools/records-before-split.mjs'); const was = JSON.parse(readFileSync(new URL('./fixtures/records-before-split.json', import.meta.url), 'utf8')); const HALVES = { 'numbers-1': 'adding-1', 'civics-1': 'history-1', 'civics-k': 'history-k' }; /* the three courses that were two before */
   const set = (ids) => { const without = ids.map((id) => HALVES[id]).filter((id) => id && !ids.includes(id)); return { type: 'courses_enabled', at: R.timeOf(0), courseIds: ids, ...(without.length ? { without } : {}) }; }; /* a setting as the app wrote it then */ const grade = (id) => L.getCourse(id).grade;
   const name = (ids) => [...ids].sort().join(' '); const now = (ids) => ids.flatMap((id) => L.getCourse(id).modules.map((m) => m.id));
-  // From kindergarten up every course opens the one it opened before the cut, no more and no less (the lead's ruling: "together" and "never an elective" are for
-  // pre-K's own steps). A child of then, one course alone, finishes it; and every course of a grade, every lesson passed. Planted: the code that opens both halves
-  // together, and the code that lets no elective open.
+  // From kindergarten up every course opens the very lessons it opened before the cut, no more and no less: where the next one was cut, its halves open together
+  // (the lead's ruling), and a course that was two before opens its first alone; "never an elective" is for pre-K's own steps. A child of then, one course alone, finishes it; and every course of a grade, every lesson passed. Planted: the code that opens the halves of
+  // the older splits together too, the code that opens a cut course's first half alone, and the code that lets no elective open.
   const finish = (id, opens) => { const ids = was.lessons[id]; const events = [set([id]), ...R.fullRecord(ids.map((m, i) => [m, R.minuteOf(1, i), L.moduleRules(m).questions, L.moduleRules(m).questions]))]; return opens(events); };
-  const upper = Object.keys(was.paths).filter((id) => !/^PK/.test(grade(id))); const changed = (opens) => upper.filter((id) => name(finish(id, opens)) !== name(was.paths[id])).map((id) => `${id}: ${finish(id, opens).join(' ') || 'nothing'} for ${was.paths[id].join(' ') || 'nothing'}`);
+  const upper = Object.keys(was.paths).filter((id) => !/^PK/.test(grade(id))); const changed = (opens) => upper.filter((id) => name(now(finish(id, opens))) !== name(was.paths[id].flatMap((x) => was.lessons[x]))).map((id) => `${id}: ${finish(id, opens).join(' ') || 'nothing'} for ${was.paths[id].join(' ') || 'nothing'}`);
   const together = (ev) => { const up = L.coursesToUnlock(ev); return [...up, ...L.COURSE_SPLITS.filter((s) => up.includes(s.from) && !up.includes(s.to)).map((s) => s.to)]; }; const noElective = (ev) => L.coursesToUnlock(ev).filter((id) => !L.getCourse(id).elective);
-  const diff = changed(L.coursesToUnlock); const grades = Object.entries(was.grades).filter(([, g]) => name(new Set(R.gradeOf(L, set(g.on), g.on.flatMap((id) => was.lessons[id])))) !== name(new Set(g.opens.filter((id) => !g.on.includes(id))))).map(([g]) => g);
-  const plantBoth = changed(together); const plantNone = changed(noElective);
-  ok(`from kindergarten up, finishing a course or a whole grade opens what it opened before the cut (${upper.length} courses, ${Object.keys(was.grades).length} grades; both halves opened together, and no elective ever, planted)`, upper.length >= 120 && diff.length === 0 && grades.length === 0
-    && plantBoth.some((x) => x.startsWith('counting-k:')) && plantNone.some((x) => x.startsWith('tech-5:')), JSON.stringify({ diff, grades, plantBoth: plantBoth.length, plantNone: plantNone.length }));
+  const diff = changed(L.coursesToUnlock); const grades = Object.entries(was.grades).filter(([, g]) => name(now([...new Set(R.gradeOf(L, set(g.on), g.on.flatMap((id) => was.lessons[id])))])) !== name([...new Set(g.opens.filter((id) => !g.on.includes(id)))].flatMap((id) => was.lessons[id]))).map(([g]) => g);
+  const plantBoth = changed(together); const plantNone = changed(noElective); const plantFirst = changed((ev) => L.coursesToUnlock(ev).filter((id) => !LONG_CUT[id]));
+  ok(`from kindergarten up, finishing a course or a whole grade opens what it opened before the cut (${upper.length} courses, ${Object.keys(was.grades).length} grades; an older split's halves opened together, a cut course's first half alone, and no elective ever, planted)`, upper.length >= 120 && diff.length === 0 && grades.length === 0
+    && plantBoth.some((x) => x.startsWith('counting-k:')) && plantNone.some((x) => x.startsWith('tech-5:')) && ['civics-1:', 'stories-k:'].every((c) => plantFirst.some((x) => x.startsWith(c))), JSON.stringify({ diff, grades, plantFirst: plantFirst.length, plantBoth: plantBoth.length, plantNone: plantNone.length }));
 
   // A new child walks from pre-K 3 to kindergarten, a round at a time. Finishing pre-K 3 opens all of pre-K 4; finishing pre-K 4 opens kindergarten's math and reading
   // whole, its science, health and community (Mikey's answer to Q172), and no elective; and a course opens only when her own subject's course before it is done.

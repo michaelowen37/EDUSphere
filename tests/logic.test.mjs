@@ -95,7 +95,17 @@ const layoutFree = (v) => (Array.isArray(v) ? v.map(layoutFree) : v && typeof v 
 // The pre-K 3 kinds whose questions say why each wrong choice does not fit (pass MH): every kind the two pre-K 3 courses use,
 // read from their own module lists, so a kind added to either course is held to it at once (the checks are near the other
 // pre-K 3 checks below; a tracing kind has no choices and is passed over there).
-const P3_NOTED = new Set(L.COURSES.filter((c) => ['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk'].includes(c.id)).flatMap((c) => c.modules.flatMap((m) => m.generators)));   // First Steps since pass ML, First Sounds and Letters since pass MM (EARMARKS L10)
+// The eight long courses pass RC cut (Mikey's answer to Q172), typed from the plan he approved and read from nothing else: each new course, the one old course every lesson of it
+// came from, and how many it holds. cutWhole(id) is an old course as it stood, every lesson of its parts in the old order, for the checks that were written of the whole.
+const LONG_CUT = { 'counting-pk3': ['very-first-steps-pk3', 14], 'feelings-pk3': ['very-first-steps-pk3', 16], 'science-pk3': ['very-first-steps-pk3', 13], 'my-world-pk3': ['very-first-steps-pk3', 8], 'arts-pk3': ['very-first-steps-pk3', 8],
+  'sounds-pk3': ['listen-and-point-pk3', 10], 'stories-pk3': ['listen-and-point-pk3', 15], 'counting-pk4': ['first-steps-pk', 16], 'feelings-pk4': ['first-steps-pk', 14], 'science-pk4': ['first-steps-pk', 15], 'my-world-pk4': ['first-steps-pk', 12], 'arts-pk4': ['first-steps-pk', 9],
+  'talking-pk4': ['first-sounds-pk', 13], 'letters-pk4': ['first-sounds-pk', 14], 'stories-pk4': ['first-sounds-pk', 16], 'shapes-k': ['counting-k', 9], 'words-k': ['letters-k', 23], 'reading-1b': ['reading-1', 17], 'texas-1': ['history-1', 14] };
+const LONG_KEPT = { 'very-first-steps-pk3': 12, 'listen-and-point-pk3': 14, 'first-steps-pk': 17, 'first-sounds-pk': 11, 'counting-k': 16, 'letters-k': 16, 'reading-1': 16, 'history-1': 15 };
+// The games that went with their lessons, each from the course a child may have earned it in to the one that teaches it now.
+const LONG_GAMES = { 'set-cups': ['very-first-steps-pk3', 'counting-pk3'], 'drum-first-steps': ['first-steps-pk', 'arts-pk4'], 'pairs-first-steps': ['first-steps-pk', 'counting-pk4'], 'spot-first-sounds': ['first-sounds-pk', 'letters-pk4'], 'catch-circles': ['counting-k', 'shapes-k'], 'swap-letters-k': ['letters-k', 'words-k'], 'pairs-history-1': ['history-1', 'texas-1'] };
+const cutParts = (...old) => old.flatMap((id) => [id, ...Object.keys(LONG_CUT).filter((to) => LONG_CUT[to][0] === id)]);
+const cutWhole = (id) => ({ ...L.getCourse(id), modules: cutParts(id).flatMap((c) => L.getCourse(c).modules).sort((a, b) => a.order - b.order) });
+const P3_NOTED = new Set(L.COURSES.filter((c) => cutParts('very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk').includes(c.id)).flatMap((c) => c.modules.flatMap((m) => m.generators)));   // First Steps since pass ML, First Sounds and Letters since pass MM (EARMARKS L10)
 const WN_BAD = []; const WN_KINDS = new Set(); let YOYO_NAME_PLANT = null; let PLURAL_NAME_PLANT = null;   // what those checks found, and the kinds they read, for their own line after the loop
 // The pre-K banks (pass MM): every generator a pre-K 3 or pre-K 4 lesson deals from. Each is read on mutants too, and on more seeds.
 const PREK_BANKS = new Set(L.COURSES.filter((c) => c.grade === 'PK3' || c.grade === 'PK4').flatMap((c) => c.modules.flatMap((m) => m.generators)));
@@ -19287,7 +19297,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
     ok(`no pre-K question asks for the rectangle by that word alone while a square is on the screen (${read} questions read)`, read > 20000 && near && bad.length === 0, bad.slice(0, 4).join(' | ')); }
   // A square is a rectangle (TEKS K.6A), so no First Steps sentence says a rectangle has two long sides; the one the lessons show is
   // the long rectangle (pass ML, the second lesson read: an explanation and two More Info rows still said it).
-  { const fs = L.COURSES.find((c) => c.id === 'first-steps-pk'); const bad = [];
+  { const fs = cutWhole('first-steps-pk'); const bad = [];
     for (const g of [...new Set(fs.modules.flatMap((m) => m.generators || []))]) for (let sd = 1; sd <= 300; sd++) {
       let q; try { q = L.generateQuestion(g, sd); } catch (e) { continue; } if (!q) continue;
       const texts = [q.explain || '', ...(q.alsoRight || []), ...Object.values(q.whyNot || {}).map((w) => L.whyNotSentence(w))];
@@ -19552,7 +19562,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   const reset = L.makeResetEvent('2026-09-03T10:02:00.000Z');
   ok('course setting survives a progress reset', L.buildReport('T', [off, reset]).enabledCourseIds.length === 0);
   ok('report rows carry subject and course', L.buildReport('T', []).modules.every((m) => typeof m.subject === 'string' && typeof m.courseTitle === 'string'));
-  ok('kindergarten course exists, is read-aloud, and has twenty-five modules', L.getCourse('counting-k') && L.getCourse('counting-k').readAloud === true && L.getCourse('counting-k').modules.length === 25);   // fourteen plus coins and picture graphs (pass KL), Eleven to twenty and To twenty and back (pass QQ), and the ways to make a number and counting to one hundred (pass QQ, engineer KC6), and trace eleven to twenty, quick to five, shapes in the room and shapes that make shapes (pass QX, engineer YH)
+  ok('kindergarten course exists, is read-aloud, and has sixteen modules, twenty-five with the nine of its second half (pass RC)', L.getCourse('counting-k') && L.getCourse('counting-k').readAloud === true && L.getCourse('shapes-k').readAloud === true && L.getCourse('counting-k').modules.length === 16 && cutWhole('counting-k').modules.length === 25);   // fourteen plus coins and picture graphs (pass KL), Eleven to twenty and To twenty and back (pass QQ), and the ways to make a number and counting to one hundred (pass QQ, engineer KC6), and trace eleven to twenty, quick to five, shapes in the room and shapes that make shapes (pass QX, engineer YH)
   ok('reading course exists in a second subject', L.getCourse('letters-k') && L.getCourse('letters-k').subject === 'Reading' && L.getCourse('letters-k').readAloud === true);
   // A group of dots beside a drawing takes its own count's frame (pass MY, round one's code check), and nothing else changes.
   { const d3 = { kind: 'dots', count: 3 };
@@ -22291,13 +22301,13 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   ok('every course has a game students can see today, not only a map waiting for its painting', L.COURSES.every((c) => (L.COURSE_GAMES[c.id] || []).some((id) => kindOf(id) !== 'map')));
   const twoOfAKind = L.COURSES.filter((c) => new Set((L.COURSE_GAMES[c.id] || []).map(kindOf)).size < (L.COURSE_GAMES[c.id] || []).length).length;
   ok('no course holds two games of one kind (the element pairs left physics for the periodic table, 2026-09-25)', twoOfAKind === 0, `${twoOfAKind}`);
-  // Look Closely (pass ML, the game check; Find the Match until its second read): every picture it deals is one a First Steps lesson line draws, every board of
+  // Look Closely (pass ML, the game check; Find the Match until its second read): every picture it deals is one a lesson line of its course draws (Numbers, sizes and time since pass RC, First Steps until then), every board of
   // three pairs holds two of each of three pictures, one couple of them almost alike (a fox and a cat, or a whale and a
   // fish), never a square with a rectangle, and the course's game is it.
   {
     const deck = L.PAIR_PICS['first-steps']; const drawn = new Set();
     const walk = (v) => { if (!v || typeof v !== 'object') return; if (Array.isArray(v)) { v.forEach(walk); return; } if (v.kind && v.name) drawn.add(`${v.kind}:${v.name}`); Object.values(v).forEach(walk); };
-    L.getCourse('first-steps-pk').modules.forEach((m) => (L.MODULES.find((x) => x.id === m.id).lesson.script || []).forEach((line) => walk(line.show)));
+    L.getCourse('counting-pk4').modules.forEach((m) => (L.MODULES.find((x) => x.id === m.id).lesson.script || []).forEach((line) => walk(line.show)));
     const undrawn = deck.pics.filter((t) => !drawn.has(t));
     let bad = 0; const couples = new Set();
     for (let r = 0; r < 400; r++) {
@@ -22306,11 +22316,11 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
       if (cards.length !== 6 || kinds.length !== 3 || !kinds.every((t) => cards.filter((c) => c === t).length === 2 && deck.pics.includes(t)) || !couple || (kinds.includes('shape:square') && kinds.includes('shape:rectangle'))) bad++;
     }
     const game = L.GAMES.find((g) => g.id === 'pairs-first-steps');
-    ok('Look Closely deals only pictures First Steps\' lines draw, and every board holds an almost-alike couple (a fox and a cat, or a whale and a fish)', undrawn.length === 0 && bad === 0 && couples.size === 2 && game && game.young && !game.deck && L.COURSE_GAMES['first-steps-pk'].slice(0, 2).join() === 'pairs-first-steps,dots-fish', `undrawn ${undrawn.join(',')}; bad boards ${bad}; couples ${[...couples].join(' ')}`);
+    ok('Look Closely deals only pictures its course\'s lines draw, and every board holds an almost-alike couple (a fox and a cat, or a whale and a fish)', undrawn.length === 0 && bad === 0 && couples.size === 2 && game && game.young && !game.deck && L.COURSE_GAMES['counting-pk4'].join() === 'pairs-first-steps', `undrawn ${undrawn.join(',')}; bad boards ${bad}; couples ${[...couples].join(' ')}`);
   }
   // The Fish (pass MM, round one's game check): it moved from First Sounds and Letters, which does not teach counting, to First
   // Steps, whose Connect the Dots counts to ten and names a fish, so it has ten dots where it had eleven.
-  ok('the Fish is First Steps\' second game, with ten dots, the count Connect the Dots teaches', L.DOT_SHAPES.fish.length === 10 && L.COURSE_GAMES['first-steps-pk'].includes('dots-fish') && L.gameCourse('dots-fish') === 'first-steps-pk', L.DOT_SHAPES.fish.length);
+  ok('the Fish is First Steps\' own game, with ten dots, the count Connect the Dots teaches', L.DOT_SHAPES.fish.length === 10 && L.COURSE_GAMES['first-steps-pk'].join() === 'dots-fish' && L.gameCourse('dots-fish') === 'first-steps-pk', L.DOT_SHAPES.fish.length);
   // Find the Letter (pass MM, First Sounds and Letters' game): only the thirteen capitals the course's letter lessons draw; five a
   // board, exactly two of L, T and F on every board; three different asks, each on its board; no letter asked twice in a round;
   // the same round for the same seed. The voice's shape words are the course's own (Big Letters' More Info reasons for its seven,
@@ -22339,14 +22349,14 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     ok('Find the Letter deals only the thirteen capitals First Sounds and Letters\' lessons draw, five a board with two of L, T and F, E beside F when either is asked, three asks on the board, none twice in a round', [...drawn].sort().join('') === [...L.SPOT_LETTERS].sort().join('') && L.SPOT_LETTERS.length === 13 && bad === 0 && asked.size === 13 && shown.size === 13, `drawn ${[...drawn].sort().join('')}; bad ${bad}`);
     ok('Find the Letter says each letter\'s shape in the course\'s own words, and every line says "the letter" before a name', ownWords.length === 13 && badLines.length === 0, `own words for ${ownWords.join('')}; lines ${badLines.map((l) => l.join(' ')).join(', ')}`);
     // Its only game until pass QZ, when All Aboard joined the course: Rhyme time and Make a rhyme had no game of their own.
-    ok('Find the Letter is First Sounds and Letters\' first game, a young spot game with the letters board', !!game && game.kind === 'spot' && game.spot === 'letters' && game.young && !game.minGrade && L.COURSE_GAMES['first-sounds-pk'].join() === 'spot-first-sounds,hitch-first-sounds');
+    ok('Find the Letter is the game of Big letters, small letters (First Sounds and Letters\' until pass RC), a young spot game with the letters board', !!game && game.kind === 'spot' && game.spot === 'letters' && game.young && !game.minGrade && L.COURSE_GAMES['letters-pk4'].join() === 'spot-first-sounds' && L.COURSE_GAMES['first-sounds-pk'].join() === 'hitch-first-sounds');
   }
   let repeats = 0; for (const gr of L.GRADES) { const ks = L.COURSES.filter((c) => c.grade === gr).flatMap((c) => (L.COURSE_GAMES[c.id] || []).map(kindOf)); repeats += ks.length - new Set(ks).size; }
   ok('kinds repeated inside a grade stay at or under 14 (new kinds, timelines, the periodic table and find the evidence, 2026-09-25; world capitals in world geography, 2026-10-02; kindergarten\'s Little Word Pairs beside Pairs, pass QU: one little word apart, not one shape; grade 1\'s Symbol Pairs beside Many Pairs, pass QW: the bell, the statue and flags that look alike, not shapes; kindergarten\'s Long Ago Pairs and grade 1\'s Healthy Pairs beside them, pass QX: homes, tools and old stories, and things and foods from the lessons, not shapes)', repeats <= 14, `${repeats}`);
   // Since pass MC the first game on the list opens on day one only when its course owns another game on the list (or it is a
   // starter, or Mikey's exception), so a kindergartner with Counting and Letters starts with the starters and, since
   // pass RA (Q170), the Maze, and each course still has a game to unlock.
-  const list = L.GAMES.filter((g) => ['counting-k', 'letters-k'].includes(L.gameCourse(g.id)) || L.STARTER_GAMES.includes(g.id));
+  const list = L.GAMES.filter((g) => cutParts('counting-k', 'letters-k').includes(L.gameCourse(g.id)) || L.STARTER_GAMES.includes(g.id));
   const fresh = L.unlockedGameIds([], list);
   ok('a new student has the starters open and a maze (Q170), and nothing else from a course she has not begun', [...fresh].every((id) => L.STARTER_GAMES.includes(id) || id === 'maze-small') && fresh.has('maze-small') && list.filter((g) => !L.STARTER_GAMES.includes(g.id) && g.id !== 'maze-small').every((g) => !fresh.has(g.id)));
   // A read-aloud question never prints the letter it asks for while the voice can say it (pass MM, round two's lesson check B and
@@ -22984,7 +22994,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   // pre-K 4 lesson cites names that band, the one its children are in (pass MK's First Steps named it in none of its twenty,
   // ten of them bare codes such as "Goal P-MATH 8.", which round four's read found the first version missed). First Sounds and
   // Letters joined the list in pass MM, with its review.
-  { const REVIEWED_PK4 = ['first-steps-pk', 'first-sounds-pk']; const missing = []; let goals = 0;
+  { const REVIEWED_PK4 = cutParts('first-steps-pk', 'first-sounds-pk'); const missing = []; let goals = 0;
     for (const cid of REVIEWED_PK4) for (const m of L.getCourse(cid).modules) { const mod = L.MODULES.find((x) => x.id === m.id);
       for (const s of (mod.sources || []).filter((x) => /Head Start/.test(x))) { const cited = [...s.matchAll(/(P-[A-Z]+ \d+)\b/g)];   // a bare code too (Goal P-MATH 8.)
         cited.forEach((g, i) => { goals += 1; const part = s.slice(g.index, i + 1 < cited.length ? cited[i + 1].index : s.length); if (!/48 to 60 month/.test(part)) missing.push(`${m.id} ${g[1]}`); }); } }
@@ -25124,7 +25134,7 @@ const moreRightProblems = (L) => { const r = {};
   const keepLetters = (t) => L.keepLoneCapitals(t).replace(/(\w+) ([b-z])(?=[\s.,?!]|$)/g, (m, w, l) => w + '\u00A0' + l);
   const joined = reach((t) => keepLetters(t) !== t); const ells = reach((t) => L.ellRuns(t).length > 1);
   const roundOne = reach((t) => String(t).replace(/(\w) ([A-Z])(?=[\s.,?!]|$)/g, '$1\u00A0$2') !== t);
-  const inLessons = [...joined].filter((g) => lettersLessons.has(g)).length; const lettersK = new Set(L.getCourse('letters-k').modules.flatMap((m) => m.generators));
+  const inLessons = [...joined].filter((g) => lettersLessons.has(g)).length; const lettersK = new Set(cutWhole('letters-k').modules.flatMap((m) => m.generators));
   ok(`the reason's join reaches ${joined.size} banks (${inLessons} in the eight letters lessons) and its serif runs ${ells.size}, with a voice as without (pass NG, round two's code read; round one's join, which reached ${roundOne.size}, caught)`,
     // 76 since pass OD, Draw and write about a story's letter, whose reasons name a lone capital as Write it by its sounds' do; 75 since
     // pass NL, Almost the same's and More small letters' ten banks, whose reasons name a lone small letter as Small letters' do (65 before).
@@ -27301,7 +27311,7 @@ const moreRightProblems = (L) => { const r = {};
 // told us and Learn it from a book last in source, at orders 36 and 51, and six older lessons in each pre-K course were already out of
 // place there). The story log's short stories for both pre-K courses read in order; the two screens sort by order in src/ui.jsx; and the
 // story log as it was, unsorted, planted, caught.
-{ await (async () => { const ids = ['listen-and-point-pk3', 'first-sounds-pk']; const enabled = [L.makeCoursesEnabledEvent(ids, '2026-12-01T10:00:00.000Z')];
+{ await (async () => { const ids = cutParts('listen-and-point-pk3', 'first-sounds-pk'); const enabled = [L.makeCoursesEnabledEvent(ids, '2026-12-01T10:00:00.000Z')];
   const inOrder = (rows) => ids.every((cid) => { const ord = rows.filter((r) => r.courseId === cid).map((r) => L.getModule(r.moduleId).order); return ord.length > 10 && ord.every((o, i) => i === 0 || o > ord[i - 1]); });
   const { STORIES } = await import('../src/stories.mjs'); const storyFor = (id) => STORIES[id] || null;
   let log = null; let threw = null; try { log = L.storyLogAvailable(enabled, storyFor, () => null); } catch (e) { threw = String(e); }
@@ -31893,7 +31903,7 @@ const om4tTruths = (q) => { const bad = []; let n = 0; const shown = q.visual &&
   // questions a round with four to pass, and the plan's V.B.2 row naming it.
   const course = L.COURSES.find((c) => c.modules.some((m) => m.id === MOD)); const { CURRICULUM } = await import('../src/curriculum.mjs');
   const planRow = JSON.stringify(CURRICULUM).includes('"PK3.V.B.2"') && JSON.stringify(CURRICULUM).match(/\{[^{}]*"PK3\.V\.B\.2"[^{}]*\}/);
-  const placed = (m) => course.id === 'very-first-steps-pk3' && m.order === 42 && course.modules.filter((x) => x.order === 42).length === 1 && JSON.stringify(m.requires || []) === '["rectangles-too"]' && String(m.requiresWhy).includes(m.title) && String(m.requiresWhy).includes(L.getModule('rectangles-too').title) && m.skill === 'Shapes' && BANKS.length === 5 && L.moduleRules(MOD).questions === 5 && L.moduleRules(MOD).toMaster === 4;
+  const placed = (m) => course.id === L.getModule(MOD).courseId && cutParts('very-first-steps-pk3').includes(course.id) && m.order === 42 && course.modules.filter((x) => x.order === 42).length === 1 && JSON.stringify(m.requires || []) === '["rectangles-too"]' && String(m.requiresWhy).includes(m.title) && String(m.requiresWhy).includes(L.getModule('rectangles-too').title) && m.skill === 'Shapes' && BANKS.length === 5 && L.moduleRules(MOD).questions === 5 && L.moduleRules(MOD).toMaster === 4;
   bad.place = [...(placed(mod) ? [] : ['place']), ...(planRow && planRow[0].includes(MOD) ? [] : ['plan'])]; plants.place = !placed({ ...mod, requires: ['triangles-too'] });
   // 12. The echo rule in a triple dose: one kind tells one key twice in at most a bound of doses (a kind's keys: same 4, do 3, part 4,
   // yes or no 8, feel 4, so three of each fit).
@@ -37365,7 +37375,7 @@ const qq4tLesson = async (cfg) => { const mod = L.getModule(cfg.mod); const BANK
   // The standards' words, whole; the plan's rows; the place; the painting and the coloring page, word for word in the ledger.
   const TEKS = readFileSync(new URL('../docs/standards/tea-teks-math-k-5-7-8-2012.txt', import.meta.url), 'utf8'); const src = mod.sources.join(' '); const quoteOf = (code) => ((TEKS.split('\n').find((l) => l.startsWith(`${code}\t`)) || '\t?').split('\t')[1] || '').replace(/[;.]?(?: and)?\s*$/, ''); const citeBad = (t) => cfg.teks.filter((c) => !quoteOf(c) || !new RegExp(`\\b${c.replace('.', '\\.')}(?: in part)? \\(`).test(t) || !t.includes(quoteOf(c)));
   const { CURRICULUM } = await import('../src/curriculum.mjs'); const plan = JSON.stringify(CURRICULUM); const rowHas = (c) => (plan.match(new RegExp(`\\{[^{}]*"${c.replace(/\./g, '\\.')}"[^{}]*\\}`, 'g')) || []).some((r) => r.includes(`"${cfg.mod}"`)); bad.standards = [...citeBad(src), ...[...cfg.teks, ...cfg.ccss].filter((c) => !rowHas(c)), ...cfg.ccss.filter((c) => !src.includes(c))]; plants.standards = citeBad(src.replace(quoteOf(cfg.teks[0]), 'count')).length === 1;
-  const course = L.getCourse('counting-k'); const { COLOR_PAGES } = await import('../src/stories.mjs'); const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8'); const pic = mod.lesson.pictures[0]; const page = COLOR_PAGES[cfg.mod] || []; const others = JSON.stringify(L.COURSES.filter((c) => ['PK3', 'PK4', 'K'].includes(c.grade)).flatMap((c) => c.modules).filter((m) => m.id !== cfg.mod).map((m) => m.lesson));
+  const course = cutWhole('counting-k'); const { COLOR_PAGES } = await import('../src/stories.mjs'); const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8'); const pic = mod.lesson.pictures[0]; const page = COLOR_PAGES[cfg.mod] || []; const others = JSON.stringify(L.COURSES.filter((c) => ['PK3', 'PK4', 'K'].includes(c.grade)).flatMap((c) => c.modules).filter((m) => m.id !== cfg.mod).map((m) => m.lesson));
   bad.place = [...(course.modules.filter((m) => m.order === cfg.order).length === 1 && mod.order === cfg.order && JSON.stringify(mod.requires) === JSON.stringify(cfg.requires) ? [] : ['order or requires']), ...(BANKS.length === 6 && new Set(BANKS).size === 6 ? [] : ['banks']), ...(L.moduleRules(cfg.mod).questions === 5 && L.moduleRules(cfg.mod).toMaster === 4 ? [] : ['round']), ...(pic.serial === cfg.paint && pic.step === 0 && LEDGER.includes(`| ${cfg.paint} | ${cfg.mod} | ${pic.alt} (check:`) ? [] : ['painting']), ...(page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${cfg.mod} | ${page[1]} (check:`) ? [] : ['page']), ...(script[0].say.includes(cfg.name) && !new RegExp(`\\b${cfg.name}\\b`).test(others) ? [] : ['name'])];
   // Rounds: five questions, and fifteen different ones in a triple dose.
   const dose = Array.from({ length: 400 }, (_, i) => L.buildAttempt(cfg.mod, i + 1, [], { dose: 3 }).core); const plain = Array.from({ length: 400 }, (_, i) => L.buildAttempt(cfg.mod, i + 1, []).core); const repeats = (r) => new Set(r.map(L.questionKey)).size < r.length; bad.rounds = [...(dose.some((r) => r.length !== 15) ? ['a short triple dose'] : []), ...(dose.some(repeats) ? ['a repeat in a triple dose'] : []), ...(plain.some((r) => r.length !== 5) ? ['a short round'] : [])]; plants.rounds = repeats([...dose[0], dose[0][0]]);
@@ -37491,7 +37501,7 @@ const qrs1tTell = (r) => `${r.info.questions} different questions, each answer w
   // M1, M2, S4, S8 and S12). In plain terms: a child whose school starts in kindergarten can open the first lesson and is never sent to a pre-K
   // lesson; the lesson that teaches a number is the one a child is sent back to; no line or reason says left when it means went away; and no
   // question is one pre-K already asked. Each is shown the lessons as they first stood and must catch them.
-  const SIX = ['count-to-5', 'count-to-10', 'comparing-numbers', 'more-and-fewer-10', 'eleven-to-twenty', 'to-twenty-and-back']; const K = L.getCourse('counting-k').modules.map((m) => m.id);
+  const SIX = ['count-to-5', 'count-to-10', 'comparing-numbers', 'more-and-fewer-10', 'eleven-to-twenty', 'to-twenty-and-back']; const K = cutWhole('counting-k').modules.map((m) => m.id);
   // M1 and S8. The gate, as the screen reads it, for a child with kindergarten's course alone and for one who has pre-K 4's too; and the loop back
   // after two rounds missed, for every lesson of the course.
   const at = (d) => `2026-10-${String(d).padStart(2, '0')}T15:00:00.000Z`; const missedRound = (id, d) => { const n = L.moduleRules(id).questions; return { type: 'attempt_completed', at: at(d), startedAt: at(d), moduleId: id, seed: d, core: Array.from({ length: n }, () => ({ correct: false })), review: null, coreCorrect: 0, coreTotal: n }; };
@@ -37641,7 +37651,7 @@ const qrs1tTell = (r) => `${r.info.questions} different questions, each answer w
   const read = (ps) => { const small = new Set(ps.flatMap((p) => p.text.match(/\b[a-z]+\b/g) || [])); const by = new Map(); for (const p of ps) for (const w of new Set(p.text.match(/\b[A-Z][a-z]+\b/g) || [])) if (!small.has(w.toLowerCase())) by.set(w, [...(by.get(w) || []), p.at]); return by; };
   const allowed = { ...NOT_A_CHILD, ...OLD_FRIENDS }; const twice = (by) => [...by].filter(([w, at]) => at.length > (Object.hasOwn(allowed, w) ? allowed[w] : 1)).map(([w, at]) => `${w} in ${at.join(' and ')}`);
   const now = read(places); const found = twice(now); const fewer = Object.entries(allowed).filter(([w, n]) => (now.get(w) || []).length < n).map(([w, n]) => `${w} ${(now.get(w) || []).length} of ${n}`);
-  const fresh = mods.filter((x) => (x.course === 'very-first-steps-pk3' && x.order >= 47) || (x.course === 'first-steps-pk' && x.order >= 52)).map((x) => x.id); const stories = fresh.filter((id) => places.some((p) => p.at === `${id}, its story`));
+  const fresh = mods.filter((x) => (cutParts('very-first-steps-pk3').includes(x.course) && x.order >= 47) || (cutParts('first-steps-pk').includes(x.course) && x.order >= 52)).map((x) => x.id); const stories = fresh.filter((id) => places.some((p) => p.at === `${id}, its story`));
   // The plants: the join's own Zadie put back in the lesson; the story's Sabine in its own lesson too; an older friend in one place more; and a
   // near miss, one name said over and over in one place, which is one child.
   const swap = (at, from, to) => twice(read(places.map((p) => (p.at === at ? { ...p, text: p.text.replaceAll(from, to) } : p)))); const plants = { join: swap('what-can-we-build-with', 'Bronwyn', 'Zadie').some((x) => /^Zadie in babies-grow-up, its story and what-can-we-build-with$/.test(x)), own: swap('what-can-we-build-with', 'Bronwyn', 'Sabine').some((x) => /^Sabine /.test(x)), friend: swap('what-can-we-build-with', 'Bronwyn', 'Mia').some((x) => /^Mia /.test(x)), near: !swap('what-can-we-build-with', 'Bronwyn', 'Bronwyn Bronwyn').length };
@@ -37682,7 +37692,7 @@ const qrs1tTell = (r) => `${r.info.questions} different questions, each answer w
   // An entry: the title, a bracket that opens with a code, and the word waiting or waits before it closes.
   const entries = (row, title) => { const out = []; for (let i = row.indexOf(`${title} (`); i >= 0; i = row.indexOf(`${title} (`, i + 1)) { let d = 0; let j = i + title.length + 1; const from = j; for (; j < row.length; j += 1) { if (row[j] === '(') d += 1; if (row[j] === ')') { d -= 1; if (!d) break; } } const t = row.slice(from + 1, j); if (/^(?:the 2027 )?(?:[IVX]+\.[A-Z]\.\d|P-[A-Z]+ \d)/.test(t) && /\bwait(?:ing|s)\b/.test(t)) out.push(t); } return out; };
   const inPart = (src) => [...src.matchAll(/(?:\(2027 recommendations\) |Goal |and )([IVX]+\.[A-Z]\.\d+|P-[A-Z]+ \d+) \((?:[^()]|\([^()]*\))*\),(?: whose [^"]*"(?:[^"]|"(?=[^,]))*",)? in part/g)].map((m) => m[1]);
-  const check = (rows) => { const off = []; const bare = []; let n = 0; let fresh = 0; for (const [e, cid, from] of [['E12', 'very-first-steps-pk3', 47], ['E13', 'first-steps-pk', 52]]) for (const m of L.COURSES.find((c) => c.id === cid).modules) { const src = m.sources.join(' '); if (!src.includes(`EARMARKS ${e}`)) continue; n += 1; const got = entries(rows[e], m.title); const isNew = m.order >= from; if (isNew) fresh += 1; if (!isNew && !got.length) { bare.push(m.id); continue; }
+  const check = (rows) => { const off = []; const bare = []; let n = 0; let fresh = 0; for (const [e, cid, from] of [['E12', 'very-first-steps-pk3', 47], ['E13', 'first-steps-pk', 52]]) for (const m of cutWhole(cid).modules) { const src = m.sources.join(' '); if (!src.includes(`EARMARKS ${e}`)) continue; n += 1; const got = entries(rows[e], m.title); const isNew = m.order >= from; if (isNew) fresh += 1; if (!isNew && !got.length) { bare.push(m.id); continue; }
     if (got.length !== 1) off.push(`${e} ${m.title}: ${got.length} entries`); else if (isNew) { const miss = inPart(src).filter((c) => !new RegExp(`${c.replace('.', '\\.')} in part`).test(got[0])); if (miss.length) off.push(`${e} ${m.title}: ${miss.join(', ')}`); } } return { off, bare, n, fresh }; };
   const rows = { E12: rowOf('E12'), E13: rowOf('E13') }; const now = check(rows); const gone = YET.filter((id) => !now.bare.includes(id)); const added = now.bare.filter((id) => !YET.includes(id));
   // The plants: round one's gap put back, one lesson's entry taken off; an entry written twice; and one with a code left out.
@@ -40193,7 +40203,7 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   const says = (w, join = L.whyNotSentence) => ['', 'which you just chose'].map((c) => join(w, c)); const twoCommas = (t) => /,\s*,|,\s*\./.test(t); const inside = (w) => /,./.test(String(w.name));
   let read = 0; const bad = []; const withComma = new Set(); for (const g of PREK_BANKS) for (let s = 1; s <= 200; s++) for (const w of Object.values(L.generateQuestion(g, s).whyNot || {})) { read += 1; if (inside(w)) withComma.add(g); for (const t of says(w)) if (twoCommas(t) && bad.length < 6) bad.push(`${g}: ${t}`); }
   const added = [...withComma].filter((g) => !SAID_OR_LISTED.includes(g)); const gone = SAID_OR_LISTED.filter((g) => !withComma.has(g));
-  const fresh = [['very-first-steps-pk3', 47], ['first-steps-pk', 52]].flatMap(([c, from]) => L.COURSES.find((x) => x.id === c).modules.filter((m) => m.order >= from)).flatMap((m) => [...new Set(m.generators)]);
+  const fresh = [['very-first-steps-pk3', 47], ['first-steps-pk', 52]].flatMap(([c, from]) => cutWhole(c).modules.filter((m) => m.order >= from)).flatMap((m) => [...new Set(m.generators)]);
   const heldShare = (g, change = (q) => q) => { let n = 0; let h = 0; for (let s = 1; s <= 300; s++) { const q = change(L.generateQuestion(g, s)); if (q.choices.length < 3) continue; for (const c of q.choices) if (c !== q.answer) { n += 1; if (L.preReaderWrongWords(q, c, [c]) === HELD) h += 1; } } return n ? h / n : 0; };
   const held = fresh.map((g) => [g, heldShare(g)]).filter(([, v]) => v > 0).map(([g, v]) => `${g} ${Math.round(v * 1000) / 10}`);
   // The two joined as they were until these fixes: the name as it stands, its own last comma and all.
@@ -40591,7 +40601,7 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   // its own course it requires.
   const PLAN = ['letter-names', 'big-and-small-letters', 'big-and-small-more', 'tracing-letters', 'trace-slant-letters', 'tracing-more-letters', 'tracing-bump-capitals', 'tracing-curve-capitals', 'letter-sounds', 'letter-sounds-more', 'letter-sounds-last', 'beginning-sounds', 'ending-sounds', 'rhymes', 'syllables', 'words-in-what-we-say', 'take-a-beat-away', 'little-word-at-the-end', 'vowel-sounds-k', 'tracing-small-letters', 'tracing-small-circles', 'tracing-small-bumps', 'tracing-small-curls', TALL, 'wait-for-the-last-sound', 'sounding-out', 'four-sound-words', 'change-a-letter', 'which-way-we-read', 'parts-of-a-book', 'word-meanings', 'words-with-a-job', 'words-by-sight', 'spell-a-word', 'picture-dictionary', 'one-word-two-meanings', 'undo-and-redo', 'my-first-book', 'my-second-book'];
   const orderBad = (mods, cid) => { const at = new Map(mods.map((m) => [m.id, m.order])); const twice = mods.filter((m) => mods.some((x) => x !== m && x.order === m.order)).map((m) => `${cid}: ${m.id} shares order ${m.order}`); const early = mods.flatMap((m) => (m.requires || []).filter((r) => at.has(r) && at.get(r) >= m.order).map((r) => `${cid}: ${m.id} comes before ${r}, which it requires`)); return [...twice, ...early]; };
-  const K = L.getCourse('letters-k').modules; const planBad = (mods) => mods.filter((m) => PLAN.indexOf(m.id) !== m.order - 1).map((m) => `${m.id} at ${m.order}`); const away = PLAN.filter((id) => !K.some((m) => m.id === id));
+  const K = cutWhole('letters-k').modules; const planBad = (mods) => mods.filter((m) => PLAN.indexOf(m.id) !== m.order - 1).map((m) => `${m.id} at ${m.order}`); const away = PLAN.filter((id) => !K.some((m) => m.id === id));
   const LEAN = { 'trace-slant-letters': 'tracing-letters', 'tracing-more-letters': 'trace-slant-letters', 'tracing-bump-capitals': 'tracing-letters', 'tracing-curve-capitals': 'tracing-letters', 'tracing-small-circles': 'tracing-small-letters', 'tracing-small-bumps': 'tracing-small-circles', 'tracing-small-curls': 'tracing-curve-capitals', [TALL]: 'tracing-small-letters', 'sounding-out': 'vowel-sounds-k' };
   const lean = Object.entries(LEAN).filter(([id, r]) => JSON.stringify(L.getModule(id).requires) !== JSON.stringify([r])).map(([id]) => `${id} does not require ${LEAN[id]}`); const orders = L.COURSES.flatMap((c) => orderBad(c.modules, c.id));
   const swap = (id, order) => K.map((m) => (m.id === id ? { ...m, order } : m)); const plantOrder = [orderBad(swap('rhymes', 12), 'k').length > 0, orderBad(swap('trace-slant-letters', 2.5), 'k').some((x) => /comes before tracing-letters/.test(x)), planBad(swap('rhymes', 4)).length > 0];
@@ -41482,7 +41492,7 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   const kinds = Object.fromEntries(BANKS.map((g) => [g, new Set(Q[g].map(L.questionKey)).size])); const thin = BANKS.filter((g) => kinds[g] < 12); const bySeed = (id) => { const m = L.getModule(id); const n = 15; let repeats = 0; for (let s = 1; s <= 60; s += 1) { const seen = new Set(); for (let i = 0; i < n; i += 1) seen.add(`${m.generators[i % m.generators.length]} ${L.questionKey(L.generateQuestion(m.generators[i % m.generators.length], s * 100 + i))}`); repeats += n - seen.size; } return repeats; };
   ok(`each bank of the four lessons has questions to spare (pass QQ, KC8; the fewest ${Math.min(...Object.values(kinds))}; fifteen dealt blind repeat ${MODS.map(bySeed).join(', ')} times in sixty rounds)`, thin.length === 0, thin.map((g) => `${g} ${kinds[g]}`).join(' | '));
   // Place, titles, citations by the standards' own words, the plan, the pictures the screen refuses, and the retired banks, two of which pre-K 4 still uses (pre-K 3 has its own since pass RA).
-  const course = L.getCourse('counting-k'); const mod = (id) => course.modules.find((m) => m.id === id); const heavy = mod('heavier-and-holds-more'); const long = mod('longer-and-heavier'); const TEA = readFileSync(new URL('../docs/standards/tea-teks-math-k-5-7-8-2012.txt', import.meta.url), 'utf8'); const quoteOf = (code) => (TEA.split('\n').find((l) => l.startsWith(`${code}\t`)) || '').split('\t')[1].replace(/(?:; and|;|\.)$/, ''); const CITED = { 'longer-and-heavier': ['K.7A', 'K.7B'], 'heavier-and-holds-more': ['K.7A', 'K.7B'], sorting: ['K.8A'], 'picture-graphs-k': ['K.8B', 'K.8C'] };
+  const course = cutWhole('counting-k'); const mod = (id) => course.modules.find((m) => m.id === id); const heavy = mod('heavier-and-holds-more'); const long = mod('longer-and-heavier'); const TEA = readFileSync(new URL('../docs/standards/tea-teks-math-k-5-7-8-2012.txt', import.meta.url), 'utf8'); const quoteOf = (code) => (TEA.split('\n').find((l) => l.startsWith(`${code}\t`)) || '').split('\t')[1].replace(/(?:; and|;|\.)$/, ''); const CITED = { 'longer-and-heavier': ['K.7A', 'K.7B'], 'heavier-and-holds-more': ['K.7A', 'K.7B'], sorting: ['K.8A'], 'picture-graphs-k': ['K.8B', 'K.8C'] };
   const { CURRICULUM } = await import('../src/curriculum.mjs'); const planned = (code) => (JSON.stringify(CURRICULUM).match(new RegExp(`\\{[^{}]*"${code.replace(/\./g, '\\.')}"[^{}]*\\}`, 'g')) || []).some((r) => r.includes('"longer-and-heavier"') && r.includes('"heavier-and-holds-more"')); const plainText = JSON.stringify(mods.map((m) => [m.title, m.tagline, m.lesson]));
   const faults = [...(heavy && long && heavy.order > long.order && heavy.requires.join() === 'longer-and-heavier' && ['solids', 'shapes-in-the-room', 'shapes-make-shapes', 'longer-and-heavier', 'heavier-and-holds-more', 'sorting', 'picture-graphs-k', 'coins-k'].every((id, i, all) => i === 0 || mod(id).order === mod(all[i - 1]).order + 1) ? [] : ['order']), ...(long.title === 'Longer and taller' && !/heav|weigh|capacity|balance/i.test(JSON.stringify([long.title, long.tagline, long.lesson])) ? [] : ['the length lesson still speaks of weight']), ...MODS.flatMap((id) => CITED[id].filter((c) => !L.getModule(id).sources.join(' ').toLowerCase().includes(quoteOf(c).toLowerCase())).map((c) => `${id} ${c}`)), ...['K.7A', 'K.7B', 'K.MD.A.1', 'K.MD.A.2'].filter((c) => !planned(c)).map((c) => `plan ${c}`), ...(/https?:|\u2014/.test(plainText) ? ['a link or an em dash'] : []),
     ...['lay:h.9.9.4.0', 'lay:h.0', 'lay:x.4', 'lay:h.4.5', 'lay:h.4.5.0', 'sorted:', 'sorted:rc..bs', 'sorted:gc', 'sorted:rc.bs+', 'sorted:rc+rc+rc+rc+rc', 'sorted:constructor', 'sorted:rc.rc.rc.rc.rc.rc.rc.rc.rc', 'sorted:graph', 'sorted:graph.bc4', 'sorted:graph.bc7.ys2', 'sorted:graph.bc4.ys4o3', 'sorted:graph.bc4.ys5g', 'lay:h.8.6.4.0'].filter((t) => L.qq8Of(t) !== null), ...['lay:h.4.8.0.0', 'lay:v.5', 'sorted:rc.bs', 'sorted:rcg.bsg+bcl.rsl', 'sorted:graph.bc4.ys3o2', 'sorted:graph.bc4.rt3g', 'lay:h.5.3.6.0'].filter((t) => L.qq8Of(t) === null || /:/.test(L.describeChoice(t))), ...all.flatMap((q) => [...(q.visual && ['lay', 'sorted'].includes(q.visual.kind) ? [`${q.visual.kind}:${q.visual.show}`] : []), ...q.choices.filter((c) => /^(?:lay|sorted):/.test(c))]).filter((t) => L.qq8Of(t) === null).slice(0, 3),
@@ -41550,7 +41560,7 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   // eleven did in Picture graphs; (2) no traced shape's words count turns, since a finger that starts at a corner turns one time fewer than the shape has
   // corners; and (3) a number sentence on a button is said in words, in every read-aloud lesson and not only the one it was made for.
   const said = [...new Map(L.COURSES.filter((c) => c.readAloud).flatMap((c) => c.modules).map((m) => [m.id, m])).values()]; const banks = [...new Set(said.flatMap((m) => m.generators || []))]; const textsOf = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? [...Object.keys(x), ...Object.values(x)].flatMap((v) => (typeof v === 'string' ? [v] : textsOf(v))) : []);
-  const LEFT = /\b(?:[Uu]ndefined|[Nn]ull|NaN)\b|\[object /; const kMath = new Set(L.getCourse('counting-k').modules.flatMap((m) => m.generators)); const left = []; const signs = []; let sentences = 0; const turned = []; const TURNS = /\bturn(?:s|ing|ed)? at (?:one|two|three|four|five|six|\d)\b/;
+  const LEFT = /\b(?:[Uu]ndefined|[Nn]ull|NaN)\b|\[object /; const kMath = new Set(cutWhole('counting-k').modules.flatMap((m) => m.generators)); const left = []; const signs = []; let sentences = 0; const turned = []; const TURNS = /\bturn(?:s|ing|ed)? at (?:one|two|three|four|five|six|\d)\b/;
   const badSign = (c) => { const m = /^(\d{1,2}) ([+\u2212=]) (\d{1,2}) ([+=]) (\d{1,2})$/.exec(c); if (!m || [m[1], m[3], m[5]].some((n) => Number(n) > 19)) return null; sentences += 1; const v = L.qq5Aloud(c); const want = [m[1], m[2], m[3], m[4], m[5]].map((t) => ({ '+': 'plus', '\u2212': 'minus', '=': 'equals' }[t] || Object.keys(ONES)[Object.values(ONES).indexOf(Number(t))])).join(' '); return v === want ? null : `${c} is said ${v}`; };
   const ONES = Object.fromEntries('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ').map((w, i) => [w, i]));
   for (const g of banks) for (let s = 1; s <= (kMath.has(g) ? 600 : 80); s += 1) { const q = L.generateQuestion(g, s * 7); const hit = textsOf(q).find((t) => LEFT.test(t)); if (hit) left.push(`${g} seed ${s * 7}: ${hit}`); if (q.type === 'trace' && q.traceKind === 'shape' && TURNS.test(q.explain || '')) turned.push(`${g}: ${q.explain}`); for (const c of q.choices || []) { const bad = badSign(String(c)); if (bad) signs.push(`${g}: ${bad}`); } }
@@ -42793,7 +42803,7 @@ I would like to go. It is time to go now. The cat got out. Come and sit down by 
 // she has a cat and a dog); a line that says what comes after a letter is true of every word the lesson shows; and a line that asks a child to feel a
 // buzz at the start names only words that start with one.
 { await (async () => {
-  const mods = L.COURSES.find((c) => c.id === 'letters-k').modules; const N = 1000; const deals = {};
+  const mods = cutWhole('letters-k').modules; const N = 1000; const deals = {};
   for (const m of mods) for (const g of m.generators) { const qs = []; for (let s = 1; s <= N; s++) { const q = L.generateQuestion(g, s); if (!Array.isArray(q.choices)) break; qs.push(q); } if (qs.length === N) deals[g] = qs; }
   // One answer tapped every time, a guess where it is not on the screen, as tools/blind-read.mjs reads it: the best such answer's share.
   const habit = (qs) => Math.max(...[...new Set(qs.map((q) => q.answer))].map((a) => qs.reduce((t, q) => t + (q.choices.includes(a) ? Number(q.answer === a) : 1 / q.choices.length), 0) / qs.length));
@@ -43676,7 +43686,7 @@ const qvs4tFault = (g, q) => { const words = [q.story || '', q.prompt, ...q.choi
 // speaking, and since pass QW (joiner JX) the four of science, social studies and music, and since pass QX (joiner JQ) the three of health, art and technology, by the same limits. In plain terms: a child who has found a lucky button, a lucky word or the tile that is not like the other two should not get far, a wrong tap
 // should be told why, no card should be right one time and wrong the next, and no two cards of a round should ask about one thing.
 { await (async () => {
-  const COURSES_READ = ['numbers-1', 'adding-1', 'shapes-1', 'reading-1', 'stories-1', 'writing-1', 'speech-1', 'science-1', 'civics-1', 'history-1', 'music-1', 'health-1', 'arts-1', 'tech-1']; const N = 400;
+  const COURSES_READ = ['numbers-1', 'adding-1', 'shapes-1', 'reading-1', 'reading-1b', 'stories-1', 'writing-1', 'speech-1', 'science-1', 'civics-1', 'history-1', 'texas-1', 'music-1', 'health-1', 'arts-1', 'tech-1']; const N = 400;
   const { BY_DESIGN } = await import('../tools/blind-read.mjs');
   const mods = COURSES_READ.flatMap((id) => L.getCourse(id).modules); const banks = [...new Set(mods.flatMap((m) => m.generators))];
   const deal = (g) => Array.from({ length: N }, (_, i) => L.generateQuestion(g, i + 1)).filter((q) => Array.isArray(q.choices) && q.choices.length > 1 && typeof q.answer === 'string' && q.choices.every((c) => typeof c === 'string'));
@@ -45943,7 +45953,7 @@ const qxitFault = (q) => { for (const t of [...(q.visual ? [`studio:${q.visual.s
 // dictionary, stands its answers in one row, where one under another put Check answer 52 to 100 pixels under a short phone's fold.
 { await (async () => {
   const each = (v, f) => { if (!v || typeof v !== 'object') return; f(v); [v.a, v.b, ...(v.items || [])].forEach((x) => each(x, f)); };
-  const mods = L.getCourse('letters-k').modules; const names = (re, v) => { const out = []; each(v, (x) => { if (re(x)) out.push(x.text || x.name); }); return out; };
+  const mods = cutWhole('letters-k').modules; const names = (re, v) => { const out = []; each(v, (x) => { if (re(x)) out.push(x.text || x.name); }); return out; };
   const words = (x) => x.kind === 'letters' && !x.highlight && !x.line && String(x.text).trim().split(/ +/).filter((w) => w.length > 1).length > 1;
   const carBelt = (x) => x.kind === 'icon' && x.name === 'belt';
   const shown = mods.flatMap((m) => [m.lesson.example, ...m.lesson.script.map((l) => l.show)]); const run = shown.flatMap((v) => names(words, v)); const car = shown.flatMap((v) => names(carBelt, v));
@@ -45960,7 +45970,7 @@ const qxitFault = (q) => { for (const t of [...(q.visual ? [`studio:${q.visual.s
 // Pass QV's screen read of grade 1's reading, stories and writing lessons (reader SCV2): what a child sees says what the voice says, and a
 // word is never broken in two beside its picture. Each check also runs on the fault the read found, planted back, and must catch it.
 { await (async () => {
-  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const mods = ['reading-1', 'stories-1', 'writing-1'].flatMap((c) => L.getCourse(c).modules); const lines = mods.flatMap((m) => m.lesson.script.map((l) => ({ id: m.id, ...l })));
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const mods = ['reading-1', 'reading-1b', 'stories-1', 'writing-1'].flatMap((c) => L.getCourse(c).modules); const lines = mods.flatMap((m) => m.lesson.script.map((l) => ({ id: m.id, ...l })));
   const lit = new Function(`${(/const lit = \(v\) => .*?;\n/.exec(ui) || ['const lit = () => null;'])[0]} return lit;`)(); const short = new Function(`${(/const litShort = \(v\) => .*?;\n/.exec(ui) || ['const litShort = () => null;'])[0]} return litShort;`)(); const count = new Function(`${(/const tileCount = \(v\) => .*?;\n/.exec(ui) || ['const tileCount = () => null;'])[0]} return tileCount;`)();
   const one = (text, highlight) => ({ kind: 'letters', text, ...(highlight ? { highlight } : {}) });
   const read = [[lit, one('catch', 'tch'), true], [lit, one('ship', 'sh'), false], [short, one('ship', 'sh'), true], [short, one('catch', 'tch'), false], [count, one('s   t   a   m   p'), 5], [count, one('r   i   ng'), 3], [count, one('t   r   u   ck'), 4], [count, one('cat   hat'), 0], [count, one('f r o g'), 0]].filter(([f, v, want]) => f(v) !== want).map(([, v]) => v.text);
@@ -46983,11 +46993,11 @@ for (const cfg of [
   const again = []; const keysTwice = {}; for (const id of IDS) { keysTwice[id] = 0; for (let s = 1; s <= 120; s++) for (const dose of [1, 3]) { const core = L.buildAttempt(id, s, [], dose > 1 ? { dose } : {}).core; if (core.length !== 5 * dose || new Set(core.map((q) => L.questionKey(q))).size !== core.length) again.push(`${id} ${s} dose ${dose}`); if (dose === 1 && new Set(core.flatMap((q) => q.aboutWords)).size < core.length) keysTwice[id] += 1; } }
   ok(`a round of each is five questions about five things and a triple dose fifteen, none asked twice (${IDS.map((id) => `${id} ${keysTwice[id]}`).join(', ')} of 120 rounds ask of one thing twice)`, again.length === 0 && IDS.every((id) => keysTwice[id] <= 6), `${again.slice(0, 3).join('; ')} ${JSON.stringify(keysTwice)}`);
   // The course: its order, what a child who had civics-1 keeps, and its game.
-  const c = L.getCourse('history-1'); const orderBad = (ms) => ms.some((m, i) => m.order !== i + 1) || new Set(ms.map((m) => m.id)).size !== ms.length; const at = '2026-10-01T10:00:00.000Z'; const before = [{ type: 'courses_enabled', at, courseIds: ['civics-1'] }, ...L.getCourse('civics-1').modules.map((m) => m.id).concat('symbols-of-our-country').map((id) => L.makeQuickPlacedEvent(id, at))];
+  const c = cutWhole('history-1'); const orderBad = (ms) => ms.some((m, i) => m.order !== i + 1) || new Set(ms.map((m) => m.id)).size !== ms.length; const at = '2026-10-01T10:00:00.000Z'; const before = [{ type: 'courses_enabled', at, courseIds: ['civics-1'] }, ...L.getCourse('civics-1').modules.map((m) => m.id).concat('symbols-of-our-country').map((id) => L.makeQuickPlacedEvent(id, at))];
   const seen = (events) => { const st = new Map(L.moduleStatuses(L.deriveProgress(events), L.enabledCourseIds(events)).map((x) => [x.id, x.status])); return st.get('symbols-of-our-country'); };
   ok('history-1 is grade 1\'s second history course, its lessons ordered one by one, and a child who had the symbols lesson in civics-1 still sees it and keeps what it earned (a gap in the order and a record that turned the course off planted)', !!c && c.grade === '1' && c.subject === 'History' && c.linear === false && !orderBad(c.modules) && orderBad(c.modules.slice(1)) && !L.getCourse('civics-1').modules.some((m) => IDS.includes(m.id)) && ['passed', 'mastered'].includes(seen(before)) && L.enabledCourseIds(before).includes('history-1') && !L.enabledCourseIds([...before, L.makeCoursesEnabledEvent(['civics-1'], '2026-12-30T10:00:00.000Z')]).includes('history-1'), `${seen(before)}`);
   const deck = L.PAIR_PICS.symbols; const drawn = new Set(IDS.flatMap((id) => L.getModule(id).lesson.script).filter((l) => l.show && l.show.kind === 'civic').flatMap((l) => l.show.show.split('+')).map((t) => `civic:${t}`)); let offBoard = 0; for (let r = 0; r < 200; r++) { const cards = L.pairPicsBoard('symbols', r, 4); const kinds = [...new Set(cards)]; if (cards.length !== 8 || kinds.length !== 4 || !deck.almost.some(([a, b]) => kinds.includes(a) && kinds.includes(b))) offBoard += 1; }
-  ok('Symbol Pairs deals pictures these lessons\' lines draw, two of every board easy to mix up (a picture no line draws planted)', offBoard === 0 && deck.pics.every((p) => drawn.has(p)) && !drawn.has('civic:sym.lamp') && L.COURSE_GAMES['history-1'].join() === 'pairs-history-1', deck.pics.filter((p) => !drawn.has(p)).join());
+  ok('Symbol Pairs deals pictures these lessons\' lines draw, two of every board easy to mix up (a picture no line draws planted)', offBoard === 0 && deck.pics.every((p) => drawn.has(p)) && !drawn.has('civic:sym.lamp') && L.COURSE_GAMES['texas-1'].join() === 'pairs-history-1', deck.pics.filter((p) => !drawn.has(p)).join());
 })(); }
 
 // Kindergarten's Stories from long ago, group A (pass QX, engineer YA; qxat): the course history-k, and A home from what is near, A pot for a hide and Three very old stories. In plain
@@ -47777,7 +47787,7 @@ for (const cfg of [
   ok('Write 11 to 20 traces ten to twenty as two digits from the left, and every one its questions ask is traced on a line (a number turned around and a missing line, planted)', nums.every(drawn) && nums.every((n) => onLine(n, lines('trace-11-to-20'))) && !onLine(16, lines('trace-11-to-20').filter((l) => !/That is 16/.test(l.say))) && String(T['17'].strokes[0]) !== String(T['7'].strokes[0]) && Q['qxhd-trace'].concat(Q['qxhd-group']).every((q) => nums.includes(Number(q.answer)) && (!q.story || q.visual.show === `frame.${q.answer}`)));
   // Rounds: full length, a triple dose with no question twice; the course's order; the last line a turn with a grown-up.
   const short = Object.keys(BANKS).filter((id) => { for (let s = 1; s <= 40; s += 1) for (const dose of [1, 3]) { const qs = L.buildAttempt(id, s, [], dose > 1 ? { dose } : {}).core; if (qs.length !== 5 * dose || new Set(qs.map(L.questionKey)).size !== qs.length) return true; } return false; });
-  const K = L.COURSES.find((c) => c.id === 'counting-k').modules; const at = (id) => K.find((m) => m.id === id).order;
+  const K = cutWhole('counting-k').modules; const at = (id) => K.find((m) => m.id === id).order;
   ok('their rounds are whole and repeat nothing, each stands after what it builds on, nothing in small sums hurries a child, and each ends with a turn (a hurry planted)', short.length === 0 && at('trace-11-to-20') > at('eleven-to-twenty') && at('quick-to-5') > at('joining-and-taking-away') && at('shapes-in-the-room') > at('solids') && at('shapes-make-shapes') > at('shapes') && Object.keys(BANKS).every((id) => /^Now you try, with a grown-up\./.test(lines(id).at(-1).say)) && ((S) => !/\b(?:quickly|faster|hurry up|before time)\b/i.test(S) && /\b(?:faster)\b/.test(`${S} Go faster.`))(lines('quick-to-5').map((l) => l.say).join(' ')), short.join(', '));
 })(); }
 
@@ -48102,7 +48112,7 @@ for (const cfg of [
 // page, in a browser with no voice too, and must not fill a phone's memory; and the app's files call nothing newer than the oldest browsers it runs in
 // know (tests/e2e/too-old.mjs reads the built page for the same, near the end of check.sh; twice in two passes a new lesson had one, so this one is quick).
 { await (async () => {
-  const banks = ['science-1', 'civics-1', 'history-1', 'music-1'].flatMap((c) => L.getCourse(c).modules).flatMap((m) => m.generators); const N = 60;
+  const banks = ['science-1', 'civics-1', 'history-1', 'texas-1', 'music-1'].flatMap((c) => L.getCourse(c).modules).flatMap((m) => m.generators); const N = 60;
   const alike = (name) => [...new Set(banks)].filter((g) => { for (let i = 1; i <= N; i++) { const c = L.generateQuestion(g, i).choices || []; if (new Set(c.map(name)).size !== c.length) return true; } return false; }); const a1 = alike(L.describeChoice);
   const bare = alike((c) => L.describeChoice(c).replace(/, with (?:a hole|some close together)|^(?:low|high) /g, ''));
   ok('qwzt: no two choices of one question are called the same by a screen reader (pass QW; rows named without their hole or their height, planted)', banks.length > 300 && a1.length === 0 && ['qwr-steady-row', 'qwt-story-voice'].every((g) => bare.includes(g)), a1.join());
@@ -48483,7 +48493,7 @@ for (const cfg of [
   const again = []; for (const id of IDS) for (let s = 1; s <= 80; s++) for (const dose of [1, 3]) { const core = L.buildAttempt(id, s, [], dose > 1 ? { dose } : {}).core; if (core.length !== 5 * dose || new Set(core.map((q) => L.questionKey(q))).size !== core.length) again.push(`${id} ${s} dose ${dose}`); }
   ok('qwot: a round of each is five questions and a triple dose fifteen, none asked twice', again.length === 0, again.slice(0, 5).join('; '));
   // Their place in the course, and what each waits for.
-  const c = L.getCourse('history-1'); const at = (id) => c.modules.findIndex((m) => m.id === id); const lean = (ms) => ms.every((m) => (m.requires || []).every((r) => { const j = ms.findIndex((x) => x.id === r); return j < 0 || j < ms.indexOf(m); }));
+  const c = cutWhole('history-1'); const at = (id) => c.modules.findIndex((m) => m.id === id); const lean = (ms) => ms.every((m) => (m.requires || []).every((r) => { const j = ms.findIndex((x) => x.id === r); return j < 0 || j < ms.indexOf(m); }));
   ok('qwot: the four stand in order near the end of history-1, each after what it leans on (the course turned around planted)', IDS.every((id, i) => at(id) >= 0 && (!i || at(IDS[i - 1]) < at(id))) && lean(c.modules) && !lean([...c.modules].reverse()) && L.checkPrerequisiteGraph().length === 0, c.modules.map((m) => m.id).join());
 })(); }
 // END qwot
@@ -48556,7 +48566,7 @@ for (const cfg of [
   ok('qwpt: every answer of three words or fewer is said on a line of its lesson first (the lines with no kite planted)', quiet.length === 0 && unsaid('deep-in-the-ground', scripts['deep-in-the-ground'].filter((l) => !/a kite/.test(l.say))).includes('A kite'), quiet.join(' | '));
   const again = []; for (const id of IDS) for (let s = 1; s <= 80; s++) for (const dose of [1, 3]) { const core = L.buildAttempt(id, s, [], dose > 1 ? { dose } : {}).core; if (core.length !== 5 * dose || new Set(core.map((q) => L.questionKey(q))).size !== core.length) again.push(`${id} ${s} dose ${dose}`); }
   ok('qwpt: a round of each is five questions and a triple dose fifteen, none asked twice', again.length === 0, again.slice(0, 5).join('; '));
-  const c = L.getCourse('history-1'); const at = (id) => c.modules.findIndex((m) => m.id === id); const lean = (ms) => ms.every((m) => (m.requires || []).every((r) => { const j = ms.findIndex((x) => x.id === r); return j < 0 || j < ms.indexOf(m); }));
+  const c = cutWhole('history-1'); const at = (id) => c.modules.findIndex((m) => m.id === id); const lean = (ms) => ms.every((m) => (m.requires || []).every((r) => { const j = ms.findIndex((x) => x.id === r); return j < 0 || j < ms.indexOf(m); }));
   ok('qwpt: the three stand in order in history-1, after Juneteenth and before the two memorials, each after what it leans on (the course turned around planted)', IDS.every((id, i) => at(id) === at('juneteenth') + 1 + i) && at('two-memorials') > at(IDS[2]) && lean(c.modules) && !lean([...c.modules].reverse()) && L.checkPrerequisiteGraph().length === 0, c.modules.map((m) => m.id).join());
 })(); }
 // END qwpt
@@ -48585,10 +48595,10 @@ for (const cfg of [
   const lineBad = LINES.flatMap(([id, f]) => say(id).filter(f)); ok('qwfx3: their lines keep them too (each old line planted)', lineBad.length === 0 && LINES.every(([, f, old]) => f(old)), lineBad.join(' | '));
   // A national standard cited by a lesson of grade 1's four courses has a row in grade 1's plan that names the lesson.
   const { CURRICULUM } = await import('../src/curriculum.mjs'); const rows = CURRICULUM.filter((p) => p.grade === '1').flatMap((p) => p.standards); const cites = (m) => [...m.sources.join(' ').matchAll(/NCSS Theme [IVX]+|(?:NGSS |\band )?(1-(?:PS|LS|ESS)\d-\d)/g)].map((x) => (x[1] ? `NGSS ${x[1]}` : x[0]));
-  const lost = (rs) => ['science-1', 'civics-1', 'history-1', 'music-1'].flatMap((c) => L.getCourse(c).modules).flatMap((m) => [...new Set(cites(m))].filter((k) => !rs.some((r) => r.code === k && r.moduleIds.includes(m.id))).map((k) => `${m.id} ${k}`)); const gone = lost(rows);
+  const lost = (rs) => ['science-1', 'civics-1', 'history-1', 'texas-1', 'music-1'].flatMap((c) => L.getCourse(c).modules).flatMap((m) => [...new Set(cites(m))].filter((k) => !rs.some((r) => r.code === k && r.moduleIds.includes(m.id))).map((k) => `${m.id} ${k}`)); const gone = lost(rows);
   ok('qwfx3: grade 1\'s plan names every lesson that cites a theme of the social studies council or a grade 1 science expectation (the row for 1-PS4-1 and the one for Theme V taken out, planted)', gone.length === 0 && lost(rows.filter((r) => r.code !== 'NGSS 1-PS4-1')).includes('sound-shakes NGSS 1-PS4-1') && lost(rows.filter((r) => r.code !== 'NCSS Theme V')).includes('the-midnight-ride NCSS Theme V'), gone.join(', '));
   // Texas asks for cause and effect in an event or a story, and never for one the child has not heard, so no lesson cites it in part for that.
-  const src = ['science-1', 'civics-1', 'history-1'].flatMap((c) => L.getCourse(c).modules).map((m) => [m.id, m.sources.join(' ')]); const short = (t) => /leaves out a story the child has not heard/.test(t) || /1\.4A in part \(explain how science/.test(t); ok('qwfx3: a code taught whole is cited whole (the old words planted)', src.every(([, t]) => !short(t)) && short('and leaves out a story the child has not heard before'), src.filter(([, t]) => short(t)).map(([id]) => id).join());
+  const src = ['science-1', 'civics-1', 'history-1', 'texas-1'].flatMap((c) => L.getCourse(c).modules).map((m) => [m.id, m.sources.join(' ')]); const short = (t) => /leaves out a story the child has not heard/.test(t) || /1\.4A in part \(explain how science/.test(t); ok('qwfx3: a code taught whole is cited whole (the old words planted)', src.every(([, t]) => !short(t)) && short('and leaves out a story the child has not heard before'), src.filter(([, t]) => short(t)).map(([id]) => id).join());
 })(); }
 // END qwfx3
 
@@ -48652,7 +48662,7 @@ for (const cfg of [
   const again = []; for (const id of IDS) for (let s = 1; s <= 80; s++) for (const dose of [1, 3]) { const core = L.buildAttempt(id, s, [], dose > 1 ? { dose } : {}).core; if (core.length !== 5 * dose || new Set(core.map((q) => L.questionKey(q))).size !== core.length) again.push(`${id} ${s} dose ${dose}`); }
   ok('qwqt: a round of each is five questions and a triple dose fifteen, none asked twice', again.length === 0, again.slice(0, 5).join('; '));
   // Their place in the course, and what each waits for.
-  const c = L.getCourse('history-1'); const at = (id) => c.modules.findIndex((m) => m.id === id); const lean = (ms) => ms.every((m) => (m.requires || []).every((r) => { const j = ms.findIndex((x) => x.id === r); return j < 0 || j < ms.indexOf(m); }));
+  const c = cutWhole('history-1'); const at = (id) => c.modules.findIndex((m) => m.id === id); const lean = (ms) => ms.every((m) => (m.requires || []).every((r) => { const j = ms.findIndex((x) => x.id === r); return j < 0 || j < ms.indexOf(m); }));
   const waits = (id) => (L.getModule(id).requires || []); ok('qwqt: the four stand in order before Two places that remember, which waits for Dr. King\'s story, each after what it leans on (the course turned around planted)', IDS.every((id, i) => at(id) >= 0 && (!i || at(IDS[i - 1]) < at(id))) && at('dr-hector-garcia') < at('two-memorials') && waits('two-memorials').includes('dr-kings-story') && waits('dr-kings-story').includes('brave-on-the-bus') && lean(c.modules) && !lean([...c.modules].reverse()) && L.checkPrerequisiteGraph().length === 0, c.modules.map((m) => m.id).join());
 })(); }
 
@@ -48890,13 +48900,13 @@ for (const cfg of [
 // names a people by its own name or says American Indians, the words of Texas's standards, one way everywhere; and Dr. Garcia's right answer is not found by
 // tapping the shortest or the longest words (the shortest won 75 times in 100). Each is planted with the fault it was written for.
 { await (async () => {
-  const MINE = ['civics-1', 'history-1'].flatMap((c) => L.getCourse(c).modules); const spoken = (m) => m.lesson.script.map((l) => l.say).join(' ');
+  const MINE = ['civics-1', 'history-1', 'texas-1'].flatMap((c) => L.getCourse(c).modules); const spoken = (m) => m.lesson.script.map((l) => l.say).join(' ');
   // A name is a capital letter past the first word. The people of a made-up moment, and a team's made-up name, need no line of their own.
   const PLAIN = /^(?:I|Mom|Dad|Grandpa|Grandma|Owls|Bees)$/; const names = (c) => [...String(c).replace(/^./, (x) => x.toLowerCase()).matchAll(/\b[A-Z][a-zé]+(?: (?:[A-Z][a-zé.]+|of|Jr\.))*/g)].map((x) => x[0]).filter((n) => !PLAIN.test(n));
   const unsaid = (m, text) => [...new Set(m.generators.flatMap((g) => Array.from({ length: 300 }, (_, s) => L.generateQuestion(g, s + 1)).filter((q) => q.answer !== undefined && !/^[a-z]+:|[.!]$/.test(q.answer)).flatMap((q) => names(q.answer).filter((n) => !text.includes(n)).map((n) => `${m.id} ${g}: ${n}`))))];
   const off = MINE.flatMap((m) => unsaid(m, spoken(m))); const june = L.getModule('juneteenth'); const cut = june.lesson.script.filter((l) => !/Martin Luther King/.test(l.say)).map((l) => l.say).join(' ');
   ok(`rdx2t: every name that answers a question of civics-1 and history-1's ${MINE.length} lessons is said by a line of its own lesson (Juneteenth without its January line planted)`, MINE.length === 38 && off.length === 0 && unsaid(june, cut).length === 1, off.slice(0, 6).join(' | '));
-  const NATIVE = /\bNative (?:people|Americans?|nations?|famil)/; const said = (m) => [m.title, m.tagline, m.lesson.keyIdea, ...m.lesson.paragraphs, spoken(m)].join(' '); const two = L.getCourse('history-1').modules.filter((m) => NATIVE.test(said(m))).map((m) => m.id);
+  const NATIVE = /\bNative (?:people|Americans?|nations?|famil)/; const said = (m) => [m.title, m.tagline, m.lesson.keyIdea, ...m.lesson.paragraphs, spoken(m)].join(' '); const two = cutWhole('history-1').modules.filter((m) => NATIVE.test(said(m))).map((m) => m.id);
   ok('rdx2t: history-1 says American Indians or a people\'s own name, one way in every lesson (the old line planted)', two.length === 0 && NATIVE.test('where Spanish priests and Native people lived.'), two.join());
   const N = 600; const deal = Array.from({ length: N }, (_, i) => L.generateQuestion('qwq-hec-next', (i + 1) * 7919)); const share = (qs, best) => qs.filter((q) => { const n = q.choices.map((c) => c.length); const a = q.answer.length; return a === best(...n) && n.filter((x) => x === a).length === 1; }).length / N;
   const old = deal.map((q) => ({ ...q, choices: q.choices.map((c) => (c === q.answer ? c : `${c} and then goes back home`)) }));
@@ -49349,7 +49359,7 @@ for (const cfg of [
     listens === 1 && blind < 0.12 && shelfOrder < 0.56 && shelfOrder > 0.44 && lastFirst === 0 && pairOff === 0 && roundOff === 0 && pairPlants.every(Boolean), JSON.stringify({ listens, blind, shelfOrder, lastFirst, pairOff, roundOff, pairPlants }));
   // Taught before it is played: every thing asked for is drawn in a line of Listen and Point, both ways of asking are the lesson's own
   // words with other things in them, and Show how many says one cup for each friend and what the last number tells.
-  const linesOf = (id) => L.getCourse(id).modules.flatMap((m) => (L.getModule(m.id).lesson.script || [])); const drawnIn = JSON.stringify(linesOf('listen-and-point-pk3').map((l) => l.show));
+  const linesOf = (id) => L.getCourse(id).modules.flatMap((m) => (L.getModule(m.id).lesson.script || [])); const drawnIn = JSON.stringify(cutParts('listen-and-point-pk3').flatMap(linesOf).map((l) => l.show));
   const drawn = (t) => drawnIn.includes(`"kind":"icon","name":"${t}"`); const undrawn = L.STEPS_THINGS.filter((t) => !drawn(t));
   const two2 = L.getModule('two-steps').lesson.script.map((l) => l.say).join(' '); const many = L.getModule('show-how-many').lesson.script.map((l) => l.say).join(' ');
   const taught = (words, res) => res.every((re) => re.test(words)); const STEPS_SAID = [/Get a cup, and then get a spoon\./, /First tap the moon, then tap the sun\./, /Listen to both steps before you start\. Then do them in order/]; const SET_SAID = [/one cup for each friend, one, two, three/, /The last number we say tells how many/];
@@ -50050,17 +50060,10 @@ for (const cfg of [
 // The long courses, cut (pass RC, engineer RC2; Mikey's answer to Q172). In plain terms: eight courses of 25 to 83 lessons became twenty-seven of 8 to
 // 23, and a child may lose nothing by it. tests/fixtures/records-before-split.json holds pretend students made before the cut, with what the app said of
 // each then (tools/records-before-split.mjs says how); these three blocks hand the same records to the app of today. They compare lessons, never a
-// course's name, since the names are what changed. CUT, typed here from the plan Mikey approved and read from nothing else, is the judge: each new
-// course, the one old course every lesson of it came from, and how many it holds. Each check is shown a mistake beside the real thing and must catch it.
+// course's name, since the names are what changed. LONG_CUT, near the top of this file, typed from the plan Mikey approved, is the judge. Each check is shown a mistake beside the real thing and must catch it.
 // This first block is a child's own record: stars, lessons, assignments, games, parties, and what opens next.
-const CUT = { 'counting-pk3': ['very-first-steps-pk3', 14], 'feelings-pk3': ['very-first-steps-pk3', 16], 'science-pk3': ['very-first-steps-pk3', 13], 'my-world-pk3': ['very-first-steps-pk3', 8], 'arts-pk3': ['very-first-steps-pk3', 8],
-  'sounds-pk3': ['listen-and-point-pk3', 10], 'stories-pk3': ['listen-and-point-pk3', 15], 'counting-pk4': ['first-steps-pk', 16], 'feelings-pk4': ['first-steps-pk', 14], 'science-pk4': ['first-steps-pk', 15], 'my-world-pk4': ['first-steps-pk', 12], 'arts-pk4': ['first-steps-pk', 9],
-  'talking-pk4': ['first-sounds-pk', 13], 'letters-pk4': ['first-sounds-pk', 14], 'stories-pk4': ['first-sounds-pk', 16], 'shapes-k': ['counting-k', 9], 'words-k': ['letters-k', 23], 'reading-1b': ['reading-1', 17], 'texas-1': ['history-1', 14] };
-const CUT_KEPT = { 'very-first-steps-pk3': 12, 'listen-and-point-pk3': 14, 'first-steps-pk': 17, 'first-sounds-pk': 11, 'counting-k': 16, 'letters-k': 16, 'reading-1': 16, 'history-1': 15 };
-// The games that went with their lessons, each from the course a child may have earned it in to the one that teaches it now.
-const CUT_GAMES = { 'set-cups': ['very-first-steps-pk3', 'counting-pk3'], 'drum-first-steps': ['first-steps-pk', 'arts-pk4'], 'pairs-first-steps': ['first-steps-pk', 'counting-pk4'], 'spot-first-sounds': ['first-sounds-pk', 'letters-pk4'], 'catch-circles': ['counting-k', 'shapes-k'], 'swap-letters-k': ['letters-k', 'words-k'], 'pairs-history-1': ['history-1', 'texas-1'] };
 // For a moment, a list holds other rows; what runs inside sees them, and the list is put back whatever happens.
-function cutPlant(list, rows, run) { const was = list.splice(0, list.length, ...rows); try { return run(); } finally { list.splice(0, list.length, ...was); } }
+function withRows(list, rows, run) { const was = list.splice(0, list.length, ...rows); try { return run(); } finally { list.splice(0, list.length, ...was); } }
 { await (async () => {
   const S = await import('../src/stories.mjs'); const R = await import('../tools/records-before-split.mjs'); const was = JSON.parse(readFileSync(new URL('./fixtures/records-before-split.json', import.meta.url), 'utf8'));
   const then = (ids) => ids.flatMap((id) => was.lessons[id]); const now = (ids) => ids.flatMap((id) => L.getCourse(id).modules.map((m) => m.id)); const less = (a, b) => { const has = new Set(b); return a.filter((x) => !has.has(x)); };
@@ -50078,16 +50081,16 @@ function cutPlant(list, rows, run) { const was = list.splice(0, list.length, ...
   // them, each still behind what it requires by name (the plan, section 2). A child whose teacher opened the neighbor by hand, out of turn, meets the same change from
   // the other side: one of two lessons waits for its new neighbor (the lead has it in RC2's report; take the second row away when it is mended).
   const NEW_NEIGHBOR = { 'opened by itself': ['shapes', 'beginning-sounds', 'wait-for-the-last-sound', 'coins-k', 'tracing-small-letters'], 'is shut now': ['coins-k', 'tracing-small-letters'] }; const neighbor = (x) => Object.entries(NEW_NEIGHBOR).some(([what, ids]) => x.endsWith(what) && ids.some((id) => x.endsWith(`: ${id} ${what}`)) && (what === 'opened by itself' || /every other lesson/.test(x)));
-  const lost = [...old.flatMap(assigned), ...old.flatMap(kept)].filter((x) => !neighbor(x)); const splits = L.COURSE_SPLITS; const missing = Object.keys(CUT).filter((to) => !splits.some((s) => s.to === to && s.from === CUT[to][0]));
-  const unseen = Object.keys(CUT).filter((to) => cutPlant(splits, splits.filter((s) => s.to !== to), () => old.flatMap(assigned).length === 0));
+  const lost = [...old.flatMap(assigned), ...old.flatMap(kept)].filter((x) => !neighbor(x)); const splits = L.COURSE_SPLITS; const missing = Object.keys(LONG_CUT).filter((to) => !splits.some((s) => s.to === to && s.from === LONG_CUT[to][0]));
+  const unseen = Object.keys(LONG_CUT).filter((to) => withRows(splits, splits.filter((s) => s.to !== to), () => old.flatMap(assigned).length === 0));
   ok(`no star, pass, assigned lesson, open lesson, open game or open story of a child from before the cut is lost, and none is handed to her (${old.length} records; each of the nineteen rows of COURSE_SPLITS taken out, planted, loses lessons)`,
     old.length >= 90 && lost.length === 0 && missing.length === 0 && unseen.length === 0, JSON.stringify({ lost: lost.length, first: lost.slice(0, 12), missing, unseen }));
 
   // 2. Kindergarten stays in view for a child who finished pre-K, with either old course alone too: the pre-K screen holds kindergarten back while any
   // pre-K lesson she is assigned has no star. A new course made from two old ones would hand her lessons she never met; one such lesson is planted.
   const wholePreK = records.filter((r) => { const pre = r.said.on.filter((id) => /^(?:very-first|listen-and|first-s)/.test(id)); return pre.length > 0 && less(then(pre), r.said.stars).length === 0; }); const unstarred = (r) => { const p = new Set(L.deriveProgress(r.full).masteredIds); return L.enabledCourseIds(r.full).filter((id) => /^PK/.test(L.getCourse(id).grade)).flatMap((id) => L.getCourse(id).modules).filter((m) => !p.has(m.id)).map((m) => `${r.name}: ${m.id}`); };
-  const held = wholePreK.flatMap(unstarred); const other = L.getCourse('very-first-steps-pk3').modules; const handed = cutPlant(other, [...other, L.getModule('circle-and-square')], () => wholePreK.flatMap(unstarred));
-  const mixed = Object.entries(CUT).flatMap(([id, [from]]) => { const c = L.getCourse(id); return c ? less(c.modules.map((m) => m.id), was.lessons[from]).map((x) => `${id}: ${x}`) : [`${id} is not a course`]; });
+  const held = wholePreK.flatMap(unstarred); const other = L.getCourse('very-first-steps-pk3').modules; const handed = withRows(other, [...other, L.getModule('circle-and-square')], () => wholePreK.flatMap(unstarred));
+  const mixed = Object.entries(LONG_CUT).flatMap(([id, [from]]) => { const c = L.getCourse(id); return c ? less(c.modules.map((m) => m.id), was.lessons[from]).map((x) => `${id}: ${x}`) : [`${id} is not a course`]; });
   ok(`a child who finished pre-K, or one of its old courses alone, has no pre-K lesson left without its star, so her kindergarten stays in view, and no new course holds lessons of two old ones (${wholePreK.length} children; a lesson from the other old course planted)`,
     wholePreK.length >= 10 && held.length === 0 && mixed.length === 0 && handed.length >= 1 && handed.every((x) => /circle-and-square/.test(x)), JSON.stringify({ held: held.slice(0, 6), mixed: mixed.slice(0, 6), handed }));
 
@@ -50121,19 +50124,19 @@ function cutPlant(list, rows, run) { const was = list.splice(0, list.length, ...
 
   // 5. A game that went with its lesson never locks again. The record: every lesson of the old course passed, and then a teacher of today gives the child the old
   // name alone, so she does not have the course the game went to. It is on her list and open. Planted: each move's row taken out.
-  const earned = (game) => { const [from] = CUT_GAMES[game]; const events = [{ type: 'courses_enabled', at: R.timeOf(0), courseIds: [from] }, ...R.fullRecord(was.lessons[from].map((id, i) => [id, R.minuteOf(1, i), 5, 5])), L.makeCoursesEnabledEvent([from], R.timeOf(R.minuteOf(2)))];
+  const earned = (game) => { const [from] = LONG_GAMES[game]; const events = [{ type: 'courses_enabled', at: R.timeOf(0), courseIds: [from] }, ...R.fullRecord(was.lessons[from].map((id, i) => [id, R.minuteOf(1, i), 5, 5])), L.makeCoursesEnabledEvent([from], R.timeOf(R.minuteOf(2)))];
     const list = L.playList({ courses: [L.getCourse(from)], young: true, events }); return list.some((g) => g.id === game) && L.unlockedGameIds(events, list).has(game); };
-  const gone = Object.keys(CUT_GAMES).filter((g) => !earned(g)); const moves = L.GAME_MOVES; const notMoved = Object.entries(CUT_GAMES).filter(([g, [from, to]]) => L.gameCourse(g) !== to || !moves.some((m) => m.game === g && m.from === from && m.to === to)).map(([g]) => g);
-  const stillThere = Object.keys(CUT_GAMES).filter((g) => cutPlant(moves, moves.filter((m) => m.game !== g), () => earned(g)));
+  const gone = Object.keys(LONG_GAMES).filter((g) => !earned(g)); const moves = L.GAME_MOVES; const notMoved = Object.entries(LONG_GAMES).filter(([g, [from, to]]) => L.gameCourse(g) !== to || !moves.some((m) => m.game === g && m.from === from && m.to === to)).map(([g]) => g);
+  const stillThere = Object.keys(LONG_GAMES).filter((g) => withRows(moves, moves.filter((m) => m.game !== g), () => earned(g)));
   ok('each of the seven games that went with its lesson is still on the list and open for a child who had earned it where it was (each move\'s row taken out, planted, locks it again)', gone.length === 0 && notMoved.length === 0 && stillThere.length === 0, JSON.stringify({ gone, notMoved, stillThere }));
 
   // 6. What a teacher turned off stays off. History off beside civics, from before the cut, leaves the Texas half off too; and today a first half given alone
   // stays alone. Planted: a reader that never hears "without".
-  const deaf = (events) => events.map((e) => (e.without ? { ...e, without: undefined } : e)); const off = named('1: history-1 turned off beside civics-1').full; const alone = (to) => [L.makeCoursesEnabledEvent([CUT[to][0]], R.timeOf(0))];
-  const back = Object.keys(CUT).filter((to) => L.enabledCourseIds(alone(to)).includes(to)); const backDeaf = Object.keys(CUT).filter((to) => L.enabledCourseIds(deaf(alone(to))).includes(to)); const texas = (events) => L.enabledCourseIds(events).includes('texas-1');
+  const deaf = (events) => events.map((e) => (e.without ? { ...e, without: undefined } : e)); const off = named('1: history-1 turned off beside civics-1').full; const alone = (to) => [L.makeCoursesEnabledEvent([LONG_CUT[to][0]], R.timeOf(0))];
+  const back = Object.keys(LONG_CUT).filter((to) => L.enabledCourseIds(alone(to)).includes(to)); const backDeaf = Object.keys(LONG_CUT).filter((to) => L.enabledCourseIds(deaf(alone(to))).includes(to)); const texas = (events) => L.enabledCourseIds(events).includes('texas-1');
   const both = [L.makeCoursesEnabledEvent(['civics-1', 'history-1', 'texas-1'], R.timeOf(0)), L.makeCoursesEnabledEvent(['civics-1', 'history-1'], R.timeOf(5))];
   ok('a course a teacher turned off stays off after the cut, its new half too, and a first half given alone today stays alone (a reader deaf to without, planted, turns each back on)', !!L.getCourse('texas-1') && !texas(off) && !L.coursesToUnlock([...off, R.fullRound(named('1: history-1 turned off beside civics-1').round)]).some((id) => ['history-1', 'texas-1'].includes(id)) && !texas(both) && L.courseTurnedOff(both, 'texas-1') && back.length === 0
-    && texas(deaf(off)) && backDeaf.length === Object.keys(CUT).length, JSON.stringify({ texas: texas(off), back, backDeaf: backDeaf.length }));
+    && texas(deaf(off)) && backDeaf.length === Object.keys(LONG_CUT).length, JSON.stringify({ texas: texas(off), back, backDeaf: backDeaf.length }));
 })(); }
 
 // The second block is the courses themselves: what opens first, every lesson once, how long a course may be, and names told apart.
@@ -50143,8 +50146,8 @@ function cutPlant(list, rows, run) { const was = list.splice(0, list.length, ...
   // course; the half's first lesson must still name one in the half before it. And a new child, whole grade assigned, has open on her first day just the lessons her
   // grade had open before. Planted: the name taken away.
   const dayOne = (ids, courses = ids) => { const on = new Set(courses); return sorted(L.moduleStatuses(L.deriveProgress([]), courses).filter((s) => s.status === 'available' && on.has(L.getModule(s.id).courseId)).map((s) => s.id)); };
-  const first = (id) => [...L.getCourse(id).modules].sort((a, b) => a.order - b.order)[0]; const halves = Object.keys(CUT).filter((id) => L.getCourse(id) && L.getCourse(id).linear !== false);
-  const loose = () => halves.filter((id) => !(first(id).requires || []).some((r) => was.lessons[CUT[id][0]].includes(r)));
+  const first = (id) => [...L.getCourse(id).modules].sort((a, b) => a.order - b.order)[0]; const halves = Object.keys(LONG_CUT).filter((id) => L.getCourse(id) && L.getCourse(id).linear !== false);
+  const loose = () => halves.filter((id) => !(first(id).requires || []).some((r) => was.lessons[LONG_CUT[id][0]].includes(r)));
   const records = Object.fromEntries(was.records.filter((r) => /new, no round yet/.test(r.name)).map((r) => [r.name.split(':')[0], r])); const early = () => Object.entries(records).filter(([, r]) => dayOne(L.enabledCourseIds(r.events)) !== sorted(r.said.open)).map(([g]) => g);
   const two = L.getModule('two-words-in-one'); const inCourse = L.getCourse('reading-1b') && first('reading-1b'); const needs = two.requires; let planted = [];
   if (inCourse) { const keep = inCourse.requires; two.requires = undefined; inCourse.requires = undefined; try { planted = [...loose(), ...early()]; } finally { two.requires = needs; inCourse.requires = keep; } }
@@ -50153,7 +50156,7 @@ function cutPlant(list, rows, run) { const was = list.splice(0, list.length, ...
 
   // 8. Every lesson of before is in one course, once, in the course the plan gives its number to. Planted: a lesson in two courses, and one in none.
   const before = Object.values(was.lessons).flat(); const fault = (courses) => { const ids = courses.flatMap((c) => c.modules.map((m) => m.id)); return [...before.filter((id) => !ids.includes(id)).map((id) => `${id} is in no course`), ...ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `${id} is in two`), ...ids.filter((id) => !before.includes(id)).map((id) => `${id} is new`)]; };
-  const sizes = { ...CUT_KEPT, ...Object.fromEntries(Object.entries(CUT).map(([id, [, n]]) => [id, n])) }; const size = Object.entries(sizes).filter(([id, n]) => !L.getCourse(id) || L.getCourse(id).modules.length !== n).map(([id, n]) => `${id}: ${L.getCourse(id) ? L.getCourse(id).modules.length : 'none'} for ${n}`);
+  const sizes = { ...LONG_KEPT, ...Object.fromEntries(Object.entries(LONG_CUT).map(([id, [, n]]) => [id, n])) }; const size = Object.entries(sizes).filter(([id, n]) => !L.getCourse(id) || L.getCourse(id).modules.length !== n).map(([id, n]) => `${id}: ${L.getCourse(id) ? L.getCourse(id).modules.length : 'none'} for ${n}`);
   const move = (from, to, id) => L.COURSES.map((c) => ({ ...c, modules: c.id === from ? c.modules.filter((m) => m.id !== id) : c.id === to ? [...c.modules, L.getModule(id)] : c.modules }));
   ok(`each of the ${before.length} lessons of before the cut is in one course, once, and the twenty-seven courses hold the numbers the plan gives them (a lesson in two courses and a lesson in none planted)`, before.length === 1116 && new Set(before).size === 1116 && fault(L.COURSES).length === 0 && L.MODULES.length === L.COURSES.reduce((n, c) => n + c.modules.length, 0) && size.length === 0
     && fault(move('', 'letters-k', 'colours')).join() === 'colours is in two' && fault(move('first-steps-pk', '', 'colours')).join() === 'colours is in no course', JSON.stringify({ fault: fault(L.COURSES).slice(0, 6), size }));

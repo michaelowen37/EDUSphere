@@ -11994,7 +11994,7 @@ Its records were finished before the last hours of its delivery, so these are wr
 
 ## 2026-12-31 (pass RB): a second long story for every course from pre-K 3 to grade 1, a second read of 8,075 questions with the answers hidden, and older banks that name what they ask; the thread on Opus 5.6
 
-- Pass RB was built on December 31, 2026 (UTC), on pass RA's tree, while pass RA's check.sh ran. It goes out after pass RA's pull request, in one of its own. It finishes work that needed no answer from Mikey: EARMARKS L9 for the first band, L83, and one more reading of the band's questions, since he wants the lessons "done and rechecked thoroughly" before the pictures. It was finished on January 1, 2027 (UTC), while pull request 26 (pass RA) waited for Mikey's merge, and its own pull request opens after that merge.
+- Pass RB was built on December 31, 2026 (UTC), on pass RA's tree, while pass RA's check.sh ran. It goes out after pass RA's pull request, in one of its own. It finishes work that needed no answer from Mikey: EARMARKS L9 for the first band, L83, and one more reading of the band's questions, since he wants the lessons "done and rechecked thoroughly" before the pictures. It was finished on January 1, 2027 (UTC), while pull request 26 (pass RA) waited for Mikey's merge. He merged it at 13:32 UTC that day, and pass RB's own pull request went out right after.
 - **No lesson, course, bank or game is new.** What a child meets that is new: eighteen long stories, better words in some forty places, rounds that ask about more things, and Wonder questions whose four themes take turns.
 
 ### Eighteen second long stories (writers MSA and MSB, Fable 5.2; reader and mender SRB, Opus 5.6; reports/msa.md, msb.md and srb.md)

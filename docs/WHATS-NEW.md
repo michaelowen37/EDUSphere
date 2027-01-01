@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## January 1, 2027 (smaller courses, and a game for every one)
+
+- Pre-K has smaller courses now. Pre-K 3 had two big ones and has nine, and pre-K 4 had two and has ten, with names like Feelings, friends and staying healthy. Counting, letters, first grade reading and Texas history are shorter too. Every lesson is still here, and no child loses a star. A child who was partway through an old course finds its lessons waiting, each in the course where it belongs.
+- Your report and the transcript name each course by what it teaches, so you can see that a child is strong in counting and still working on sounds. When a child finishes a pre-K course, the course that comes next opens by itself. You can turn any of them off.
+- Every course has a game now, and fifteen are new. In one, a child pushes and pulls a wagon to its little house. In another, two friends make a plan and have to remember who does what.
+- On a slow device, a right PIN sometimes brought you back to the PIN screen. That is fixed.
+
 ## January 1, 2027 (a second long story for every early course)
 
 - Every course from pre-K 3 to first grade has a second long story now. It opens when a child has earned every star in the course. Eighteen are new. In one, a boy digs a very good hole and wants to take it home. In another, six bags of pears are left at six doors, and every bag comes back.

@@ -47870,7 +47870,7 @@ for (const cfg of [
   const missing = (t) => [...needs].filter((n) => !drawn(t).has(n));
   ok(`every group a young learner sees has a picture beside its name: ${needs.size} groups (a group whose picture is taken out, planted, is named)`, from > 0 && needs.size >= 38 && missing(body).length === 0 && missing(body.replace(/^ {4}Time: <.*$/m, '')).join() === 'Time', missing(body).join(', '));
   // The two drum games' welcomes play their beats aloud (Mikey, pass RB: "it should also play the sound during the tutorial which is now silent").
-  const heard = (src, lines) => lines.every((g) => { const l = g.filter((x) => x.heard); return l.length === 2 && l[0].act === 'beat' && l[1].act === 'taps'; }) && (src.match(/useDemoBeat\(boxRef, demo, \(\) =>/g) || []).length === 2
+  const heard = (src, lines) => lines.every((g) => { const l = g.filter((x) => x.heard); return l.length === 2 && l[0].act === 'beat' && l[1].act === 'taps'; }) && (src.match(/useDemoBeat\(boxRef, demo, \(\) =>/g) || []).length === 4
     && /function playBeats\(list, own = false\) \{\s*if \(demoMute !== 0 && !own\) return;/.test(src) && /playBeats\(\[\{ s, at: 0 \}\], demo\)/.test(src) && /playBeats\(\[\{ s: 'd', at: 0 \}\], demo\)/.test(src) && /if \(line\.heard\) \{ await said;/.test(src);
   const drums = L.GAMES.filter((g) => g.kind === 'drum' && g.drum !== 'moves').map((g) => L.gameIntro(g));
   ok('both drum games play their beat aloud in their welcome, a beat and then the pads, each after the voice has ended (the silent welcome of pass QZ, and a beat under the voice, planted)', drums.length === 2 && heard(ui, drums) && !heard(ui.replace('if (demoMute !== 0 && !own) return;', 'if (demoMute !== 0) return;'), drums) && !heard(ui, drums.map((g) => g.map((l) => ({ ...l, heard: false })))));
@@ -50380,6 +50380,24 @@ function withRows(list, rows, run) { const was = list.splice(0, list.length, ...
   const holds = done((q, p) => q.plan.indexOf(p)); const old = done((q, p) => q.first.indexOf(p)); const any = done((q) => Math.floor(rnd() * q.friends.length));
   ok(`Build It Together: who holds the plan does all five, who keeps the old plan three, and who taps any friend ${mean(any).toFixed(1)} (2,000 games)`, shape && holds.every((n) => n === 5) && old.every((n) => n === 3) && mean(any) < 1.2, { shape, any: mean(any) });
   const heard = JSON.stringify(L.getModule('play-with-a-plan').lesson.script); ok('Build It Together: a friend asks before the plan changes, as Play with a plan says, and every line is whole', game.after === 'play-with-a-plan' && /is that okay/.test(heard) && games.flat().every((q) => [L.planSay('ask', q), ...(q.change ? [L.planSay('change', q)] : []), ...q.asks.flatMap((p) => ['who', 'right', 'wrong', 'over'].map((s) => L.planSay(s, q, p, 0)))].every((t) => !/undefined|null/.test(t) && /[.!?]$/.test(t)) && (!q.change || /can I .+\? .+ says okay!/.test(L.planSay('change', q)))));
+})(); }
+// Pass RC, what the code read and the screen read found. In plain terms: an educator's Back to recommended courses keeps both halves of a course a child
+// has begun; a line asked again is true of the board as it stands; no screen sends an educator back to the PIN for quiet that came before it opened;
+// and a long subject's bar shows its gold.
+{ await (async () => {
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const at = '2027-01-05T17:00:00.000Z';
+  const halves = [['reading-1', 'reading-1b', '1'], ['letters-k', 'words-k', 'K'], ['counting-k', 'shapes-k', 'K'], ['history-1', 'texas-1', '1']];
+  const back = (begun, on) => L.backToRecommended([L.makeCoursesEnabledEvent(on, at)], null, begun, on, at);
+  ok('Back to recommended courses keeps every assigned half of a course already begun, and adds none the educator took away', halves.every(([a, b]) => back([a], [a, b]).includes(a) && back([a], [a, b]).includes(b) && !L.backToRecommended([L.makeCoursesEnabledEvent([a], at, { without: [b] })], 'none', [a], [a], at).includes(b)) && /backToRecommended\(educatorRecord\.events, student \? student\.level : null, begun, enabled\)/.test(ui), halves.map(([a, b]) => back([a], [a, b]).includes(b)).join());
+  const word = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']; const need = Array.from({ length: 50 }, (_, i) => L.loadRounds(i + 1)).flat().map((q) => [q, L.loadSay('need', q)]);
+  const asks = (src) => /askOf: \(q, at = \{\}\) => loadSay\(at\.on === undefined \|\| at\.on === q\.start \? 'ask' : 'need', q\)/.test(src) && /askOf: \(q, at = \{\}\) => \(at\.phase === 'who' \? planSay\('who'/.test(src) && /ask\(askOf\(q, at\)\)/.test(src);
+  ok('a line asked again is true of the board now: Load the Truck says the number it needs and never an older count, and Build It Together asks whose part it is (the first line said again, planted, caught)', need.length > 200 && need.every(([q, t]) => t === `We need ${word[q.want]} blocks. Tap the driver when there are ${word[q.want]}.`) && asks(ui) && !asks(ui.replace('ask(askOf(q, at))', 'ask(askOf(q))')));
+  const quiet = (src) => /const opened = Date\.now\(\);\s+const tick = setInterval/.test(src) && /educatorQuietFor\(Math\.max\(lastActive, opened\), Date\.now\(\)/.test(src);
+  ok('an educator\'s quiet is counted from no earlier than the screen opened (the time of zero that sent a right PIN back to the PIN screen, planted, caught)', quiet(ui) && !quiet(ui.replace('Math.max(lastActive, opened)', 'lastActive')));
+  const bar = ui.slice(ui.indexOf('function FractionBar('), ui.indexOf('\n}\n', ui.indexOf('function FractionBar('))); ok('a bar of more than forty parts is one bar filled as far as it goes, since parts that thin are all edge (59 of 84 looked like nothing)', /if \(parts > 40 && !paper\)/.test(bar) && /done\)\} height/.test(bar));
+  const wait = (src) => { const i = src.indexOf("pointerEvent('pointerdown', sx, sy, 1)"); return i > 0 && /await wait\(40\)/.test(src.slice(i, i + 200)); };
+  const beats = ['spot-animals', 'drum-moves'].map((id) => L.gameIntro(L.GAMES.find((g) => g.id === id)));
+  ok('a welcome shows what its words say as they are said: the animals hide and the friend moves at the line that says to watch, and a carried thing is drawn as held before it is carried', wait(ui) && beats.every((l) => l[1].act === 'beat' && /[Ww]atch/.test(l[1].say)) && (ui.match(/useDemoBeat\(boxRef, demo, \(\) =>/g) || []).length === 4);
 })(); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

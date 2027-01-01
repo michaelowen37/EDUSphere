@@ -20018,9 +20018,18 @@ const GAMES = [
     { id: 'fix-writing-9', kind: 'fix', title: 'Fix it: tricky words', minGrade: '9', deck: 'usage9' },
     { id: 'fix-writing-7', kind: 'fix', title: 'Fix it: find the mistake', minGrade: '7', deck: 'usage7' },
     { id: 'set-cups', kind: 'set', title: 'One Cup Each', set: 'cups', young: true, after: 'show-how-many' },
+    { id: 'tub-float', kind: 'tub', title: 'In the Tub', tub: 'float', young: true, after: 'guess-then-try' },
+    { id: 'plan-together', kind: 'plan', title: 'Build It Together', plan: 'parts', young: true, after: 'play-with-a-plan' },
+    { id: 'load-truck', kind: 'load', title: 'Load the Truck', load: 'blocks', young: true, after: 'show-ten' },
+    { id: 'teddy-map', kind: 'teddy', title: 'Find Teddy', teddy: 'map', young: true, after: 'find-it-on-a-map' },
+    { id: 'book-then-what', kind: 'book', title: 'Then What?', book: 'guess', young: true, after: 'what-happens-next' },
     { id: 'steps-party', kind: 'steps', title: 'First This, Then That', steps: 'party', young: true, after: 'two-steps' },
+    { id: 'steps-wagon', kind: 'steps', title: 'Load the Wagon', steps: 'wagon', young: true, after: 'three-steps' },
+    { id: 'steps-book', kind: 'steps', title: 'The Mixed-Up Book', steps: 'book', young: true, after: 'tell-it-again' },
     { id: 'drum-first-steps', kind: 'drum', title: 'Drum It Back', drum: 'copy', young: true, after: 'copy-the-beat' },
     { id: 'hitch-first-sounds', kind: 'hitch', title: 'All Aboard', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },
+    { id: 'hitch-letters-k', kind: 'hitch', title: 'Small Letter Train', hitch: 'small', young: true, minGrade: 'K', after: ['big-and-small-letters', 'big-and-small-more'] },
+    { id: 'hitch-reading-1b', kind: 'hitch', title: 'Two Words, One Train', hitch: 'two', young: true, minGrade: '1', after: 'two-words-in-one' },
     { id: 'drum-music-1', kind: 'drum', title: 'Keep the Band Together', drum: 'band', young: true, minGrade: '1', after: 'read-a-rhythm' },
     { id: 'swap-letters-k', kind: 'swap', title: 'Change One Letter', swap: 'one', young: true, minGrade: 'K', after: 'change-a-letter' },
     { id: 'stall-numbers-1', kind: 'stall', title: 'The Flower Stall', stall: 'flowers', young: true, minGrade: '1', after: 'break-a-ten' },
@@ -20030,6 +20039,11 @@ const GAMES = [
     { id: 'ramp-science-1', kind: 'ramp', title: 'How Far Will It Go?', young: true, minGrade: '1', after: 'say-it-then-test-it' },
     { id: 'parade-civics-k', kind: 'parade', title: 'Lead the Parade', young: true, minGrade: 'K', after: 'maps-and-globes' },
     { id: 'sort-my-world', kind: 'sort', title: 'Put It Back', by: 'place', young: true, after: 'clean-up-time' },
+    { id: 'face-feelings', kind: 'face', title: 'Find the Feeling', face: 'put', young: true, after: 'four-feelings' },
+    { id: 'drum-moves', kind: 'drum', title: 'Copy the Moves', drum: 'moves', young: true, after: 'move-in-order' },
+    { id: 'spot-animals', kind: 'spot', title: 'Hide and Seek', spot: 'animals', young: true, after: 'animal-sounds' },
+    { id: 'push-science', kind: 'push', title: 'Push It or Pull It', young: true, after: 'push-and-pull' },
+    { id: 'herd-texas-1', kind: 'herd', title: 'Follow the Bison', young: true, minGrade: '1', after: 'the-comanche' },
 ];
 function storyLead(title) { const m = /^(Mike|Chloe|Frederick|Georgette|Savanah)\b/.exec(String(title || '')); return m ? m[1] : null; }
 function spreadLeads(items, titleOf) {
@@ -20060,7 +20074,9 @@ const FUN_FIRST = ['pong', 'ship', 'catch', 'jump', 'path', 'maze', 'dots', 'jig
     'stall', 'swap',
     'ten',
     'shade',
-    'ramp', 'parade'];
+    'push',
+    'ramp', 'parade',
+    'herd'];
 function funFirst(games, canLead = () => true) {
     const rank = (g) => { const i = FUN_FIRST.indexOf(g.kind); return i < 0 ? FUN_FIRST.length : i; };
     let best = -1;
@@ -20152,6 +20168,43 @@ const introPairDeck = { fractions: 'Every card has a twin that says the same amo
 const INTRO_RULE_SAID = { living: ['living things', 'things that are not living'], halves: ['fractions equal to one half', 'other fractions'], renewable: ['renewable resources', 'resources that are not renewable'], mammals: ['mammals', 'animals that are not mammals'], 'mitosis-meiosis': ['words about mitosis', 'words about meiosis'], 'gas-or-not': ['gases', 'things that are not gases'] };
 const introSaid = (g, d, side) => (INTRO_RULE_SAID[g.rule] ? INTRO_RULE_SAID[g.rule][side === 'a' ? 0 : 1] : introLow(d[side].label));
 const INTROS = {
+    book: (g) => [
+        { say: `Welcome to ${spokenTitle(g.title)}! We are reading a book, and you guess what comes next.`, act: 'look' },
+        { say: 'Listen to the page, and look for the clue.', quiet: 'Look at the page, and find the clue.', act: 'look', ask: 'after' },
+        { say: 'Then tap the picture that fits the clue, and the story goes on.', act: 'tap' },
+        { say: 'The last page is a surprise, so any guess is a good one.', act: 'look' },
+        { say: 'Need to hear the page again? Tap the speaker next to the words.', act: 'replay' },
+    ],
+    load: (g) => [
+        { say: `Welcome to ${spokenTitle(g.title)}! The truck needs just the right number of blocks.`, act: 'look' },
+        { say: 'Listen for the number. It is on the truck, too.', quiet: 'Look for the number on the truck.', act: 'look', ask: 'after' },
+        { say: 'Put the blocks in one at a time, and count them. Stop at the number.', act: 'drag', times: 3 },
+        { say: 'Now tap the driver, and off it goes!', act: 'tap', same: true },
+        { say: 'Too many? Tap a block in the truck to take it out.', act: 'look' },
+        { say: 'Need to hear the number again? Tap the speaker next to the words.', act: 'replay' },
+    ],
+    teddy: (g) => [
+        { say: `Welcome to ${spokenTitle(g.title)}! The class teddy is hiding, and a map shows you where.`, act: 'look' },
+        { say: 'Look for the star on the map. The star is the teddy.', act: 'look', ask: 'after' },
+        { say: 'Now find the same place in the room, and tap it.', act: 'tap' },
+        { say: 'Later, you see the teddy first, and you tap its place on the map.', act: 'look' },
+        { say: 'Need to hear the question again? Tap the speaker next to the words.', act: 'replay' },
+    ],
+    tub: (g) => [
+        { say: `Welcome to ${spokenTitle(g.title)}! Some things float on top of the water, and some things sink.`, act: 'look' },
+        { say: 'Guess first. Put the star on top of the water, or at the bottom.', act: 'tap' },
+        { say: 'Now tap the thing over the tub, and see what it does.', act: 'tap', same: true },
+        { say: 'Any guess is a good guess, because then you try it and you know.', act: 'look' },
+        { say: 'Need to hear the question again? Tap the speaker next to the words.', act: 'replay' },
+    ],
+    plan: (g) => [
+        { say: `Welcome to ${spokenTitle(g.title)}! Friends make a plan, and each friend does a part.`, act: 'look' },
+        { say: 'Look at the cards. They show who does each part.', act: 'look', ask: 'before' },
+        { say: 'Ready? Tap the green arrow, and the cards turn over.', act: 'tap' },
+        { say: 'Now tap the friend whose part it is.', act: 'tap', same: true },
+        { say: 'Sometimes a friend has a new idea, and the plan changes, so look again.', act: 'look' },
+        { say: 'Need to see the plan again? Tap the speaker next to the words.', act: 'replay' },
+    ],
     dots: (g) => [
         { say: `Welcome to ${spokenTitle(g.title)}! This game helps you count in order.`, act: 'look' },
         { say: 'Tap the dots in order, one, two, three, and keep going. When you tap the last dot, a picture appears.', act: 'taps', times: 3 },
@@ -20223,7 +20276,13 @@ const INTROS = {
         { say: 'Four friends sit in a circle, and the friend with the talking stick is talking.', act: 'look' },
         { say: 'Follow the arrow around the circle, and tap the friend whose turn is next.', act: 'tap' },
     ],
-    spot: (g) => (g.spot === 'letters' ? [
+    spot: (g) => (g.spot === 'animals' ? [
+        { say: `Welcome to ${spokenTitle(g.title)}! The animals are going to hide, and each one has a sound of its own.`, act: 'look' },
+        { say: 'Watch where they hide. Then listen for a sound.', quiet: 'Watch where they hide. Then look for the animal the words ask for.', act: 'look', ask: 'after' },
+        { say: 'Who made that sound? Tap the bush where that animal is.', quiet: 'Tap the bush where that animal is.', act: 'tap' },
+        { say: 'If it is a different animal, it peeks out and tells you its own sound.', quiet: 'If it is a different animal, it peeks out, so you can try again.', act: 'look' },
+        { say: 'Need to hear the sound again? Tap the speaker next to the words.', act: 'replay' },
+    ] : g.spot === 'letters' ? [
         { say: `Welcome to ${spokenTitle(g.title)}! This game helps you know your letters by their shapes.`, act: 'look' },
         { say: 'Listen for the name of a letter.', quiet: 'Find the letter the words ask for.', act: 'look', ask: 'after' },
         { say: 'Then find that letter, and tap it.', act: 'tap' },
@@ -20395,12 +20454,17 @@ const INTROS = {
         { say: 'Five words appear for four seconds, and then they hide. Hold them in mind.', act: 'wait', ms: 4300, starts: true },
         { say: 'Then tap the one of the four words that was on the list.', act: 'tap' },
     ],
-    face: (g) => [
+    face: (g) => (g.face === 'put' ? [
+        { say: `Welcome to ${spokenTitle(g.title)}! Something happens to a friend, and you find the face that fits.`, act: 'look' },
+        { say: 'Listen to what happens, and look for the sign, like a tear or a big smile.', quiet: 'Look at what happens. Then look for the sign, like a tear or a big smile.', act: 'look', ask: 'after' },
+        { say: 'Then drag the face that fits up to your friend.', act: 'drag' },
+        { say: 'Need to hear it again? Tap the speaker next to the words.', act: 'replay' },
+    ] : [
         { say: `Welcome to ${spokenTitle(g.title)}! This game helps you read how a face is feeling.`, act: 'look' },
         { say: 'Look at the eyebrows, the eyes and the mouth. You can drag the face down to its feeling.', act: 'drag' },
         { say: 'You can tap the word for the feeling.', act: 'tap' },
         { say: 'Or press its number on the keyboard. The numbers sit under the words.', act: 'key', keys: true },
-    ],
+    ]),
     filler: (g) => [
         { say: `Welcome to ${spokenTitle(g.title)}! This game helps you catch filler words.`, act: 'look' },
         { say: 'A line from a talk has filler words in it, like um, like and you know. Tap every filler to strike it out.', act: 'taps', times: 2 },
@@ -20514,26 +20578,60 @@ const INTROS = {
         { say: 'When everyone has a cup, tap the jug, and everybody drinks!', act: 'tap', same: true },
         { say: 'If you tap the jug too soon, a friend with no cup holds up two empty hands.', act: 'look' },
     ],
-    steps: (g) => [
+    steps: (g) => (g.steps === 'wagon' ? [
+        { say: `Welcome to ${spokenTitle(g.title)}! Friends are going to the park, and you put their things in the wagon.`, act: 'look' },
+        { say: 'Listen to all three steps before you start.', quiet: 'Look at all three pictures before you start.', act: 'look', ask: 'after' },
+        { say: 'Then do them in order. Drag the first thing to the wagon, then the next one, and then the last.', act: 'drag', times: 3 },
+        { say: 'Need to hear the steps again? Tap the speaker next to the words.', quiet: 'The three pictures stay at the top, so you can look again.', act: 'replay' },
+    ] : g.steps === 'book' ? [
+        { say: `Welcome to ${spokenTitle(g.title)}! Three pages fell out of this book.`, act: 'look' },
+        { say: 'Which page comes first? Drag it into the book. Then find what happened next, and what happened last.', act: 'drag', times: 3 },
+        { say: 'When the pages are in order, the book tells its story.', act: 'look' },
+        { say: 'Later, look out for a page from some other book!', act: 'look' },
+    ] : [
         { say: `Welcome to ${spokenTitle(g.title)}! You are getting things for a party, two at a time.`, act: 'look' },
         { say: 'Listen to both steps before you start.', quiet: 'Look at both pictures before you start.', act: 'look', ask: 'after' },
         { say: 'Then do them in order. Drag the first one to the table, and then the other.', act: 'drag', times: 2 },
         { say: 'Need to hear the steps again? Tap the speaker next to the words.', quiet: 'The two pictures stay at the top, so you can look again.', act: 'replay' },
-    ],
+    ]),
     shade: (g) => [
         { say: `Welcome to ${spokenTitle(g.title)}! The sun is out, and this snowman wants some shade.`, act: 'look' },
         { say: 'Pick something that blocks the light. Drag it to the spot between the sun and the snowman.', act: 'drag' },
         { say: 'A net will not help him, because light comes right through the holes.', act: 'look' },
         { say: 'Outside, never look right at the sun. It can hurt your eyes.', act: 'look' },
     ],
-    hitch: (g) => [
+    herd: (g) => [
+        { say: `Welcome to ${spokenTitle(g.title)}! Long ago, the Comanche people moved with the bison.`, act: 'look' },
+        { say: 'The bison ate up the grass here. Drag the horse to the place with tall grass.', act: 'drag' },
+        { say: 'Now put up the tipi. First tap the tall poles, and then the cover.', act: 'taps', times: 2, same: true },
+        { say: 'Later, the bison go on ahead. Then look for their tracks!', act: 'look' },
+    ],
+    hitch: (g) => (g.hitch === 'small' ? [
+        { say: `Welcome to ${spokenTitle(g.title)}! The engine carries a word in big letters.`, act: 'look' },
+        { say: 'Every big letter has a small letter with the same name. Tap a car to hear its letter.', quiet: 'Every big letter has a small letter with the same name. Tap a car to pick it up.', act: 'tap' },
+        { say: 'Is it the small one for the first big letter? Drag it up to the train, and it hooks on.', act: 'drag', same: true },
+        { say: 'Then hook on the next letter, and the next, until the whole word is there.', act: 'look' },
+        { say: 'Need to hear the word again? Tap the speaker next to the words.', act: 'replay' },
+    ] : g.hitch === 'two' ? [
+        { say: `Welcome to ${spokenTitle(g.title)}! The name of the picture on the engine is two words in one.`, act: 'look' },
+        { say: 'Read the cars, and find the word it starts with. Tap a car to pick it up.', act: 'tap' },
+        { say: 'Drag it up to the train, and it hooks on.', act: 'drag', same: true },
+        { say: 'Then find the word it ends with. When both words are on, the train leaves.', act: 'look' },
+        { say: 'Need to hear the long word again? Tap the speaker next to the words.', act: 'replay' },
+    ] : [
         { say: `Welcome to ${spokenTitle(g.title)}! In this game, you listen for words that rhyme.`, quiet: `Welcome to ${spokenTitle(g.title)}! In this game, you find words that rhyme.`, act: 'look' },
         { say: 'Look at the picture on the engine. Then tap a car to hear its word.', quiet: 'Look at the picture on the engine. Then tap a car to pick it up.', act: 'tap' },
         { say: 'Does it rhyme? Drag it up to the train, and it hooks on.', act: 'drag', same: true },
         { say: 'A car that does not rhyme rolls back. When two cars are on, the train leaves.', act: 'look' },
         { say: 'Need to hear the word on the engine again? Tap the speaker next to the words.', act: 'replay' },
-    ],
-    drum: (g) => (g.drum === 'band' ? [
+    ]),
+    drum: (g) => (g.drum === 'moves' ? [
+        { say: `Welcome to ${spokenTitle(g.title)}! Your friend does the moves, and you copy them.`, act: 'look' },
+        { say: 'First, watch your friend until the moves stop.', act: 'look' },
+        { say: 'Now tap the picture of the same move.', act: 'tap' },
+        { say: 'Your friend adds one more move each time. Do them all in the same order.', act: 'look' },
+        { say: 'Need to see the moves again? Tap the speaker next to the words.', quiet: 'After a mix-up, your friend does the moves again.', act: 'replay' },
+    ] : g.drum === 'band' ? [
         { say: `Welcome to ${spokenTitle(g.title)}! In this game, you read the signs on a card and play them on a drum.`, act: 'look' },
         { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'beat', heard: true },
         { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3, heard: true },
@@ -20576,6 +20674,13 @@ const INTROS = {
         { say: 'Now tap the ramp, and watch it roll three times. Each mark shows where it stopped.', act: 'tap', same: true },
         { say: 'The marks stay down here, so look at them before your next guess.', act: 'look' },
         { say: 'Need to hear the question again? Tap the speaker next to the words.', act: 'replay' },
+    ],
+    push: (g) => [
+        { say: `Welcome to ${spokenTitle(g.title)}! Every toy here wants to go home.`, act: 'look' },
+        { say: 'A push moves a toy away from your friend, and a pull brings it toward your friend.', act: 'look' },
+        { say: 'Look at where the little house is. Then tap the push or the pull that takes the toy there.', act: 'tap' },
+        { say: 'Some toys pick up a teddy on the way, so get the teddy first.', act: 'look' },
+        { say: 'Need to hear it again? Tap the speaker next to the words.', act: 'replay' },
     ],
     parade: (g) => [
         { say: `Welcome to ${spokenTitle(g.title)}! You lead the parade, and the map shows the way.`, act: 'look' },
@@ -20637,7 +20742,7 @@ function gameItems(game, round, n = 3) {
         case 'fix': return deckRun(FIX_DECKS[game.deck], 'fix');
         case 'walk': return deckRun(ROBOT_DECKS[game.walk], 'walk');
         case 'teach': return deckRun(TEACH_DECKS[game.teach], 'teach');
-        case 'spot': return game.spot === 'letters' ? null : deckRun(spotScenes(game), 'spot');
+        case 'spot': return game.spot === 'animals' ? from(hideRounds(round), (q) => [q.bushes, q.calls]) : game.spot === 'letters' ? null : deckRun(spotScenes(game), 'spot');
         case 'buckets': return ruleDeck(game.rule) ? from(bucketDemoOrder(bucketChips(ruleDeck(game.rule), round)), (c) => c.t) : null;
         case 'pairs': {
             if (!game.deck || !PAIR_DECKS[game.deck])
@@ -20668,12 +20773,17 @@ function gameItems(game, round, n = 3) {
         case 'because': return from(becauseRounds(round), (q) => q.claim);
         case 'share': return from(shareRounds(round), (q) => [q.plates, q.cookies]);
         case 'set': return from(setRounds(round), (q) => q.who);
-        case 'steps': return from(stepsRounds(round), (q) => q.want);
+        case 'steps': return from(stepsDeal(game, round), (q) => q.want);
+        case 'book': return from(thenRounds(round), (q) => q.clue);
+        case 'load': return from(loadRounds(round), (q) => [q.start, q.want]);
+        case 'teddy': return from(teddyRounds(round), (q) => [q.room, q.spot]);
+        case 'tub': return from(tubRounds(round).filter((q) => q.thing), (q) => q.thing);
+        case 'plan': return from(planRounds(round), (q) => [q.job, q.first]);
         case 'shade': return from(shadeRounds(round), (q) => [q.sun, q.tray]);
         case 'sort': return game.by === 'place' ? from(tidyRooms(round), (q) => [q.homes, q.things, q.want]) : game.by === 'again' ? from(againRounds(round), (q) => q.things) : null;
         case 'stat': return from(statRounds(round), (q) => [q.scores, q.ask]);
         case 'recall': return from(recallRounds(round), (q) => q.answer);
-        case 'face': return from(feelingRounds(round), (q) => q.answer);
+        case 'face': return game.face === 'put' ? from(feelFriends(round), (q) => [q.who, q.parts]) : from(feelingRounds(round), (q) => q.answer);
         case 'sense': return from(senseRounds(round), (q) => q.thing);
         case 'filler': return from(fillerRounds(round), (q) => q.tokens.map((t) => t.text).join(' '));
         case 'room': return from(roomRounds(round), (q) => q.line);
@@ -20689,6 +20799,7 @@ function gameItems(game, round, n = 3) {
         case 'stall': return from(stallDay(round).orders);
         case 'ten': return from(tenBuses(round), (q) => q.on);
         case 'ramp': return from([rampGame(round)], (q) => [q.thing.id, q.hills[0].marks]);
+        case 'push': return from(pushRounds(round), (q) => [q.toy, q.side, q.at, q.home, q.load]);
         case 'parade': return from(paradeTowns(round), (q) => [q.want, q.lots, q.shape]);
         case 'savejar': return from(savejarRounds(round), (q) => [q.what, q.goal, q.weekly]);
         case 'tool': return from(toolRounds(round), (q) => q.job);
@@ -20699,8 +20810,9 @@ function gameItems(game, round, n = 3) {
         case 'gdp':
         case 'cause':
         case 'mythfact': return from({ cite: citeRounds, gdp: gdpRounds, cause: causeRounds, mythfact: mythfactRounds }[game.kind](round), (q) => q.text);
-        case 'hitch': return from(hitchRounds(round), (q) => q.engine);
-        case 'drum': return game.drum === 'band' ? from(bandRounds(round), (q) => [q.signs, q.tempo]) : from(drumRounds(round));
+        case 'herd': return from(herdRounds(round), (q) => [q.lands, q.go]);
+        case 'hitch': return from(hitchDeal(game, round), (q) => q.engine);
+        case 'drum': return game.drum === 'moves' ? from(copyRounds(round), (q) => q.row) : game.drum === 'band' ? from(bandRounds(round), (q) => [q.signs, q.tempo]) : from(drumRounds(round));
         default: return null;
     }
 }
@@ -20713,6 +20825,7 @@ const SWIPE_ROUNDS = { valid: argumentRounds, reason: reasonRounds, greenred: gr
 function swipeSide(kind, q) { return SWIPE_RIGHT[kind] && q && SWIPE_RIGHT[kind](q) ? 'right' : 'left'; }
 const introActTimes = (game, act) => { const l = gameIntro(game).find((x) => x.act === act); return l ? l.times || 1 : 1; };
 const DEMO_SHOWS = {
+    load: (game, round) => loadRounds(round)[0].want === introActTimes(game, 'drag'),
     pay: (game, round) => payPrices(round)[0].price >= 5,
     swap: (game, round) => swapRounds(round, game.swap)[0].how === 'swap',
     parade: (game, round) => paradeTowns(round)[0].crosses,
@@ -20922,9 +21035,18 @@ const DEMO_ROUNDS = {
     'fix-writing-9': 502,
     'fix-writing-7': 502,
     'set-cups': 500,
+    'tub-float': 502,
+    'plan-together': 500,
+    'load-truck': 501,
+    'teddy-map': 501,
+    'book-then-what': 505,
     'steps-party': 500,
+    'steps-wagon': 500,
+    'steps-book': 500,
     'drum-first-steps': 500,
     'hitch-first-sounds': 500,
+    'hitch-letters-k': 500,
+    'hitch-reading-1b': 500,
     'drum-music-1': 500,
     'swap-letters-k': 500,
     'stall-numbers-1': 501,
@@ -20933,7 +21055,12 @@ const DEMO_ROUNDS = {
     'shade-science-k': 502,
     'ramp-science-1': 500,
     'parade-civics-k': 501,
-    'sort-my-world': 501,
+    'sort-my-world': 500,
+    'face-feelings': 500,
+    'drum-moves': 500,
+    'spot-animals': 500,
+    'push-science': 500,
+    'herd-texas-1': 501,
 };
 function demoRoundFor(game) {
     if (!game)
@@ -20972,6 +21099,104 @@ function tidySay(sign, room, thing = room.want) {
         : sign === 'want' ? `All clean! Now your friend wants ${TIDY_WORDS[room.want][3]}. Where are ${TIDY_WORDS[room.want][2]}?` : sign === 'notHere' ? `Look again. ${TIDY_WORDS[room.want][1]}`
             : sign === 'found' ? `Here it is! ${TIDY_WORDS[room.want][1]}` : 'Every room is clean! Now everyone can find things the next time.';
 }
+const FEEL_FACES = ['happy', 'sad', 'mad', 'scared'];
+const FEEL_CHOICES = [2, 3, 4, 4, 4];
+const FEEL_SIGNS = { happy: 'a big smile', sad: 'a tear', mad: 'eyebrows that squeeze down', scared: 'wide-open eyes' };
+function feelFriends(round) {
+    const rnd = lcgRandom(round * 5303 + 419);
+    const body = pick(rnd, ['mad', 'scared']);
+    const firsts = shuffle(rnd, FEEL_FACES.filter((f) => f !== body));
+    const last = pick(rnd, ['sad', 'mad', 'scared'].filter((f) => f !== body));
+    return FEEL_CHOICES.map((n, k) => {
+        const feel = k < 3 ? firsts[k] : k === 3 ? body : last;
+        const parts = [{ feel, sign: k === 3 ? 'body' : 'face' }, ...(k === 4 ? [{ feel: 'happy', sign: 'face' }] : [])];
+        return { who: (round + k) % 4, parts, faces: shuffle(rnd, [feel, ...shuffle(rnd, FEEL_FACES.filter((f) => f !== feel)).slice(0, n - 1)]) };
+    });
+}
+function feelSay(sign, q, part = 0, face = null) {
+    const girl = q.who === 0 || q.who === 3;
+    const she = girl ? 'she' : 'he';
+    const her = girl ? 'her' : 'his';
+    const Her = capFirst(her);
+    const p = q.parts[part];
+    if (sign === 'end')
+        return 'You found every feeling! Every feeling is okay to have.';
+    if (sign === 'yes')
+        return `${capFirst(she)} feels ${p.feel}. A ${p.feel} face has ${FEEL_SIGNS[p.feel]}.`;
+    if (sign === 'no')
+        return `A ${face} face has ${FEEL_SIGNS[face]}. ${p.sign === 'body' ? `Listen again. ${p.feel === 'mad' ? `${Her} fists are tight.` : `${Her} heart beats fast.`}` : `Find the face with ${FEEL_SIGNS[p.feel]}.`}`;
+    const now = part ? 'Then a' : 'A';
+    const told = p.feel === 'happy' ? `${now} friend comes to play, and ${she} has a big smile.` : p.feel === 'sad' ? `${Her} balloon floats away, and a tear rolls out.`
+        : p.feel === 'mad' ? (p.sign === 'body' ? `Somebody grabs ${her} toy. ${capFirst(she)} feels hot, and ${her} fists are tight.` : `Somebody grabs ${her} toy, and ${her} eyebrows squeeze down.`)
+            : p.sign === 'body' ? `Boom goes the thunder! ${Her} heart beats fast, and ${she} wants to hide.` : `Boom goes the thunder, and ${her} eyes open wide.`;
+    return `${told} How does ${she} feel${part ? ' now' : ''}?`;
+}
+const COPY_MOVES = { up: 'Arms up high!', wide: 'Arms out wide!', head: 'Hands on your head!', hug: 'A big hug!', toes: 'Touch your toes!' };
+const COPY_TURNS = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [1, 4]];
+function copyRounds(round) {
+    const rnd = lcgRandom(round * 8161 + 307);
+    const ids = Object.keys(COPY_MOVES);
+    let one;
+    let two;
+    do {
+        one = shuffle(rnd, ids).slice(0, 3);
+        two = shuffle(rnd, ids).slice(0, 4);
+    } while (one[0] === two[0]);
+    return COPY_TURNS.map(([dance, n]) => ({ dance, who: (round + dance) % 4, row: (dance ? two : one).slice(0, n), last: n === (dance ? 4 : 3) }));
+}
+function copyTry(row, done, move) { return row[done] !== move ? { sign: 'mix', done: 0 } : { sign: done + 1 === row.length ? 'all' : 'yes', done: done + 1 }; }
+function copySay(sign, q) {
+    return sign === 'watch' ? (q.row.length === 1 ? 'Watch your friend first.' : q.dance === 1 && q.row.length === 2 ? 'A new dance! Watch.' : 'One more move! Watch.')
+        : sign === 'turn' ? 'Your turn! Do what your friend did.' : sign === 'mix' ? 'A mix-up, and that is all right! Watch one more time.'
+            : sign === 'all' ? (q.last ? 'That is the whole dance! The same moves, in the same order.' : 'You did it! The same as your friend.') : sign === 'end' ? 'Two whole dances! First you watch, and then you do.' : '';
+}
+const HIDE_SOUNDS = { cat: 'Meow', duck: 'Quack', bee: 'Buzz', frog: 'Ribbit', owl: 'Hoot', bear: 'Growl' };
+const HIDE_BOARDS = [[2, 1], [3, 1], [4, 1], [3, 2], [4, 2]];
+function hideRounds(round) {
+    const rnd = lcgRandom(round * 7027 + 521);
+    let last = [];
+    return HIDE_BOARDS.map(([n, calls]) => {
+        const first = shuffle(rnd, Object.keys(HIDE_SOUNDS).filter((a) => !last.includes(a))).slice(0, calls);
+        last = first;
+        return { calls: first, bushes: shuffle(rnd, [...first, ...shuffle(rnd, Object.keys(HIDE_SOUNDS).filter((a) => !first.includes(a))).slice(0, n - calls)]) };
+    });
+}
+function hideTry(q, found, animal) { return found.includes(animal) ? 'out' : q.calls[found.length] === animal ? (found.length + 1 === q.calls.length ? 'all' : 'yes') : 'other'; }
+function hideSay(sign, q, animal = null) {
+    const two = q.calls.length > 1;
+    const [a, b] = q.calls.map((x) => HIDE_SOUNDS[x]);
+    return sign === 'hide' ? 'Watch where they hide!' : sign === 'start' ? (two ? `${a}! Then, ${b}! Who came first, and who came next?` : `${a}! ${a}! Who made that sound?`)
+        : sign === 'next' ? `Yes, the ${animal}! Now find who came next. ${b}!` : sign === 'other' ? `That is the ${animal}. The ${animal} says ${HIDE_SOUNDS[animal].toLowerCase()}. Listen again. ${HIDE_SOUNDS[q.calls[q.at || 0]]}!`
+            : sign === 'all' ? `You found the ${animal}! The ${animal} says ${HIDE_SOUNDS[animal].toLowerCase()}.` : 'You found everybody! You know them by their sounds.';
+}
+const PUSH_TOYS = ['box', 'wagon', 'car'];
+function pushRounds(round) {
+    const rnd = lcgRandom(round * 6737 + 89);
+    const toys = shuffle(rnd, PUSH_TOYS);
+    const side = rnd() < 0.5 ? 'left' : 'right';
+    const other = side === 'left' ? 'right' : 'left';
+    const far = rnd() < 0.5;
+    const long = rnd() < 0.5;
+    const turn = rnd() < 0.5;
+    return [
+        { toy: toys[0], side, stops: 3, at: 1, home: far ? 2 : 0 }, { toy: toys[1], side: other, stops: 3, at: 1, home: far ? 0 : 2 }, { toy: toys[2], side, stops: 3, at: long ? 0 : 2, home: long ? 2 : 0 },
+        { toy: 'wagon', side: other, stops: 3, at: 1, load: turn ? 0 : 2, home: turn ? 2 : 0 }, { toy: 'wagon', side, stops: 4, at: turn ? 2 : 1, load: turn ? 3 : 0, home: turn ? 0 : 3 },
+    ].map((q, k) => ({ load: null, ...q, arrows: k < 2, who: (round + k) % 4 }));
+}
+function pushGoal(q, has) { return q.load !== null && !has ? q.load : q.home; }
+function pushRight(q, at, has) { return pushGoal(q, has) > at ? 'push' : 'pull'; }
+function pushTry(q, at, has, act) {
+    const to = Math.max(0, Math.min(q.stops - 1, at + (act === 'push' ? 1 : -1)));
+    const good = act === pushRight(q, at, has);
+    const got = has || (q.load !== null && to === q.load);
+    return { at: to, has: got, sign: !good ? 'wrong' : got && !has ? 'got' : (got || q.load === null) && to === q.home ? 'home' : 'closer' };
+}
+function pushSay(sign, q, act = 'push', has = false) {
+    const does = act === 'push' ? 'A push moves it away from your friend' : 'A pull brings it toward your friend';
+    return sign === 'start' ? (q.load !== null ? 'Get the teddy first. Then take it home! Push, or pull?' : `Help the ${q.toy === 'car' ? 'toy car' : q.toy} get home! Push, or pull?`)
+        : sign === 'wrong' ? `${does}. Look, the ${q.load !== null && !has ? 'teddy' : 'house'} is the other way. Try again!` : sign === 'got' ? 'The teddy is in! Now take it home.' : sign === 'closer' ? `${does}. Keep going!`
+            : sign === 'home' ? `${does}, and now it is home!` : 'Every toy is home! A push moves a thing away, and a pull brings it toward you.';
+}
 const HITCH_FAMILIES = [['cat', 'hat', 'bat'], ['dog', 'log', 'frog'], ['sock', 'block', 'rock'], ['boat', 'coat', 'goat'], ['bug', 'rug', 'jug']];
 const HITCH_PAIRS = [['ball', 'wall'], ['moon', 'spoon'], ['bear', 'chair'], ['sun'], ['pig', 'wig'], ['hen'], ['cup'], ['bed'], ['fish'], ['duck']];
 const HITCH_NEAR = [['dog', 'sock'], ['dog', 'ball'], ['sock', 'ball'], ['bug', 'cup'], ['bug', 'sun'], ['bug', 'duck'], ['sock', 'duck']];
@@ -21002,6 +21227,72 @@ function hitchLine(what, engine, word = '', all = []) {
     const W = capFirst(word);
     return what === 'ask' ? `${E}. Which cars rhyme with ${engine}?` : what === 'yes' ? `${E}. ${W}. They rhyme!` : what === 'no' ? `${E}. ${W}. They do not rhyme.` : what === 'go' ? `${capFirst(all[0])}, ${all[1]} and ${all[2]} all rhyme. All aboard!` : `${W}.`;
 }
+function hitchDeal(game, round) { return game && game.hitch === 'small' ? smallTrains(round) : game && game.hitch === 'two' ? twoTrains(round) : hitchRounds(round); }
+function hitchFits(q, on, car) { return q.mode ? q.right[on.length] === car : q.right.includes(car); }
+const TRAIN_WORDS = [['hat', 'fan', 'net', 'hen', 'ant', 'jet', 'hut'], ['bed', 'dog', 'pig', 'bag', 'pan', 'map', 'bat', 'bug'], ['lamp', 'flag', 'hand', 'nest', 'leaf', 'boat']];
+const SMALL_TWINS = { b: ['d', 'p', 'q'], d: ['b', 'q', 'p'], p: ['q', 'b', 'd'], g: ['q', 'j'], n: ['h', 'm'], h: ['n', 'b'], m: ['n', 'h'], a: ['d', 'q'], l: ['f', 'j'], f: ['l', 'j'] };
+const SMALL_LOOKS = { m: 'Small m has two humps.', n: 'Small n has just one hump.', h: 'Small h has a tall line and one hump.', a: 'Small a has a round part and a line on its right side.', g: 'Small g has a round part and a tail that hangs down.', f: 'Small f is tall, with a curl at its top.', b: 'Small b has a tall line, and then a circle.', d: 'Small d has a circle, and then a tall line.', p: 'Small p has a line that hangs down, and then a circle.', q: 'Small q has a circle, and then a line that hangs down.', l: 'Small l is one tall line.', j: 'Small j hangs down and curls, with a dot on top.' };
+function smallTrains(round) {
+    const rnd = lcgRandom(round * 52711 + 9);
+    return TRAIN_WORDS.map((words, k) => {
+        const word = pick(rnd, words);
+        const right = [...word];
+        const twins = [...new Set(shuffle(rnd, right.flatMap((c) => (k ? SMALL_TWINS[c] || [] : []))))].filter((c) => !right.includes(c));
+        const rest = shuffle(rnd, Object.keys(SMALL_LOOKS).filter((c) => !right.includes(c) && !twins.includes(c) && (k || !'bdpq'.includes(c))));
+        const wrong = [...twins, ...rest].slice(0, 6 - right.length);
+        return { mode: 'small', engine: word, right, cars: outOfOrder(rnd, [...right, ...wrong], right) };
+    });
+}
+function twoTrains(round) {
+    const rnd = lcgRandom(round * 61403 + 21);
+    const names = shuffle(rnd, Object.keys(QVR7_JOINED));
+    const parts = (w) => QVR7_JOINED[w].slice(0, 2);
+    const used = [];
+    const mates = (w) => names.filter((m) => m !== w && parts(m).some((p, i) => p === parts(w)[i]));
+    return [0, 1, 2].map((k) => {
+        const engine = names.find((w) => !used.includes(w) && (k < 2 || mates(w).length));
+        used.push(engine);
+        const right = parts(engine);
+        const near = QVR7_JOINED[engine].slice(2);
+        const same = k === 2 ? mates(engine).flatMap(parts).filter((p) => !right.includes(p)) : [];
+        const far = names.filter((w) => w !== engine).flatMap(parts).filter((p) => p[0] !== right[0][0] && p[0] !== right[1][0]);
+        const wrong = [];
+        for (const w of [...same.slice(0, 2), ...(k ? near : []), ...shuffle(rnd, far)]) {
+            if (wrong.length < 4 && !wrong.includes(w) && !right.includes(w))
+                wrong.push(w);
+        }
+        return { mode: 'two', engine, right, cars: outOfOrder(rnd, [...right, ...wrong], right) };
+    });
+}
+function outOfOrder(rnd, cars, right) { let c = shuffle(rnd, cars); while (c.filter((x) => right.includes(x)).join() === right.join())
+    c = shuffle(rnd, c); return c; }
+function trainSay(what, q, car = '', on = 0) {
+    const W = capFirst(q.engine);
+    const C = capFirst(car);
+    const next = q.right[on];
+    const later = q.right.indexOf(car) > on;
+    if (q.mode === 'small') {
+        if (what === 'ask')
+            return `This word is ${q.engine}. Find its small letters, from the first to the last.`;
+        if (what === 'word')
+            return `Small ${car}.`;
+        if (what === 'yes')
+            return `Big ${car.toUpperCase()} and small ${car}. They go together!`;
+        if (what === 'no')
+            return later ? `Small ${car} comes later. Find small ${next} first.` : `${SMALL_LOOKS[car]} Now find small ${next}.`;
+        return `Small ${listInWords(q.right)}. ${W}! All aboard!`;
+    }
+    if (what === 'ask')
+        return `${W}. Which word does it start with, and which word does it end with?`;
+    if (what === 'word')
+        return `${C}.`;
+    if (what === 'yes')
+        return on === 0 ? `${C}! That is how ${q.engine} starts.` : `${C}! That is how ${q.engine} ends.`;
+    if (what === 'no')
+        return later ? `${C} comes at the end. Which word comes first?` : `${C}. That is not how ${q.engine} ${on ? 'ends' : 'starts'}.`;
+    return `${capFirst(q.right[0])} and ${q.right[1]} make ${q.engine}. All aboard!`;
+}
+const listInWords = (list) => `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
 const DRUM_LENGTHS = [3, 3, 4, 4, 4, 5];
 const DRUM_SOUNDS = ['c', 't', 's', 'w'];
 const DRUM_NAMES = { c: 'Clap', t: 'Tap', s: 'Shake', w: 'Wait' };
@@ -21900,16 +22191,21 @@ function stepsRounds(round) {
     });
 }
 function stepsTry(q, brought, thing) {
-    if (brought.includes(thing) || !q.shelf.includes(thing) || brought.length > 1)
+    const n = q.want.length;
+    if (brought.includes(thing) || !q.shelf.includes(thing) || brought.length >= n)
         return { sign: 'none', brought };
     const next = [...brought, thing];
-    if (next.length < 2)
+    if (next.length < n)
         return { sign: 'lands', brought: next };
-    if (next[0] === q.want[0] && next[1] === q.want[1])
+    if (next.every((t, i) => t === q.want[i]))
         return { sign: 'right', brought: next };
     return { sign: next.every((t) => q.want.includes(t)) ? 'order' : 'wrong', brought: next };
 }
 function stepsSay(sign, q) {
+    if (q && q.set === 'wagon')
+        return wagonSay(sign, q);
+    if (q && q.set === 'book')
+        return bookSay(sign, q);
     const [a, b] = q ? q.want : ['', ''];
     if (sign === 'ask')
         return q.first ? `First get the ${a}, then get the ${b}.` : `Get the ${a}, and then get the ${b}.`;
@@ -21920,6 +22216,271 @@ function stepsSay(sign, q) {
     if (sign === 'wrong')
         return `Not those two. ${stepsSay('ask', q)}`;
     return 'Everything is on the table. Time for the party!';
+}
+const THEN_STORIES = [
+    { who: 'sam', pages: [
+            { clue: 'clouds', say: 'The sky got dark, and big gray clouds came.', ask: 'What will happen next?', next: 'rain', not: 'sun', far: 'bed', yes: 'Then rain began to fall. The clouds were the clue.', no: 'Look for the clue. The sky is dark, and the clouds are big.' },
+            { clue: 'clear', say: 'The rain stopped, and the clouds went away.', ask: 'What will happen next?', next: 'sun', not: 'rain', far: 'bed', yes: 'Then the sun came out!', no: 'Look for the clue. The clouds went away.' }
+        ] },
+    { who: 'ava', turns: true, pages: [
+            { clue: 'snowing', say: 'It was very cold, and snow was falling. Ava wanted to play outside.', ask: 'What will Ava get?', next: 'coat', not: 'fan', far: 'bed', yes: 'Ava put on her warm coat. The snow was the clue.', no: 'Look for the clue. Snow is falling, and it is cold.' },
+            { clue: 'hot', say: 'It was a hot, hot day, and Ava felt very warm.', ask: 'What will Ava get?', next: 'fan', not: 'coat', far: 'bed', yes: 'Ava turned on the fan. A fan cools us down.', no: 'Look for the clue. The day is hot, and Ava is warm.' }
+        ] },
+    { who: 'ben', turns: true, pages: [
+            { clue: 'night', say: 'It was night, and the moon was up. Ben was sleepy.', ask: 'What will Ben do next?', next: 'bed', not: 'ball', far: 'fan', yes: 'Ben went to bed. The moon was the clue.', no: 'Look for the clue. The moon is up, and Ben is sleepy.' },
+            { clue: 'morning', say: 'The sun came up, and Ben was wide awake.', ask: 'What will Ben do next?', next: 'ball', not: 'bed', far: 'rain', yes: 'Ben played ball. The sun was the clue.', no: 'Look for the clue. The sun is up, and Ben is wide awake.' }
+        ] },
+    { who: 'mia', pages: [
+            { clue: 'dropped', say: 'Mia dropped her ice cream on the ground.', ask: 'How will Mia feel?', next: 'sad', not: 'happy', far: 'bed', yes: 'Mia felt sad. Her treat was on the ground.', no: 'Look for the clue. The ice cream is on the ground.' },
+            { clue: 'newcone', say: 'Then her mom got her a new ice cream.', ask: 'How will Mia feel now?', next: 'happy', not: 'sad', far: 'bed', yes: 'Mia felt happy. She had a new treat!', no: 'Look for the clue. Mia has a new ice cream.' }
+        ] },
+];
+const THEN_SURPRISE = { clue: 'puddle', say: 'Here is the last page. The dog saw a big puddle.', ask: 'What will the dog do?', choices: ['jump', 'around'], surprise: true };
+function thenRounds(round) {
+    const rnd = lcgRandom(round * 52583 + 37);
+    const book = shuffle(rnd, THEN_STORIES).flatMap((st, n) => { const pages = st.turns && rnd() < 0.5 ? [st.pages[1], st.pages[0]] : st.pages; return pages.map((p) => ({ ...p, who: st.who, choices: shuffle(rnd, n < 2 ? [p.next, p.not] : [p.next, p.not, p.far]) })); });
+    return [...book, { ...THEN_SURPRISE, who: 'dog', choices: shuffle(rnd, THEN_SURPRISE.choices), next: rnd() < 0.5 ? 'jump' : 'around' }];
+}
+function thenTry(q, pick) { if (!q.choices.includes(pick))
+    return 'none'; if (q.surprise)
+    return pick === q.next ? 'match' : 'surprise'; return pick === q.next ? 'right' : 'wrong'; }
+function thenSay(sign, q) {
+    if (sign === 'ask')
+        return `${q.say} ${q.ask}`;
+    if (sign === 'right')
+        return `Yes! ${q.yes}`;
+    if (sign === 'wrong')
+        return `${q.no} ${q.ask}`;
+    const did = q && q.next === 'jump' ? 'Splash! The dog jumped right in.' : 'The dog walked all the way around it.';
+    if (sign === 'match')
+        return `${did} Just as you guessed!`;
+    if (sign === 'surprise')
+        return `${did} What a surprise! Stories can do that.`;
+    return 'The end! You guessed, and then you found out.';
+}
+const LOAD_PLACES = 10;
+function loadRounds(round) {
+    const rnd = lcgRandom(round * 40503 + 73);
+    const between = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+    const begun = between(3, 5);
+    const half = between(5, 7);
+    return [{ start: 0, want: between(3, 5) }, { start: 0, want: between(6, 7) }, { start: 0, want: between(8, 9) }, { start: begun, want: begun + between(2, 3) }, { start: half, want: 9 }, { start: between(5, 8), want: LOAD_PLACES }];
+}
+function loadTry(q, on, move) {
+    if (move === 'put')
+        return on < LOAD_PLACES ? { sign: 'lands', on: on + 1 } : { sign: 'full', on };
+    if (move === 'take')
+        return on > 0 ? { sign: 'taken', on: on - 1 } : { sign: 'none', on };
+    return { sign: on === q.want ? 'right' : on < q.want ? 'few' : 'many', on };
+}
+function loadSay(sign, q, on = 0) {
+    const word = (n) => NUMBER_NAMES[n];
+    const cap = (n) => word(n).charAt(0).toUpperCase() + word(n).slice(1);
+    if (sign === 'ask')
+        return q.start ? `${cap(q.start)} blocks are in the truck. ${q.want === LOAD_PLACES ? 'Fill it up to ten.' : `Make it ${word(q.want)}.`}` : `Put ${word(q.want)} blocks in the truck.`;
+    if (sign === 'lands')
+        return `${cap(on)}.`;
+    if (sign === 'taken')
+        return on === 0 ? 'Now the truck is empty.' : on === 1 ? 'Now there is one.' : `Now there are ${word(on)}.`;
+    if (sign === 'full')
+        return 'The truck is full. That is ten.';
+    if (sign === 'few')
+        return on === 0 ? `The truck is empty. We need ${word(q.want)}.` : `That is ${word(on)}. We need ${word(q.want)}, so put in more.`;
+    if (sign === 'many')
+        return `That is ${word(on)}. We need ${word(q.want)}, so take some out.`;
+    if (sign === 'right')
+        return `Yes, ${word(q.want)} blocks! Off it goes.`;
+    return 'Every truck is loaded. You counted so well!';
+}
+function teddyRounds(round) {
+    const rnd = lcgRandom(round * 30011 + 53);
+    const rooms = shuffle(rnd, OP3_ROOMS).slice(0, 6);
+    const first = rnd() < 0.5 ? 'rug' : 'table';
+    const spots = [first, ...shuffle(rnd, Object.keys(OP3_SPOTS).filter((s) => s !== first))];
+    return spots.map((spot, i) => ({ room: rooms[i], spot, way: i < 4 ? 'room' : 'map' }));
+}
+function teddySay(sign, q, spot = null) {
+    const where = OP3_SPOTS[spot || (q && q.spot)];
+    if (sign === 'ask')
+        return q.way === 'room' ? 'The star on the map shows the teddy. Where is the teddy in the room?' : 'The teddy is in the room. Where is that on the map?';
+    if (sign === 'right')
+        return q.way === 'room' ? `Yes! The teddy is ${where}.` : `Yes! The star is ${where}, and so is the teddy.`;
+    if (sign === 'wrong')
+        return q.way === 'room' ? `No teddy ${where}. Look at the star on the map.` : `The teddy is not ${where}. Look at the room again.`;
+    return 'You found the teddy every time. You can read a map!';
+}
+const TUB_THINGS = { boat: ['toy boat', 'float'], wooden: ['wooden spoon', 'float'], apple: ['apple', 'float'], rock: ['big rock', 'sink'], metal: ['metal spoon', 'sink'], mug: ['mug full of water', 'sink'] };
+const tubDoes = (t) => TUB_THINGS[t][1];
+function tubRounds(round) {
+    const rnd = lcgRandom(round * 60013 + 19);
+    let order;
+    do {
+        order = shuffle(rnd, Object.keys(TUB_THINGS));
+    } while (tubDoes(order[0]) === tubDoes(order[1]) || [0, 1, 2, 3].filter((i) => tubDoes(order[i]) === 'float').length !== 2 && rnd() < 0.5);
+    const first = rnd() < 0.5 ? 'float' : 'sink';
+    const asks = [first, first === 'float' ? 'sink' : 'float', rnd() < 0.5 ? 'float' : 'sink'];
+    return [0, 1, 2].flatMap((n) => { const things = shuffle(rnd, order.slice(0, n * 2 + 2)); return [{ thing: order[n * 2] }, { thing: order[n * 2 + 1] }, { things, ask: asks[n], want: things.filter((t) => tubDoes(t) === asks[n]) }]; });
+}
+function tubSay(sign, q, what = null, last = false) {
+    const name = (t) => TUB_THINGS[t][0];
+    const does = (t) => (tubDoes(t) === 'float' ? 'floats' : 'sinks');
+    const t = q && q.thing;
+    if (sign === 'ask')
+        return q.thing ? `Here is the ${name(t)}. Will it float, or will it sink? Put the star where you think it will go.` : `Now you know! Tap ${q.want.length === 1 ? 'the one that' : 'all the things that'} ${q.ask}${q.want.length === 1 ? 's' : ''}.`;
+    if (sign === 'guessed')
+        return `You guess that it will ${what}. Now tap the ${name(t)}, and try it!`;
+    if (sign === 'first')
+        return `Guess first! Will the ${name(t)} float, or will it sink?`;
+    if (sign === 'tried')
+        return tubDoes(t) === what ? `Look! The ${name(t)} ${does(t)}, just as you guessed.` : `Look! The ${name(t)} ${does(t)}. You made a guess, you tried it, and now you know.`;
+    if (sign === 'hit')
+        return `Yes! The ${name(what)} ${does(what)}.${last ? ' You found them all!' : ''}`;
+    if (sign === 'miss')
+        return `The ${name(what)} ${does(what)}. Which ${q.want.length === 1 ? 'one' : 'things'} ${q.ask}${q.want.length === 1 ? 's' : ''}?`;
+    return 'You guessed, you tried, and you found out!';
+}
+const PLAN_JOBS = {
+    house: { open: "Let's build a house!", over: 'The house is done.', parts: [['walls', 'builds the walls', 'build the walls'], ['roof', 'builds the roof', 'build the roof']] },
+    tea: { open: "Let's play tea party!", over: 'The tea party is ready.', parts: [['teapot', 'pours the tea', 'pour the tea'], ['cup', 'passes the cups', 'pass the cups']] },
+    bus: { open: "Let's play bus!", over: 'Off goes the bus.', parts: [['bus', 'drives the bus', 'drive the bus'], ['bell', 'rings the bell', 'ring the bell']] },
+    pizza: { open: "Let's play pizza shop!", over: 'The pizza is ready.', parts: [['pizza', 'makes the pizza', 'make the pizza'], ['plate', 'brings the plates', 'bring the plates'], ['cup', 'passes the cups', 'pass the cups']] },
+    picture: { open: "Let's make one big picture!", over: 'The picture is done.', parts: [['sun', 'draws the sun', 'draw the sun'], ['tree', 'draws the tree', 'draw the tree'], ['flower', 'draws the flower', 'draw the flower']] },
+};
+const PLAN_FRIENDS = ['bear', 'rabbit', 'cat'];
+function planRounds(round) {
+    const rnd = lcgRandom(round * 52021 + 47);
+    const jobs = [...shuffle(rnd, ['house', 'tea', 'bus']), ...shuffle(rnd, ['pizza', 'picture'])];
+    return jobs.map((job, i) => {
+        const parts = PLAN_JOBS[job].parts.map((p) => p[0]);
+        const friends = PLAN_FRIENDS.slice(0, parts.length);
+        const first = shuffle(rnd, parts);
+        let plan = first;
+        let change = null;
+        if (i === 2 || i === 4) {
+            const [a, b] = shuffle(rnd, friends.map((_, n) => n));
+            plan = first.slice();
+            plan[a] = first[b];
+            plan[b] = first[a];
+            change = { who: a, other: b };
+        }
+        return { job, friends, first, plan, change, asks: shuffle(rnd, parts) };
+    });
+}
+const planCap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const planPart = (q, id) => PLAN_JOBS[q.job].parts.find((p) => p[0] === id);
+const planList = (q, plan) => { const each = q.friends.map((f, i) => `${planCap(f)} ${planPart(q, plan[i])[1]}`); return each.length === 2 ? `${each[0]}, and ${each[1]}.` : `${each[0]}, ${each[1]}, and ${each[2]}.`; };
+function planTry(q, part, friend) { return q.plan[friend] === part ? 'right' : 'wrong'; }
+function planSay(sign, q, part = null, friend = 0) {
+    if (sign === 'ask')
+        return `${PLAN_JOBS[q.job].open} ${planList(q, q.first)}`;
+    if (sign === 'change') {
+        const { who, other } = q.change;
+        return `${planCap(q.friends[who])} has a new idea, and asks, can I ${planPart(q, q.plan[who])[2]}? ${planCap(q.friends[other])} says okay! Now ${planList(q, q.plan)}`;
+    }
+    if (sign === 'who')
+        return `Who ${planPart(q, part)[1]}?`;
+    if (sign === 'right')
+        return `Yes! ${planCap(q.friends[friend])} ${planPart(q, part)[1]}.`;
+    if (sign === 'wrong')
+        return `That is not ${planCap(q.friends[friend])}\'s part. Look at the plan. Who ${planPart(q, part)[1]}?`;
+    if (sign === 'over')
+        return `Yes! ${planCap(q.friends[friend])} ${planPart(q, part)[1]}. ${PLAN_JOBS[q.job].over} They did it together!`;
+    return 'Five plans, and everybody did a part. Hooray!';
+}
+const HERD_PLACES = [2, 3, 4, 4, 4];
+const HERD_LANDS = ['eaten', 'forest', 'sand', 'water'];
+function herdRounds(round) {
+    const rnd = lcgRandom(round * 30323 + 19);
+    let last = -1;
+    return HERD_PLACES.map((n, k) => {
+        const tracks = k > 2;
+        const others = shuffle(rnd, HERD_LANDS.filter((l) => l !== 'eaten'));
+        const wrong = [...(tracks ? ['tall'] : []), 'eaten', ...others].slice(0, n - 1);
+        const lands = shuffle(rnd, wrong);
+        let go = Math.floor(rnd() * n);
+        if (go === last)
+            go = (go + 1) % n;
+        last = go;
+        lands.splice(go, 0, 'tall');
+        return { lands, go, tracks };
+    });
+}
+function herdGo(q, place) { return place === q.go ? 'right' : q.lands[place] === 'tall' ? 'tracks' : q.lands[place]; }
+function herdBuild(up, piece) { return piece === 'poles' ? (up === 'poles' ? 'none' : 'poles') : up === 'poles' ? 'up' : 'early'; }
+function herdSay(what, q) {
+    if (what === 'ask')
+        return q.tracks ? 'The bison went on ahead! Follow their tracks to the tall grass.' : 'The grass here is all gone. Where will the bison go next?';
+    return { eaten: 'The grass there is gone, too. Look for tall grass!', forest: 'That is a forest. These bison need the grass of the plains.', sand: 'That is dry sand. Bison need grass.', water: 'That is a lake. Bison need grass.', tracks: 'There is grass, but the tracks go another way.', right: 'Yes! Here is grass for the bison, so here is our new camp.', build: 'Put up the tipi. What goes first?', early: 'The cover has nothing to hold it up. First come the tall poles.', poles: 'The tall poles are up. Now for the cover!', up: 'The tipi is up, and the bison can eat.', end: 'Five camps! Every time the bison moved, the camp moved too.' }[what] || '';
+}
+function stepsDeal(game, round) { return game && game.steps === 'wagon' ? wagonRounds(round) : game && game.steps === 'book' ? bookRounds(round) : stepsRounds(round); }
+const WAGON_SHELF = [4, 5, 6, 6];
+function wagonRounds(round) {
+    const rnd = lcgRandom(round * 48271 + 77);
+    const deck = shuffle(rnd, STEPS_THINGS);
+    return WAGON_SHELF.map((size, k) => {
+        const want = deck.slice(k * 3, k * 3 + 3);
+        const rest = shuffle(rnd, deck.slice(k * 3 + 3)).slice(0, size - 3);
+        const shelf = shuffle(rnd, [...want, ...rest]);
+        const at = want.map((t) => shelf.indexOf(t)).sort((a, b) => a - b);
+        const turn = pick(rnd, [[0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]);
+        at.forEach((spot, i) => { shelf[spot] = want[turn[i]]; });
+        return { set: 'wagon', want, shelf, first: k % 2 === 1 };
+    });
+}
+function wagonSay(sign, q) {
+    const [a, b, c] = q.want;
+    if (sign === 'ask')
+        return q.first ? `First get the ${a}, next get the ${b}, and last get the ${c}.` : `Get the ${a}, get the ${b}, and then get the ${c}.`;
+    if (sign === 'right')
+        return `Yes! First the ${a}, next the ${b}, and last the ${c}. Off we go!`;
+    if (sign === 'order')
+        return `You got all three! Now try the ${a} first. Next comes the ${b}, and last the ${c}.`;
+    if (sign === 'wrong')
+        return `Not those three. ${wagonSay('ask', q)}`;
+    return sign === 'end' ? 'Everything is at the park. Time for a picnic!' : '';
+}
+const BOOK_STORIES = [
+    [['muddy', 'drawing~muddy', 'a dog plays in the mud'], ['soap', 'soap', 'somebody gets the soap'], ['clean', 'drawing~clean', 'the dog has a bath']],
+    [['seed', 'seed', 'a seed goes into the soil'], ['sprout', 'sprout', 'a sprout comes up'], ['flower', 'flower', 'a flower grows']],
+    [['cloud', 'cloud', 'big gray clouds roll in'], ['snow', 'snow', 'snow falls'], ['snowman', 'snowman', 'Kai builds a snowman']],
+    [['gray', 'cloud', 'big gray clouds roll in'], ['rain', 'rain', 'rain falls'], ['puddle', 'puddle~water', 'there is a puddle to jump in']],
+    [['note', 'note~love', 'Nora writes a note'], ['envelope', 'envelope', 'she puts it in an envelope'], ['mailbox', 'mailbox', 'she puts it in the mailbox']],
+    [['socks', 'sock', 'Ben puts on his socks'], ['shoes', 'shoe', 'he puts on his shoes'], ['door', 'door~ajar', 'he goes out the door']],
+    [['backpack', 'backpack', 'Mia packs her backpack'], ['bus', 'bus', 'she rides on the bus'], ['teacher', 'teacher', 'she says hi to her teacher']],
+];
+const BOOK_WET = ['cloud', 'snow', 'snowman', 'gray', 'rain', 'puddle'];
+const BOOK_NEAR = { muddy: [...BOOK_WET, 'socks', 'shoes', 'door'], seed: BOOK_WET, cloud: ['gray', 'rain', 'puddle', 'socks', 'shoes', 'door'], gray: ['cloud', 'snow', 'snowman', 'socks', 'shoes', 'door', 'muddy', 'seed', 'sprout', 'flower'], note: ['door', 'bus', 'backpack'], socks: [...BOOK_WET, 'mailbox', 'muddy', 'clean', 'backpack', 'bus', 'teacher'], backpack: ['socks', 'shoes', 'door', 'note', 'envelope', ...BOOK_WET] };
+const BOOK_LOOSE = [3, 3, 4, 4];
+const bookPage = (id) => { for (const st of BOOK_STORIES) {
+    const p = st.find((x) => x[0] === id);
+    if (p)
+        return { icon: p[1], says: p[2] };
+} return null; };
+function bookRounds(round) {
+    const rnd = lcgRandom(round * 39373 + 5);
+    const sky = pick(rnd, ['cloud', 'gray']);
+    const deck = shuffle(rnd, BOOK_STORIES.filter((st) => st[0][0] !== sky));
+    return BOOK_LOOSE.map((size, k) => {
+        const want = deck[k].map((p) => p[0]);
+        const near = BOOK_NEAR[want[0]] || [];
+        const other = pick(rnd, BOOK_STORIES.filter((st) => st !== deck[k]).flatMap((st) => st.map((p) => p[0])).filter((id) => !near.includes(id)));
+        let loose = shuffle(rnd, size > 3 ? [...want, other] : want);
+        while (loose.filter((t) => want.includes(t)).join() === want.join())
+            loose = shuffle(rnd, loose);
+        return { set: 'book', want, shelf: loose };
+    });
+}
+function bookSay(sign, q) {
+    const [a, b, c] = q.want.map((id) => bookPage(id).says);
+    if (sign === 'ask')
+        return q.shelf.length > 3 ? 'One page here is from some other book. What happened first, next and last?' : 'These pages fell out. What happened first, next and last?';
+    if (sign === 'right')
+        return `First, ${a}. Next, ${b}. Last, ${c}. The end!`;
+    if (sign === 'order')
+        return 'Those pages go in this book. Look again. What happened first?';
+    if (sign === 'wrong')
+        return 'One of those pages is from some other book. Look again!';
+    return sign === 'end' ? 'Four books are fixed. What good stories!' : '';
 }
 const SHADE_BLOCK = ['blanket', 'card', 'towel'];
 const SHADE_CLEAR = ['wrap', 'net'];
@@ -129839,6 +130400,11 @@ function lessonColorPages(passedIds, hasArt, pages) {
     return passedIds.filter((id) => pages[id] && hasArt(pages[id][0])).map((id) => `lesson-${id}`);
 }
 const COURSE_GAMES = {
+    'science-pk4': ['tub-float'],
+    'feelings-pk4': ['plan-together'],
+    'counting-pk4': ['load-truck'],
+    'my-world-pk4': ['teddy-map'],
+    'stories-pk3': ['book-then-what'],
     'fractions-intro': ['pairs-fractions'],
     'numbers-1': ['dots-house', 'pairs-many', 'stall-numbers-1'],
     'adding-1': ['jump-sums', 'balance-ten'],
@@ -129901,6 +130467,7 @@ const COURSE_GAMES = {
     'math-4': ['path-even'],
     'multiplication-3': ['catch-multiples-3', 'balance-times'],
     'very-first-steps-pk3': ['dots-kite', 'sort-color'],
+    'texas-1': ['herd-texas-1'], 'letters-k': ['hitch-letters-k'], 'reading-1b': ['hitch-reading-1b'], 'talking-pk4': ['steps-wagon'], 'stories-pk4': ['steps-book'],
     'counting-pk3': ['set-cups'],
     'listen-and-point-pk3': ['path-circles', 'steps-party'],
     'art-3': ['mix-art-3'],
@@ -129971,13 +130538,16 @@ const COURSE_GAMES = {
     'letters-pk4': ['spot-first-sounds'],
     'counting-k': ['maze-small', 'ten-counting-k'],
     'shapes-k': ['catch-circles'],
-    'letters-k': [],
     'words-k': ['swap-letters-k'],
     'stories-k': ['jigsaw-stories-k'],
     'writing-1': ['buckets-writing-1'],
     'stories-1': ['order-stories-1'],
     'writing-k': ['pairs-writing-k'],
     'my-world-pk3': ['sort-my-world'],
+    'feelings-pk3': ['face-feelings'],
+    'arts-pk3': ['drum-moves'],
+    'sounds-pk3': ['spot-animals'],
+    'science-pk3': ['push-science'],
 };
 const GAME_MOVES = [
     { game: 'jump-sums', from: 'music-1', to: 'adding-1' },
@@ -154404,25 +154974,25 @@ const COURSE_STORIES = {
     'music-1': { title: 'One goose in the band', about: 'a band in a garage with a pot, a bottle and a bucket, a song made for the four o\'clock bus, and a paper trumpet that honked', art: 'CS741', alt: 'Three small children in a garage with a pot, a bottle and a big bucket, a grandpa mending a chair behind them', cast: ['Mike', 'Chloe', 'Frederick', 'Georgette'], words: ['Georgette had been away for a week, and her bus came home at four. Let us meet her with a song, said Mike to Chloe and Frederick. They made a band in his garage, where his grandpa was mending a chair.', 'Chloe had a pot and a spoon, Frederick had an empty bottle, and Mike had a big bucket. They all began at once. Mike drummed faster and faster, until nobody knew where to come in.', 'The beat has to stay even, like a clock, said Frederick. Then let it be allegro, said Mike. Not for Georgette, said Chloe. She never runs, so her song should go like an easy walk.', 'So Chloe tapped it out. Mike\'s big bucket went boom, low, and her little pot went ting, high. Start piano, said Chloe, and grow to forte when she steps off the bus.', 'Next Chloe drew a rhythm with three signs, so that nobody would forget it. One, quick quick, one, and a rest. Mike clapped right on the rest.', 'The squiggle means no sound, said Frederick. So my hands stay still, said Mike, and the beat goes on in my head. He played the pattern over and over on his bucket, an ostinato under the song.', 'Now they needed a tune. Frederick sang her name on two notes, high and then lower. That is so, mi, said Frederick. One more note makes an ending, so, la, mi.', 'That is our first part, said Chloe, so it is A. They made a new part about the bus and called it B. And then A again, said Chloe, so the song goes out and comes home!', 'They sang it through. A low voice joined in from the corner, and it was Mike\'s grandpa. His voice is lower than ours, said Mike, because he is grown. Usually, said Frederick, but not always.', 'Frederick blew across the top of his bottle, and it sang like a woodwind. Mike buzzed his lips into a paper tube, the way a trumpet player does. It honked like a goose, and he kept it anyway.', 'At four, they stood at the bus stop with Mike\'s grandpa, and the door opened. The welcome song began softly, and it grew louder as Georgette came down the steps.', 'I will tell you what I heard, said Georgette. It started soft and grew loud, and your first part came back at the end. One goose came along, too! She asked for it again and sang the first part too. She knew it already.', 'Keep the beat even, and let the song have the speed it needs. Read the rhythm, play it over and over, and let the first part come home. Then tell the player what you heard.'], more: [{ serial: 'CS742', after: 1, alt: 'A small boy drumming wildly on a bucket while a girl with a pot and a boy with a bottle look lost' }, { serial: 'CS743', after: 4, alt: 'A girl holding up a sheet of paper with a row of drawn signs while a small boy claps his hands' }, { serial: 'CS744', after: 7, alt: 'Three small children singing their song together in a garage, the girl sweeping one arm out to one side' }, { serial: 'CS745', after: 9, alt: 'A small boy buzzing his lips into a rolled paper tube, another boy blowing across the top of a bottle' }, { serial: 'CS746', after: 11, alt: 'A woman in a red coat singing the song again with three small children at a bus stop, her bag at her feet and a grandpa behind them' }], audio: ['[calmly] Georgette had been away for a week, and her bus came home at four. [in a husky little voice] Let us meet her with a song, said Mike to Chloe and Frederick. [calmly] They made a band in his garage, where his grandpa was mending a chair.', '[calmly] Chloe had a pot and a spoon, Frederick had an empty bottle, and Mike had a big bucket. [lively] They all began at once. Mike drummed faster and faster, until nobody knew where to come in.', '[in a soft, careful voice] The beat has to stay even, like a clock, said Frederick. [in a husky little voice] Then let it be allegro, said Mike. [in a bright, quick voice] Not for Georgette, said Chloe. She never runs, so her song should go like an easy walk.', '[calmly] So Chloe tapped it out. Mike\'s big bucket went boom, low, and her little pot went ting, high. [in a bright, quick voice] Start piano, said Chloe, and grow to forte when she steps off the bus.', '[calmly] Next Chloe drew a rhythm with three signs, so that nobody would forget it. One, quick quick, one, and a rest. [amused] Mike clapped right on the rest.', '[in a soft, careful voice] The squiggle means no sound, said Frederick. [in a husky little voice] So my hands stay still, said Mike, and the beat goes on in my head. [calmly] He played the pattern over and over on his bucket, an ostinato under the song.', '[calmly] Now they needed a tune. Frederick sang her name on two notes, high and then lower. [in a soft, careful voice] That is so, mi, said Frederick. One more note makes an ending, so, la, mi.', '[in a bright, quick voice] That is our first part, said Chloe, so it is A. [calmly] They made a new part about the bus and called it B. [pause] [in a bright, quick voice] And then A again, said Chloe, so the song goes out and comes home!', '[calmly] They sang it through. A low voice joined in from the corner, and it was Mike\'s grandpa. [in a husky little voice] His voice is lower than ours, said Mike, because he is grown. [in a soft, careful voice] Usually, said Frederick, but not always.', '[calmly] Frederick blew across the top of his bottle, and it sang like a woodwind. [amused] Mike buzzed his lips into a paper tube, the way a trumpet player does. It honked like a goose, and he kept it anyway.', '[calmly] At four, they stood at the bus stop with Mike\'s grandpa, and the door opened. [warmly] The welcome song began softly, and it grew louder as Georgette came down the steps.', '[in a warm, low voice] I will tell you what I heard, said Georgette. It started soft and grew loud, and your first part came back at the end. One goose came along, too! [delighted] She asked for it again and sang the first part too. She knew it already.', '[slowly, warmly] Keep the beat even, and let the song have the speed it needs. Read the rhythm, play it over and over, and let the first part come home. Then tell the player what you heard.'] },
     'arts-1': { title: 'The fence show', about: 'a week of getting an art show ready for Georgette\'s fence: a red leaf on a heap of green ones, a border with a rule, a snail made three ways, and a folder with no idea in it yet', art: 'CS761', alt: 'A woman in a red coat leaning over the fence with a promise for three children, two of them cheering', cast: ['Chloe', 'Frederick', 'Georgette'], words: ['On Monday, Georgette made a promise over the fence. On Saturday, she said, you may hang an art show on it. Chloe and Frederick cheered. Isabeau, who was new on the street, said nothing.', 'I have nothing to hang, Isabeau told Chloe, and I never know what to draw. Then do not draw yet, said Chloe. Just look.', 'So they looked. A leaf had thin lines that branched from its middle. A snail\'s shell went around and around, and so did the garden hose by the tap. Nature made one spiral, said Isabeau, and people made the other!', 'Under the maple, one red leaf lay on a heap of green ones. It stands out, said Chloe, and artists call that emphasis. Isabeau put it in her pocket.', 'On Tuesday they made a border for the fence. Frederick cut a leaf from a sponge, because a stamp prints the same shape every time. Two leaves up, then one leaf down, said Isabeau. They said the rule out loud as they printed, until one leaf broke it. Stop! said Isabeau, and Frederick printed that part again.', 'On Wednesday it rained, so they sat in Georgette\'s kitchen. A quilt of squares and triangles lay over the bench, and a coiled basket held the apples. Is this art too? asked Isabeau.', 'It is, said Georgette. People all over the world make art, and they have for a very long time. A lot of art has a job. That quilt warms my knees, and that basket carries my apples.', 'That day Isabeau made her snail three times, in clay, in paint and in thread. Georgette threaded the needle, and they stitched together. One idea, said Frederick, and three materials.', 'By Friday her folder was fat. She picked her best pictures, a robot, a horse and a pizza. What is your part of the fence about? asked Frederick. Isabeau had no answer.', 'Isabeau laid everything on the grass to see what belonged together. Her three snails and a drawing of the garden hose all went around and around. Spirals! said Isabeau. No picture has to be the best one. I will hang the ones that share an idea.', 'On Saturday the neighbors came, and Mike\'s uncle stopped at Isabeau\'s part. These are spirals, she told him. I made them with clay, paint and thread. They go together because they all go around and around.', 'At the very end hung a real red leaf on a white card. And why is this one here? asked Mike\'s uncle. Because it is the one I saw first, said Isabeau.', 'Art is hiding in plain sight. Say your rule out loud. A lot of art has a job. Hang the ones that share an idea, and say why.'], more: [{ serial: 'CS762', after: 3, alt: 'One red leaf on a heap of green ones under the maple, a girl reaching for it and another girl pointing' }, { serial: 'CS763', after: 4, alt: 'A boy pressing a leaf cut from a sponge onto a long strip of paper at the bottom of the fence, a girl beside him' }, { serial: 'CS764', after: 7, alt: 'Three snails on a kitchen table, one of clay, one painted and one stitched on cloth, a girl and a woman in a red coat sewing together' }, { serial: 'CS765', after: 9, alt: 'A girl kneeling on the grass among her pictures, her three snails and a drawing of the garden hose in a row before her' }, { serial: 'CS766', after: 11, alt: 'A real red leaf on a white card at the end of the fence, a big man bending to look at it and a girl beside him' }], audio: ['[cheerful] On Monday, Georgette made a promise over the fence. [in a warm, low voice] On Saturday, she said, you may hang an art show on it. [warmly] Chloe and Frederick cheered. Isabeau, who was new on the street, said nothing.', '[in a small, shy voice] I have nothing to hang, Isabeau told Chloe, and I never know what to draw. [in a bright, quick voice] Then do not draw yet, said Chloe. Just look.', '[calmly] So they looked. A leaf had thin lines that branched from its middle. A snail\'s shell went around and around, and so did the garden hose by the tap. [in a small, shy voice, surprised] Nature made one spiral, said Isabeau, and people made the other!', '[curious] Under the maple, one red leaf lay on a heap of green ones. [in a bright, quick voice] It stands out, said Chloe, and artists call that emphasis. [calmly] Isabeau put it in her pocket.', '[cheerful] On Tuesday they made a border for the fence. Frederick cut a leaf from a sponge, because a stamp prints the same shape every time. [in a small, shy voice] Two leaves up, then one leaf down, said Isabeau. [calmly] They said the rule out loud as they printed, until one leaf broke it. [in a small, shy voice, quickly] Stop! said Isabeau, and Frederick printed that part again.', '[softly] On Wednesday it rained, so they sat in Georgette\'s kitchen. A quilt of squares and triangles lay over the bench, and a coiled basket held the apples. [in a small, shy voice] Is this art too? asked Isabeau.', '[in a warm, low voice] It is, said Georgette. People all over the world make art, and they have for a very long time. A lot of art has a job. That quilt warms my knees, and that basket carries my apples.', '[cheerful] That day Isabeau made her snail three times, in clay, in paint and in thread. Georgette threaded the needle, and they stitched together. [in a soft, careful voice] One idea, said Frederick, and three materials.', '[calmly] By Friday her folder was fat. She picked her best pictures, a robot, a horse and a pizza. [in a soft, careful voice] What is your part of the fence about? asked Frederick. [uneasy] Isabeau had no answer.', '[pause] [thoughtful] Isabeau laid everything on the grass to see what belonged together. Her three snails and a drawing of the garden hose all went around and around. [in a small, shy voice, excited] Spirals! said Isabeau. No picture has to be the best one. I will hang the ones that share an idea.', '[cheerful] On Saturday the neighbors came, and Mike\'s uncle stopped at Isabeau\'s part. [in a small, shy voice] These are spirals, she told him. I made them with clay, paint and thread. They go together because they all go around and around.', '[curious] At the very end hung a real red leaf on a white card. [in a big, friendly voice] And why is this one here? asked Mike\'s uncle. [in a small, shy voice] Because it is the one I saw first, said Isabeau.', '[slowly, warmly] Art is hiding in plain sight. Say your rule out loud. A lot of art has a job. Hang the ones that share an idea, and say why.'] },
     'tech-1': { title: 'Seven pots and a page', about: 'five days of watering Georgette\'s tomatoes: three steps that came back, a grandpa with a phone that types, a search that brought back broken roads, a message with no smile, and a page by the porch door', art: 'CS771', alt: 'A woman in a red coat on her porch beside a row of tomato pots, three boys looking up at her', cast: ['Mike', 'Frederick', 'Georgette'], words: ['On Monday, Georgette was going to her sister\'s until Saturday. Will you three water the tomatoes on my porch? she asked. Dominik, Mike and Frederick said yes.', 'There were six pots. Feel the soil, pour one cup and say good morning, said Georgette. Feel, pour, good morning, feel, pour, good morning, feel, said Dominik, and he lost his place.', 'The steps come back, said Frederick. Say them one time, and say how many times. Fill the can, and do the three steps six times. Then Frederick added a bean plant of his own. Seven times, said Dominik.', 'On Tuesday, Dominik wanted to tell his grandpa. Call him, said Mike. I cannot, said Dominik. Grandpa is deaf, and a plain phone only sends a voice. He has a phone that types, and he loves news. The right tool for you may not be the right tool for him. So Dominik typed his news.', 'On Wednesday, water ran out of the bottom of a pot. Why does a pot have a hole? asked Mike. They sat at the tablet with Mike\'s uncle, and Dominik typed pot hole.', 'Back came pages and pages of broken roads! Add one more word, said Frederick. Dominik typed flower pot hole. One page said that the hole lets extra water out, and a second page agreed.', 'On Thursday, Grandpa sent a message to Mom\'s phone. May I come on Saturday morning to see you? he wrote. Dominik would be busy then, so he typed fast. Do not come in the morning.', 'Grandpa wrote back one word. Oh. Dominik read his own message again, and his stomach sank. The screen had shown no smile. So he typed all of what he meant. I water the tomatoes in the morning. Please come at noon and see them, because I miss you! Three red hearts came back.', 'On Friday there was a puddle under every pot. I watered them, said Mike. So did I, said Dominik. Then Dominik planned a page with a box to check each day.', 'Dominik made it on the tablet, and Mike drew a watering can. They named it tomato water chart and saved it. I cannot read it, said Frederick, so Dominik made the words bigger and saved it again.', 'On Saturday, the page hung by the porch door with every box checked. Georgette got home just as Grandpa came up the walk. He pointed at the drawing of the can, and Dominik pointed at Mike. Grandpa shook Mike\'s hand.', 'Put the steps that come back in a loop. The right tool for you may not be the right tool for me. One more word helps a search. Type all of what you mean, give your work a good name, and say who made it.'], more: [{ serial: 'CS772', after: 2, alt: 'A boy setting a small bean plant at the end of the row of tomato pots, another boy holding the watering can' }, { serial: 'CS773', after: 4, alt: 'Water running out of the bottom of a pot and across the porch, one boy crouching to point at it and one holding the watering can' }, { serial: 'CS774', after: 7, alt: 'A boy holding a phone with three red hearts on its screen, smiling wide' }, { serial: 'CS775', after: 8, alt: 'A puddle under every pot on the porch, two boys each with a watering can, looking at one another' }, { serial: 'CS776', after: 10, alt: 'A grandpa shaking a small boy\'s hand by the porch door, a page of checked boxes hanging beside it, another boy and a woman in a red coat watching' }], audio: ['[cheerful] On Monday, Georgette was going to her sister\'s until Saturday. [in a warm, low voice] Will you three water the tomatoes on my porch? she asked. [warmly] Dominik, Mike and Frederick said yes.', '[calmly] There were six pots. [in a warm, low voice] Feel the soil, pour one cup and say good morning, said Georgette. [in a clear, steady voice] Feel, pour, good morning, feel, pour, good morning, feel, said Dominik, and he lost his place.', '[in a soft, careful voice] The steps come back, said Frederick. Say them one time, and say how many times. Fill the can, and do the three steps six times. [amused] Then Frederick added a bean plant of his own. [in a clear, steady voice] Seven times, said Dominik.', '[calmly] On Tuesday, Dominik wanted to tell his grandpa. [in a husky little voice] Call him, said Mike. [in a clear, steady voice] I cannot, said Dominik. Grandpa is deaf, and a plain phone only sends a voice. He has a phone that types, and he loves news. The right tool for you may not be the right tool for him. [calmly] So Dominik typed his news.', '[surprised] On Wednesday, water ran out of the bottom of a pot. [in a husky little voice] Why does a pot have a hole? asked Mike. [calmly] They sat at the tablet with Mike\'s uncle, and Dominik typed pot hole.', '[amused] Back came pages and pages of broken roads! [in a soft, careful voice] Add one more word, said Frederick. [calmly] Dominik typed flower pot hole. One page said that the hole lets extra water out, and a second page agreed.', '[cheerful] On Thursday, Grandpa sent a message to Mom\'s phone. May I come on Saturday morning to see you? he wrote. [calmly] Dominik would be busy then, so he typed fast. Do not come in the morning.', '[uneasy] Grandpa wrote back one word. Oh. [pause] Dominik read his own message again, and his stomach sank. The screen had shown no smile. [determined] So he typed all of what he meant. I water the tomatoes in the morning. Please come at noon and see them, because I miss you! [delighted] Three red hearts came back.', '[worried] On Friday there was a puddle under every pot. [in a husky little voice] I watered them, said Mike. [in a clear, steady voice] So did I, said Dominik. [calmly] Then Dominik planned a page with a box to check each day.', '[calmly] Dominik made it on the tablet, and Mike drew a watering can. They named it tomato water chart and saved it. [in a soft, careful voice] I cannot read it, said Frederick, [calmly] so Dominik made the words bigger and saved it again.', '[warmly] On Saturday, the page hung by the porch door with every box checked. Georgette got home just as Grandpa came up the walk. He pointed at the drawing of the can, and Dominik pointed at Mike. [proud] Grandpa shook Mike\'s hand.', '[slowly, warmly] Put the steps that come back in a loop. The right tool for you may not be the right tool for me. One more word helps a search. Type all of what you mean, give your work a good name, and say who made it.'] },
-    'counting-pk3': { title: 'The box that would not move', about: 'three boxes on a porch, a big one as light as a feather, a little one that would not move, and five fat books', art: 'CS1109', alt: 'A woman in a red coat and a small boy on a porch beside three closed boxes, a big one, a middle-size one and a little one', cast: ['Frederick', 'Georgette'], words: ['Georgette had three boxes on her porch, a big one, a middle-size one and a little one. They all go inside, she said. Will you help me, Frederick? Frederick nodded so hard that his hair flopped.', 'He wanted the big box first, because the big box was the best one. He put both arms around it and got ready for a very hard lift. Up it came, as light as a feather! Frederick was so surprised that he laughed out loud.', 'He peeked inside, and the big box was full of pillows, right to the top. I am so strong, he told Georgette. He carried it in, and he carried the middle-size box in after it.', 'Then he came back for the little box. It would be no work at all for a boy so strong. He pulled and he pushed, and he grunted like a bear. The little box did not move, not even a bit.', 'Frederick sat down beside it and looked. It was so little, and the pillow box had been so big! How can a little thing be this heavy? he asked.', 'A big thing is not always heavy, said Georgette. And a grown-up helps lift anything heavy, so shall I carry this one? No, thank you, said Frederick, because he was not done looking.', 'He opened the flaps, and the little box was full of fat books, packed right to the top. He took one book out and gave the box a push. This time it slid a tiny bit. One fewer book, and the box was not as heavy!', 'So he took out one more, and then one more, until no books were left inside. Five books stood on the porch, one, two, three, four, five. The box was empty now, and Frederick picked it up with one hand.', 'He carried the books in by himself, with Georgette holding the door. First he took two, then he took two more, and then he took the last one. On the shelf he put them all back together and counted, one, two, three, four, five.', 'Last of all he carried in the empty box, upside down on his head like a hat. The box was never heavy, he said from under it. The books were! Georgette laughed, and she let him choose a book to read. He chose the littlest one, just to see what was in it.', 'A big thing is not always heavy, and a little thing is not always light. Lift to find out, and count to know how many.'], more: [{ serial: 'CS1110', after: 1, alt: 'A small boy lifting a big box high with both arms, his mouth open in surprise' }, { serial: 'CS1111', after: 3, alt: 'A small boy pushing with both hands at a little box that does not move' }, { serial: 'CS1112', after: 6, alt: 'A small boy giving a little open box a push, one fat book on the porch beside him' }, { serial: 'CS1113', after: 8, alt: 'A small boy carrying two books in through a door that a woman in a red coat holds open' }, { serial: 'CS1114', after: 9, alt: 'A small boy with an empty box upside down on his head like a hat, a woman in a red coat laughing beside a shelf of books' }], audio: ['[cheerful] Georgette had three boxes on her porch, a big one, a middle-size one and a little one. [warmly] They all go inside, she said. Will you help me, Frederick? [eager] Frederick nodded so hard that his hair flopped.', '[confident] He wanted the big box first, because the big box was the best one. He put both arms around it and got ready for a very hard lift. [surprised] Up it came, as light as a feather! [giggles] Frederick was so surprised that he laughed out loud.', '[curious] He peeked inside, and the big box was full of pillows, right to the top. [proudly] I am so strong, he told Georgette. He carried it in, and he carried the middle-size box in after it.', '[playful] Then he came back for the little box. It would be no work at all for a boy so strong. [straining] He pulled and he pushed, and he grunted like a bear. [puzzled] The little box did not move, not even a bit.', '[thoughtful] Frederick sat down beside it and looked. It was so little, and the pillow box had been so big! [in a small voice] How can a little thing be this heavy? he asked.', '[warmly] A big thing is not always heavy, said Georgette. And a grown-up helps lift anything heavy, so shall I carry this one? [firmly] No, thank you, said Frederick, because he was not done looking.', '[curious] He opened the flaps, and the little box was full of fat books, packed right to the top. [slowly] He took one book out and gave the box a push. This time it slid a tiny bit. [excited] One fewer book, and the box was not as heavy!', '[determined] So he took out one more, and then one more, until no books were left inside. [slowly, counting] Five books stood on the porch, one, two, three, four, five. [delighted] The box was empty now, and Frederick picked it up with one hand.', '[proudly] He carried the books in by himself, with Georgette holding the door. First he took two, then he took two more, and then he took the last one. [slowly, counting] On the shelf he put them all back together and counted, one, two, three, four, five.', '[amused] Last of all he carried in the empty box, upside down on his head like a hat. [laughing] The box was never heavy, he said from under it. The books were! [warmly] Georgette laughed, and she let him choose a book to read. He chose the littlest one, just to see what was in it.', '[slowly, warmly] A big thing is not always heavy, and a little thing is not always light. Lift to find out, and count to know how many.'] },
-    'feelings-pk3': { title: 'The big hello', about: 'a game on the rug, a hello that was much too big, a slow breath, a sock that was too small, and a soft scarf from a cubby', art: 'CS1115', alt: 'A small boy in his coat at a classroom door, watching a girl and a boy who play with blocks on a rug', cast: ['Mike', 'Chloe', 'Frederick'], words: ['On the rug at school, Chloe and Frederick were busy with the blocks. Mike watched them from the door with his coat still on. He wanted to play too.', 'So he ran across the room, and he used his biggest voice. Hello! I am playing! he shouted, and he dropped his ball onto the rug. Bonk went the ball, and down came a wall of blocks.', 'Chloe\'s eyebrows squeezed down, and Frederick put one finger to his lips. Shh! said Chloe. Not now, Mike! Frederick just looked at the fallen wall.', 'Mike\'s face felt hot, and his hands made tight fists. I feel mad, he told Miss Hazel, who had seen it all. She sat down beside him, and they took a slow breath together. They breathed in as if they smelled a flower, and out as if they blew a candle.', 'That helped a little. You can try again, said Miss Hazel. First watch the game, and see how your friends play it. So Mike did not run this time. He stood still at the edge of the rug, and he watched.', 'Chloe was walking on her tiptoes, and Frederick was talking in a whisper. In the middle of the rug stood a little house of blocks. In the house lay a teddy bear, with a sock on top of him for a blanket. Oh, whispered Mike. The bear is sleeping!', 'So that was why his big voice did not fit! A whisper is for a sleeping baby, and it is for a sleeping bear too. Mike looked at the sock. It was much too small for a blanket, and the bear\'s feet stuck out.', 'He tiptoed to his cubby, and he tiptoed back with his own soft scarf. Can I play too, please? he whispered. I have a much better blanket for the bear, and it is soft.', 'Yes! whispered Chloe, and her whole face smiled. Mike tucked the scarf around the bear, feet and all. Thank you, whispered Frederick, and he built the wall back up with Mike.', 'They played the sleeping game until it was time to go outside, and nobody woke the bear. Out by the slide, Miss Hazel stood close by. Mike held the bear up high, and he used his biggest voice once more. Wake up, bear! he shouted. This time, everybody cheered.', 'First watch the game, and then ask, can I play too? A whisper fits a quiet game, and a big voice fits the playground.'], more: [{ serial: 'CS1116', after: 1, alt: 'A small boy shouting hello with both arms up while his ball knocks down a wall of blocks' }, { serial: 'CS1117', after: 3, alt: 'A teacher sitting beside a small boy with tight fists, the two of them taking a slow breath together' }, { serial: 'CS1118', after: 5, alt: 'A teddy bear asleep in a little house of blocks with a sock for a blanket, a girl on her tiptoes beside it and a boy with a finger to his lips' }, { serial: 'CS1119', after: 7, alt: 'A small boy on his tiptoes holding out a soft scarf and whispering to a girl by a house of blocks' }, { serial: 'CS1120', after: 9, alt: 'A small boy by a slide holding a teddy bear up high and shouting, two friends cheering beside him and their teacher close by' }], audio: ['[cheerful] On the rug at school, Chloe and Frederick were busy with the blocks. [longing] Mike watched them from the door with his coat still on. He wanted to play too.', '[excited] So he ran across the room, and he used his biggest voice. [shouting] Hello! I am playing! he shouted, and he dropped his ball onto the rug. [blocks tumbling down] Bonk went the ball, and down came a wall of blocks.', '[dismayed] Chloe\'s eyebrows squeezed down, and Frederick put one finger to his lips. [whispering sharply] Shh! said Chloe. Not now, Mike! [sadly] Frederick just looked at the fallen wall.', '[hurt] Mike\'s face felt hot, and his hands made tight fists. [in a small, cross voice] I feel mad, he told Miss Hazel, who had seen it all. [gently] She sat down beside him, and they took a slow breath together. They breathed in as if they smelled a flower, and out as if they blew a candle.', '[softly] That helped a little. You can try again, said Miss Hazel. First watch the game, and see how your friends play it. [thoughtful] So Mike did not run this time. He stood still at the edge of the rug, and he watched.', '[curious] Chloe was walking on her tiptoes, and Frederick was talking in a whisper. [slowly] In the middle of the rug stood a little house of blocks. In the house lay a teddy bear, with a sock on top of him for a blanket. [whispering, amazed] Oh, whispered Mike. The bear is sleeping!', '[hushed] So that was why his big voice did not fit! A whisper is for a sleeping baby, and it is for a sleeping bear too. [thoughtful] Mike looked at the sock. It was much too small for a blanket, and the bear\'s feet stuck out.', '[quietly, eager] He tiptoed to his cubby, and he tiptoed back with his own soft scarf. [whispering] Can I play too, please? he whispered. I have a much better blanket for the bear, and it is soft.', '[whispering happily] Yes! whispered Chloe, and her whole face smiled. [softly] Mike tucked the scarf around the bear, feet and all. Thank you, whispered Frederick, and he built the wall back up with Mike.', '[playful] They played the sleeping game until it was time to go outside, and nobody woke the bear. [cheerful] Out by the slide, Miss Hazel stood close by. Mike held the bear up high, and he used his biggest voice once more. [shouting happily] Wake up, bear! he shouted. [laughing] This time, everybody cheered.', '[slowly, warmly] First watch the game, and then ask, can I play too? A whisper fits a quiet game, and a big voice fits the playground.'] },
-    'science-pk3': { title: 'Who is pushing the swing?', about: 'a little swing that moved with nobody on it, a bird much too small to push, a long quiet wait on the back step, and hair that tickled a nose', art: 'CS1121', alt: 'A small girl at a kitchen window looking out at a little swing that is moving under an old tree with nobody on it', cast: ['Chloe', 'Georgette'], words: ['A little swing hung from the old tree in Georgette\'s yard. One morning Chloe looked out of the kitchen window, and the swing was moving. Back and forth it went, back and forth, and nobody at all was on it.', 'Who is pushing the swing? asked Chloe. That is a fine question, said Georgette. Things move when something pushes or pulls them. Shall we put our boots on and go out into the yard to see?', 'Out they went, across the wet grass. Chloe looked behind the old tree, and nobody was hiding there. She looked up into the branches and saw one brown bird. It was much too little to push a swing.', 'We stay back from a moving swing, said Georgette, so they sat down on the back step to wait. Little by little, the swing went slower. Then it hung still, as still as a sleeping cat.', 'Now I will try something, said Chloe. Holding Georgette\'s hand, she walked up, gave the seat one small push and stepped back again. Away it went, and back it came. A push made it go, she said. But I was in the kitchen before, so who pushed it then?', 'They went back to the step to look some more. The swing went slower and slower, and it stopped. Georgette drank her tea, and Chloe watched the swing for a long, long time. Nothing happened at all.', 'Then her hair tickled her nose. The leaves on the old tree began to shake, and one yellow leaf skipped across the grass. And the swing began to move!', 'Chloe jumped up from the step so fast that Georgette jumped too. It is the wind! she cried. I cannot see it, but it blew my hair, and it blew the leaves. The wind pushed the swing!', 'Georgette clapped her hands. You wondered, you tried it, and you looked, she said. That is how we find things out. Chloe tipped her head back. High over the yard, a white cloud was sliding along. Is the wind pushing that too? she asked. It is, said Georgette, and it never gets tired.', 'When the swing hung still again, Chloe climbed on and held tight with both hands. Now it needs a push, she said, and I do not want to wait for the wind. So Georgette gave her a gentle push, and Chloe\'s feet flew up toward the cloud.', 'Things move when something pushes or pulls them. When you want to know what did it, ask a question, try it, and look.'], more: [{ serial: 'CS1122', after: 2, alt: 'A small girl looking up into the branches of an old tree at one little brown bird, a woman in a red coat beside her' }, { serial: 'CS1123', after: 4, alt: 'A small girl holding the hand of a woman in a red coat and giving the seat of a little swing one small push' }, { serial: 'CS1124', after: 6, alt: 'A small girl on a back step with her hair blown across her nose, leaves shaking on the old tree and one yellow leaf skipping over the grass' }, { serial: 'CS1125', after: 8, alt: 'A small girl with her head tipped back, pointing up at one white cloud high over the yard, a woman in a red coat beside her' }, { serial: 'CS1126', after: 9, alt: 'A small girl on a little swing holding tight with both hands, a woman in a red coat giving her a gentle push from behind' }], audio: ['[calmly] A little swing hung from the old tree in Georgette\'s yard. [surprised] One morning Chloe looked out of the kitchen window, and the swing was moving. Back and forth it went, back and forth, and nobody at all was on it.', '[curious] Who is pushing the swing? asked Chloe. [warmly] That is a fine question, said Georgette. Things move when something pushes or pulls them. Shall we put our boots on and go out into the yard to see?', '[eager] Out they went, across the wet grass. Chloe looked behind the old tree, and nobody was hiding there. [thoughtful] She looked up into the branches and saw one brown bird. It was much too little to push a swing.', '[calmly] We stay back from a moving swing, said Georgette, so they sat down on the back step to wait. [slowly] Little by little, the swing went slower. Then it hung still, as still as a sleeping cat.', '[determined] Now I will try something, said Chloe. Holding Georgette\'s hand, she walked up, gave the seat one small push and stepped back again. [cheerful] Away it went, and back it came. [thoughtful] A push made it go, she said. But I was in the kitchen before, so who pushed it then?', '[calmly] They went back to the step to look some more. The swing went slower and slower, and it stopped. [hushed] Georgette drank her tea, and Chloe watched the swing for a long, long time. Nothing happened at all.', '[wind blowing softly] Then her hair tickled her nose. The leaves on the old tree began to shake, and one yellow leaf skipped across the grass. [excited] And the swing began to move!', '[delighted] Chloe jumped up from the step so fast that Georgette jumped too. It is the wind! she cried. I cannot see it, but it blew my hair, and it blew the leaves. The wind pushed the swing!', '[warmly] Georgette clapped her hands. You wondered, you tried it, and you looked, she said. That is how we find things out. [curious] Chloe tipped her head back. High over the yard, a white cloud was sliding along. [thoughtful] Is the wind pushing that too? she asked. It is, said Georgette, and it never gets tired.', '[playful] When the swing hung still again, Chloe climbed on and held tight with both hands. [cheerful] Now it needs a push, she said, and I do not want to wait for the wind. [laughing] So Georgette gave her a gentle push, and Chloe\'s feet flew up toward the cloud.', '[slowly, warmly] Things move when something pushes or pulls them. When you want to know what did it, ask a question, try it, and look.'] },
-    'my-world-pk3': { title: 'A picture for the baker', about: 'a loaf of bread every Saturday, a picture carried in two hands, a tall man behind the counter, and a woman in a green cap with the biggest laugh on the street', art: 'CS1127', alt: 'A small boy and his grandpa walking hand in hand along a street toward a bakery', cast: ['Mike', 'Chloe'], words: ['Every Saturday, Mike and his grandpa walked to the bakery for a loaf of bread. They did it again and again, so it was their tradition. The baker had curly gray hair, a white apron and the biggest laugh on the street.', 'This Saturday, Mike had something for her. He had made her a picture of a loaf of bread, brown and round. He carried it all the way there in two hands.', 'But a tall man stood behind the counter today. The baker is not working this morning, he said kindly. Mike\'s picture drooped in his hands.', 'They were still customers, so they did what customers do. First Mike chose a round loaf, and next Grandpa paid for it. Last, the tall man put it in a bag for them to take home.', 'On the way home, they stopped at the playground. Chloe was there with her mom, and she waved from the top of the slide. She waited until the bottom was clear, and then down she came, feet first.', 'Hello, Mike! called somebody from the bench. It was a woman in a green cap and a yellow raincoat. A little white dog sat on a leash beside her. Mike did not know anybody in a green cap, and he stepped closer to Grandpa.', 'Then the woman laughed, and it was the biggest laugh on the street. Mike looked again, slowly this time. He looked at her face, and he looked at the curly gray hair under the cap.', 'You are the baker! he shouted. You have new clothes on, but you are still you! I am, she said. Even a baker takes a morning off to walk her dog.', 'So Mike gave her the picture. It was a little bent from the long walk. She held it up high, and she said it looked good enough to eat, crust and all.', 'Grandpa took off his blue coat and held it behind his back. Do you know me now? he asked. Mike laughed at him. You are Grandpa, he said. I know your face, and I know your mustache too!', 'The next Saturday, the baker was back in her white apron. On the wall behind her hung the picture of the bread. Every Saturday after that, Mike looked for it before he looked at anything else.', 'We know people by their faces and their hair. New clothes do not change who someone is.'], more: [{ serial: 'CS1128', after: 1, alt: 'A small boy carrying a picture of a round brown loaf of bread in two hands' }, { serial: 'CS1129', after: 2, alt: 'A tall man behind a bakery counter, and a small boy in front of it whose picture droops in his hands' }, { serial: 'CS1130', after: 4, alt: 'A small girl sitting at the top of a slide and waving, her mom standing at the bottom' }, { serial: 'CS1131', after: 5, alt: 'A woman in a green cap and a yellow raincoat on a bench with a little white dog, and a small boy stepping closer to his grandpa' }, { serial: 'CS1132', after: 8, alt: 'A woman in a green cap holding a picture of a loaf of bread up high, a small boy beaming up at her' }], audio: ['[warmly] Every Saturday, Mike and his grandpa walked to the bakery for a loaf of bread. They did it again and again, so it was their tradition. [cheerful] The baker had curly gray hair, a white apron and the biggest laugh on the street.', '[proudly] This Saturday, Mike had something for her. He had made her a picture of a loaf of bread, brown and round. He carried it all the way there in two hands.', '[surprised] But a tall man stood behind the counter today. [calmly] The baker is not working this morning, he said kindly. [sadly] Mike\'s picture drooped in his hands.', '[gently] They were still customers, so they did what customers do. First Mike chose a round loaf, and next Grandpa paid for it. Last, the tall man put it in a bag for them to take home.', '[cheerful] On the way home, they stopped at the playground. Chloe was there with her mom, and she waved from the top of the slide. [calmly] She waited until the bottom was clear, and then down she came, feet first.', '[brightly] Hello, Mike! called somebody from the bench. [puzzled] It was a woman in a green cap and a yellow raincoat. A little white dog sat on a leash beside her. Mike did not know anybody in a green cap, and he stepped closer to Grandpa.', '[a big, jolly laugh] Then the woman laughed, and it was the biggest laugh on the street. [thoughtful] Mike looked again, slowly this time. He looked at her face, and he looked at the curly gray hair under the cap.', '[amazed] You are the baker! he shouted. You have new clothes on, but you are still you! [laughing] I am, she said. Even a baker takes a morning off to walk her dog.', '[proudly] So Mike gave her the picture. It was a little bent from the long walk. [delighted] She held it up high, and she said it looked good enough to eat, crust and all.', '[playful] Grandpa took off his blue coat and held it behind his back. Do you know me now? he asked. [giggles] Mike laughed at him. You are Grandpa, he said. I know your face, and I know your mustache too!', '[warmly] The next Saturday, the baker was back in her white apron. On the wall behind her hung the picture of the bread. [cheerful] Every Saturday after that, Mike looked for it before he looked at anything else.', '[slowly, warmly] We know people by their faces and their hair. New clothes do not change who someone is.'] },
-    'arts-pk3': { title: 'Nothing to shake', about: 'a music basket that came around empty, a shoe that made no sound, a hand held up, and a tiny hum in a very quiet room', art: 'CS1133', alt: 'A teacher holding a basket out to a small boy on a rug, and the basket is empty', cast: ['Frederick', 'Chloe', 'Mike'], words: ['It was music time, and Miss Hazel carried the basket around the rug. Chloe took the shaker, Mike took the drum, and a girl in a yellow dress took the bell. Then the basket came to Frederick, and it was empty.', 'Each thing made its own sound. Shh-shh went the shaker, boom went the drum, and ting went the bell. Frederick had nothing to shake, nothing to tap and nothing to ring.', 'So he looked for something. He pulled off one shoe and shook it, and it made no sound at all. He shook the class teddy as hard as he could, and the teddy only flopped its ears.', 'He shook the box of crayons, and that did rattle! But crayons are for drawing, said Miss Hazel, and she set the box back on its shelf. Frederick sat down with his chin in his hands.', 'Miss Hazel began to play her little guitar. Listen first, she said, and then move. The music was slow, so the children swayed slowly, like tall grass. Then the music went fast, and all their feet went fast too.', 'Soon Miss Hazel held one hand up, the way she always did when it was time to stop. Everybody stopped and held still, and the room got quiet. It was so quiet that Frederick heard one tiny sound. Hmm, hmm, hmm. Somebody was still humming the song!', 'He looked at Chloe, and her mouth was shut. He looked at Mike, and Mike was as still as a stone. Then Frederick put two fingers on his own throat, and he felt it buzz. The hum was coming from him!', 'I have one! he cried. I have a thing to play, and it is inside me! La, la, la! sang Frederick, as loud as the drum. No shaker and no bell was needed for that.', 'A singer makes music with a voice, said Miss Hazel, and you had yours the whole time. She played the song again. This time the shaker, the drum, the bell and Frederick all made music together.', 'When her hand went up, Frederick stopped with the others, right on time. At going-home time, his dad asked what he had played. Frederick opened his mouth wide and pointed inside. This, he said. And I do not have to put it back in the basket.', 'Music can come from a thing we play, or from our own voice. Listen first, and stop when the hand goes up.'], more: [{ serial: 'CS1134', after: 2, alt: 'A small boy shaking one shoe beside his ear, one sock showing on his foot' }, { serial: 'CS1135', after: 3, alt: 'A small boy sitting with his chin in his hands, a box of crayons back on its shelf behind him' }, { serial: 'CS1136', after: 5, alt: 'A teacher with one hand held up, children holding still all around her, and a small boy with his head tipped to listen' }, { serial: 'CS1137', after: 7, alt: 'A small boy singing loud with his arms out wide and his mouth wide open' }, { serial: 'CS1138', after: 9, alt: 'A small boy with his mouth open wide, pointing inside it, while his dad bends down to look' }], audio: ['[cheerful] It was music time, and Miss Hazel carried the basket around the rug. [calmly] Chloe took the shaker, Mike took the drum, and a girl in a yellow dress took the bell. [dismayed] Then the basket came to Frederick, and it was empty.', '[brightly] Each thing made its own sound. [a shaker rattling] Shh-shh went the shaker, boom went the drum, and ting went the bell. [sadly] Frederick had nothing to shake, nothing to tap and nothing to ring.', '[determined] So he looked for something. He pulled off one shoe and shook it, and it made no sound at all. [amused] He shook the class teddy as hard as he could, and the teddy only flopped its ears.', '[hopeful] He shook the box of crayons, and that did rattle! [gently] But crayons are for drawing, said Miss Hazel, and she set the box back on its shelf. [in a small, sad voice] Frederick sat down with his chin in his hands.', '[warmly] Miss Hazel began to play her little guitar. Listen first, she said, and then move. [calmly] The music was slow, so the children swayed slowly, like tall grass. Then the music went fast, and all their feet went fast too.', '[hushed] Soon Miss Hazel held one hand up, the way she always did when it was time to stop. Everybody stopped and held still, and the room got quiet. [curious] It was so quiet that Frederick heard one tiny sound. Hmm, hmm, hmm. Somebody was still humming the song!', '[puzzled] He looked at Chloe, and her mouth was shut. He looked at Mike, and Mike was as still as a stone. [amazed] Then Frederick put two fingers on his own throat, and he felt it buzz. The hum was coming from him!', '[excited] I have one! he cried. I have a thing to play, and it is inside me! [singing] La, la, la! sang Frederick, as loud as the drum. No shaker and no bell was needed for that.', '[warmly] A singer makes music with a voice, said Miss Hazel, and you had yours the whole time. [cheerful] She played the song again. This time the shaker, the drum, the bell and Frederick all made music together.', '[calmly] When her hand went up, Frederick stopped with the others, right on time. [playful] At going-home time, his dad asked what he had played. [proudly] Frederick opened his mouth wide and pointed inside. This, he said. [giggles] And I do not have to put it back in the basket.', '[slowly, warmly] Music can come from a thing we play, or from our own voice. Listen first, and stop when the hand goes up.'] },
-    'sounds-pk3': { title: 'What shall we call the fish?', about: 'a new orange fish in a round bowl, one friend who said Fish, one friend who said Dog, and a girl who listened to the start and to the end', art: 'CS1139', alt: 'A teacher setting a round glass bowl with one orange fish on a shelf by the window, three small children looking up at it', cast: ['Chloe', 'Mike', 'Frederick'], words: ['A new fish came to school in a round glass bowl. It was orange, with a tail like a little fan. Miss Hazel set the bowl up on the shelf by the window. This fish needs a name, she said, and I wonder what you will choose.', 'Fish! said Frederick at once. A fish should be called Fish. That is a true name, said Miss Hazel. Fish starts with fff, and so does fan.', 'Dog! said Mike. Everybody turned around to look at him. I wanted us to get a dog, said Mike, and we got a fish. So I want a fish called Dog.', 'Fish, said Frederick, and Dog, said Mike, again and again. The fish swam round and round its bowl. Chloe did not say anything yet. She liked both of her friends, and she wanted a name that both of them liked.', 'So she said Mike\'s word quietly to herself, and then she said more words like it. Dog, log, frog, she whispered. They rhyme, because they all sound the same at the end.', 'The last one felt funny in her mouth, so she said it one more time, very slowly. Fff-rrr, og. Chloe sat up straight. She had heard fff at the very start, the same as the start of fish!', 'Frog! said Chloe out loud. We can call the fish Frog! It starts like fish, so that is for Frederick. And it rhymes with dog, so that is for Mike.', 'Frederick tried it slowly, fff-rrr, og, and he nodded his head three times. It does start like fish, he said. Mike tried it too, and he found that frog and dog do rhyme. But a fish is not a frog! he said.', 'And it is not a dog, said Chloe. Mike thought about that for a while, and then he had to laugh. All right, he said. Frog.', 'So Miss Hazel asked who liked the name, and three small hands went up. Then she put her own hand up too. Good morning, Frog, said the children every day after that.', 'Visitors to the class always looked around for something green. The children pointed up at the orange fish, and nobody ever got tired of it. Frog swam round and round the bowl, as happy as ever, and did not seem to mind.', 'Words that rhyme sound the same at the end. Listen to the very start of a word too, because two words can start the same.'], more: [{ serial: 'CS1140', after: 2, alt: 'A small boy with his arms folded, and everybody turned around to look at him' }, { serial: 'CS1141', after: 3, alt: 'Two small boys leaning toward each other, and a small girl between them who does not say anything' }, { serial: 'CS1142', after: 5, alt: 'A small girl who sat up straight, one finger in the air and her eyes wide' }, { serial: 'CS1143', after: 9, alt: 'Three small hands up in the air, and a teacher who put her own hand up too, under a bowl with an orange fish' }, { serial: 'CS1144', after: 10, alt: 'A visitor looking around the floor of a classroom while three children point up at an orange fish' }], audio: ['[cheerful] A new fish came to school in a round glass bowl. It was orange, with a tail like a little fan. [warmly] Miss Hazel set the bowl up on the shelf by the window. This fish needs a name, she said, and I wonder what you will choose.', '[confident] Fish! said Frederick at once. A fish should be called Fish. [thoughtful] That is a true name, said Miss Hazel. Fish starts with fff, and so does fan.', '[loudly] Dog! said Mike. [surprised] Everybody turned around to look at him. [grumbling] I wanted us to get a dog, said Mike, and we got a fish. So I want a fish called Dog.', '[playful] Fish, said Frederick, and Dog, said Mike, again and again. The fish swam round and round its bowl. [calmly] Chloe did not say anything yet. She liked both of her friends, and she wanted a name that both of them liked.', '[thoughtful] So she said Mike\'s word quietly to herself, and then she said more words like it. [slowly] Dog, log, frog, she whispered. They rhyme, because they all sound the same at the end.', '[curious] The last one felt funny in her mouth, so she said it one more time, very slowly. [slowly] Fff-rrr, og. [gasps] Chloe sat up straight. She had heard fff at the very start, the same as the start of fish!', '[excited] Frog! said Chloe out loud. We can call the fish Frog! [eager] It starts like fish, so that is for Frederick. And it rhymes with dog, so that is for Mike.', '[thoughtful] Frederick tried it slowly, fff-rrr, og, and he nodded his head three times. It does start like fish, he said. [grumbling] Mike tried it too, and he found that frog and dog do rhyme. But a fish is not a frog! he said.', '[amused] And it is not a dog, said Chloe. [laughing] Mike thought about that for a while, and then he had to laugh. All right, he said. Frog.', '[warmly] So Miss Hazel asked who liked the name, and three small hands went up. Then she put her own hand up too. [cheerful] Good morning, Frog, said the children every day after that.', '[playful] Visitors to the class always looked around for something green. [giggles] The children pointed up at the orange fish, and nobody ever got tired of it. Frog swam round and round the bowl, as happy as ever, and did not seem to mind.', '[slowly, warmly] Words that rhyme sound the same at the end. Listen to the very start of a word too, because two words can start the same.'] },
-    'stories-pk3': { title: 'One curvy yellow line', about: 'a bedtime book about a monkey, one curvy yellow line on a list for the store, a long yellow squash, and a drawing that got a tail', art: 'CS1145', alt: 'A dad reading a book about a monkey to a small boy at bedtime', cast: ['Frederick'], words: ['At bedtime, Dad read Frederick a book about a monkey who ate bananas all day long. That is like me! said Frederick. I like bananas too! But the fruit bowl in the kitchen had no bananas in it, not even one.', 'In the morning, Dad wrote a list for the store, so that he would remember what to buy. Frederick wanted to put something on it too. You can draw it, said Dad. A drawing can tell an idea.', 'So Frederick took the yellow crayon, and he drew one curvy line at the bottom of the list. There, he said. Now you will not forget.', 'When Dad came home from the store, Frederick ran to look in the bag. Out came one long yellow squash. Dad held up the list and read it again. I saw a yellow thing with a curve, he said, so did I get it wrong?', 'Frederick nodded, and his lip wobbled a little, because he did not like squash. Then he looked at his curvy line for a long time. It could be a squash, or a moon, or even a smile. His picture did not tell enough!', 'I can make it better, he said. He opened the monkey book, and he looked closely at the picture. The bananas there grew in a bunch, all joined at the top. So Frederick drew more curvy lines, and he joined them at the top.', 'He looked again. Was that enough for Dad? Then he had his very best idea. Beside the bunch he drew a round head with two round ears, and under it a long, curly tail.', 'Dad looked at the new list, and he began to laugh. A monkey! he said. What does a monkey eat? It must be bananas! Frederick nodded. The monkey tells you, he said.', 'The picture shows, and words can tell, said Dad. Shall we put the word there too? He wrote it under the bunch, and Frederick put his finger on it. What does this say? he asked. It says bananas, said Dad.', 'The next day, the list went to the store in Mom\'s pocket. Mom had never seen it before. She came home with a big bunch of bananas. She came home with a question, too. Who drew this fine monkey, she asked, and does he want the first one?', 'A drawing can tell an idea. Look again and add what is missing, and your picture tells even more.'], more: [{ serial: 'CS1146', after: 2, alt: 'A small boy with a yellow crayon drawing one curvy line at the bottom of a list on the kitchen table' }, { serial: 'CS1147', after: 3, alt: 'A dad holding up a list beside one long yellow squash from a shopping bag, a small boy staring at it' }, { serial: 'CS1148', after: 5, alt: 'A small boy looking closely at a picture of a bunch of bananas in his monkey book, a yellow crayon in his hand' }, { serial: 'CS1149', after: 7, alt: 'A dad laughing at the new list, and a small boy beside him who nods' }, { serial: 'CS1150', after: 9, alt: 'A mom coming home with a big bunch of bananas in one hand and the list in the other' }], audio: ['[warmly] At bedtime, Dad read Frederick a book about a monkey who ate bananas all day long. [delighted] That is like me! said Frederick. I like bananas too! [sadly] But the fruit bowl in the kitchen had no bananas in it, not even one.', '[calmly] In the morning, Dad wrote a list for the store, so that he would remember what to buy. [eager] Frederick wanted to put something on it too. [warmly] You can draw it, said Dad. A drawing can tell an idea.', '[carefully] So Frederick took the yellow crayon, and he drew one curvy line at the bottom of the list. [proudly] There, he said. Now you will not forget.', '[cheerful] When Dad came home from the store, Frederick ran to look in the bag. [dismayed] Out came one long yellow squash. [puzzled] Dad held up the list and read it again. I saw a yellow thing with a curve, he said, so did I get it wrong?', '[in a small, sad voice] Frederick nodded, and his lip wobbled a little, because he did not like squash. [thoughtful] Then he looked at his curvy line for a long time. It could be a squash, or a moon, or even a smile. His picture did not tell enough!', '[determined] I can make it better, he said. He opened the monkey book, and he looked closely at the picture. [curious] The bananas there grew in a bunch, all joined at the top. So Frederick drew more curvy lines, and he joined them at the top.', '[thoughtful] He looked again. Was that enough for Dad? [excited] Then he had his very best idea. Beside the bunch he drew a round head with two round ears, and under it a long, curly tail.', '[laughing] Dad looked at the new list, and he began to laugh. A monkey! he said. What does a monkey eat? It must be bananas! [proudly] Frederick nodded. The monkey tells you, he said.', '[warmly] The picture shows, and words can tell, said Dad. Shall we put the word there too? He wrote it under the bunch, and Frederick put his finger on it. [curious] What does this say? he asked. It says bananas, said Dad.', '[cheerful] The next day, the list went to the store in Mom\'s pocket. Mom had never seen it before. [delighted] She came home with a big bunch of bananas. [amused] She came home with a question, too. Who drew this fine monkey, she asked, and does he want the first one?', '[slowly, warmly] A drawing can tell an idea. Look again and add what is missing, and your picture tells even more.'] },
-    'shapes-k': { title: 'One patch short', about: 'a quilt for a porch chair, patches sorted by color, one bare place with four square corners, and two yellow triangles from the bottom of the scrap basket', art: 'CS1151', alt: 'A woman in a red coat sewing at a table, and a girl and a boy on the floor with a heap of square cloth patches', cast: ['Chloe', 'Mike', 'Georgette'], words: ['Georgette was sewing a quilt for the chair on her porch. It was made of cloth patches, and every patch was a square. Chloe and Mike were her helpers, and their job was to lay the patches out on the floor.', 'First they sorted the patches by color. The red ones went here, the blue ones went there and the yellow ones went by the door. Then Chloe laid them out in rows, one square beside the next. Every full side had to touch.', 'At the very end, one place was still bare. It had four sides, all the same length, and four square corners. A square hole! said Chloe. And the square patches are all gone.', 'Mike dug down to the bottom of the scrap basket. All he found there were two yellow triangles. Each one had three sides and three corners, and one of its corners was a square corner.', 'Triangles will not do it, said Mike. He laid them in the hole anyway, with two of their short sides together. They made one big triangle. It stuck out over the patches beside it, and the top of the hole was still bare.', 'See? said Mike. Triangles only make more triangles. Chloe did not answer him. She was looking at the long, slanted side of each triangle. Those two sides were not touching anything at all.', 'She picked one triangle up and turned it around. Then she slid it back, so that the two long sides lay together. Nothing stuck out now. Four sides and four square corners, she said. It is a square!', 'Mike put his nose almost on the patch. They are the very same two triangles, he said. Turn a piece and join it another way, said Georgette, and the new shape can change. You found that before I could tell you, Chloe.', 'Georgette sewed the triangles in, and then she sewed all the way around the edge. If we sorted the patches by shape now, she asked, how many groups would there be? Two, said Chloe. A great big group of squares, and a tiny group of triangles.', 'The quilt went onto the porch chair before supper. Chloe liked to sit on the yellow square that was really two triangles. Mike said it was the best seat on the whole quilt. He also said that he had found the triangles, which was true.', 'Shapes can join to make a new shape. Turn a piece and join it another way, and the same two triangles can make a square.'], more: [{ serial: 'CS1152', after: 1, alt: 'A girl laying square patches out in rows on the floor, each one beside the next' }, { serial: 'CS1153', after: 2, alt: 'A girl pointing at one bare place with four square corners in the rows of patches' }, { serial: 'CS1154', after: 4, alt: 'Two yellow triangles laid as one big triangle that sticks out over the patches beside it, a boy with his arms folded' }, { serial: 'CS1155', after: 6, alt: 'A girl sliding one turned triangle back so that two long sides lay together and nothing stuck out' }, { serial: 'CS1156', after: 9, alt: 'A girl sitting on a quilt on a porch chair, a boy leaning on the arm of the chair beside her' }], audio: ['[calmly] Georgette was sewing a quilt for the chair on her porch. It was made of cloth patches, and every patch was a square. [cheerful] Chloe and Mike were her helpers, and their job was to lay the patches out on the floor.', '[calmly] First they sorted the patches by color. The red ones went here, the blue ones went there and the yellow ones went by the door. [thoughtful] Then Chloe laid them out in rows, one square beside the next. Every full side had to touch.', '[dismayed] At the very end, one place was still bare. [slowly] It had four sides, all the same length, and four square corners. [in a bright, quick voice] A square hole! said Chloe. And the square patches are all gone.', '[calmly] Mike dug down to the bottom of the scrap basket. All he found there were two yellow triangles. [slowly] Each one had three sides and three corners, and one of its corners was a square corner.', '[in a husky little voice] Triangles will not do it, said Mike. [calmly] He laid them in the hole anyway, with two of their short sides together. [amused] They made one big triangle. It stuck out over the patches beside it, and the top of the hole was still bare.', '[in a husky little voice] See? said Mike. Triangles only make more triangles. [thoughtful] Chloe did not answer him. She was looking at the long, slanted side of each triangle. Those two sides were not touching anything at all.', '[slowly] She picked one triangle up and turned it around. Then she slid it back, so that the two long sides lay together. [gasps] Nothing stuck out now. [in a bright, quick voice] Four sides and four square corners, she said. It is a square!', '[amazed] Mike put his nose almost on the patch. [in a husky little voice] They are the very same two triangles, he said. [in a warm, low voice] Turn a piece and join it another way, said Georgette, and the new shape can change. You found that before I could tell you, Chloe.', '[calmly] Georgette sewed the triangles in, and then she sewed all the way around the edge. [in a warm, low voice] If we sorted the patches by shape now, she asked, how many groups would there be? [in a bright, quick voice] Two, said Chloe. A great big group of squares, and a tiny group of triangles.', '[cheerful] The quilt went onto the porch chair before supper. Chloe liked to sit on the yellow square that was really two triangles. [in a husky little voice] Mike said it was the best seat on the whole quilt. He also said that he had found the triangles, which was true.', '[slowly, warmly] Shapes can join to make a new shape. Turn a piece and join it another way, and the same two triangles can make a square.'] },
-    'words-k': { title: 'How to turn a cat into a dog', about: 'a rainy afternoon with the letter tiles, a boy who said it could not be done, two tries that were not words, and the letter in the middle', art: 'CS1157', alt: 'Two boys at a low table with a heap of letter tiles in a study, rain on the round window and a woman in a red coat reading in her chair', cast: ['Frederick', 'Mike', 'Georgette'], words: ['It rained all afternoon, so Frederick and Mike played with the letter tiles in Georgette\'s study. Frederick had spelled cat, and Mike had spelled dog. Mine is better, said Mike, because a dog can fetch.', 'Frederick looked at the two words for a long while, first at one and then at the other. I can turn my cat into a dog, he said. You cannot, said Mike, and nobody else can do it either.', 'Georgette looked up from her book. Then here is a rule for you, she said. Change one letter at a time, and every step on the way must be a real word.', 'Frederick began at the front. He took away the c and put down a d, and he sounded out what he had made. It said dat. That is not a word, said Mike happily.', 'So Frederick put the c back, and he tried the other end. He took away the t and put down a g. This time the tiles said cag. Not a word either, said Mike, and after two tries it is still a cat.', 'Frederick rested his chin on the table. The front would not change, and the end would not change. That left one letter, the a in the middle. It was a vowel, and he knew what a vowel can do. Change the vowel, and you change the word!', 'He looked over at dog, and its middle letter was o. So he took the a out of cat and put an o in its place. He kept the c and the t, and he said only the new sound. Cot!', 'Mike opened his mouth to say that it was not a word, and then he shut it again. A cot is a little bed, he said slowly. I sleep on one at my grandpa\'s house.', 'After that, the front let go. The c went out and a d went in, and the cot turned into a dot. Then the end let go too. The t went out, a g went in, and there it sat on the table. Dog!', 'Cat, cot, dot, dog, read Georgette. Three changes, and each letter changed one time. The front door was shut, Frederick, so you went in by the middle.', 'Mike looked at the tiles for a long time. Then he pulled them all over to his side of the table. Do not talk to me, he said. I am turning a pig into a pen. He did it before supper, in two changes, and he would not tell anybody the word in the middle.', 'Change one letter, and a word turns into a new word. The letter can be at the front, in the middle or at the end.'], more: [{ serial: 'CS1158', after: 2, alt: 'A woman in a red coat who looked up from her book, one finger raised, and two boys turning to listen' }, { serial: 'CS1159', after: 5, alt: 'A boy who rested his chin on the table and stares at three tiles, another boy grinning beside him' }, { serial: 'CS1160', after: 7, alt: 'A boy with his mouth open and one finger up, who shut it again before he said a word' }, { serial: 'CS1161', after: 8, alt: 'A boy with both arms in the air at the table, and a woman in a red coat clapping' }, { serial: 'CS1162', after: 10, alt: 'A boy bent over the tiles with one arm curled around them, another boy trying to peek' }], audio: ['[rain falling on a window] It rained all afternoon, so Frederick and Mike played with the letter tiles in Georgette\'s study. [calmly] Frederick had spelled cat, and Mike had spelled dog. [in a husky little voice] Mine is better, said Mike, because a dog can fetch.', '[in a soft, careful voice] Frederick looked at the two words for a long while, first at one and then at the other. I can turn my cat into a dog, he said. [in a husky little voice] You cannot, said Mike, and nobody else can do it either.', '[in a warm, low voice] Georgette looked up from her book. Then here is a rule for you, she said. Change one letter at a time, and every step on the way must be a real word.', '[calmly] Frederick began at the front. He took away the c and put down a d, and he sounded out what he had made. [puzzled] It said dat. [in a husky little voice] That is not a word, said Mike happily.', '[calmly] So Frederick put the c back, and he tried the other end. He took away the t and put down a g. [slowly] This time the tiles said cag. [in a husky little voice] Not a word either, said Mike, and after two tries it is still a cat.', '[thoughtful] Frederick rested his chin on the table. The front would not change, and the end would not change. [slowly] That left one letter, the a in the middle. It was a vowel, and he knew what a vowel can do. Change the vowel, and you change the word!', '[carefully] He looked over at dog, and its middle letter was o. So he took the a out of cat and put an o in its place. [in a soft, careful voice] He kept the c and the t, and he said only the new sound. Cot!', '[amused] Mike opened his mouth to say that it was not a word, and then he shut it again. [in a husky little voice] A cot is a little bed, he said slowly. I sleep on one at my grandpa\'s house.', '[quickly] After that, the front let go. The c went out and a d went in, and the cot turned into a dot. [excited] Then the end let go too. The t went out, a g went in, and there it sat on the table. Dog!', '[in a warm, low voice] Cat, cot, dot, dog, read Georgette. Three changes, and each letter changed one time. The front door was shut, Frederick, so you went in by the middle.', '[calmly] Mike looked at the tiles for a long time. Then he pulled them all over to his side of the table. [in a husky little voice] Do not talk to me, he said. I am turning a pig into a pen. [amused] He did it before supper, in two changes, and he would not tell anybody the word in the middle.', '[slowly, warmly] Change one letter, and a word turns into a new word. The letter can be at the front, in the middle or at the end.'] },
+    'counting-pk3': { title: 'The box that would not move', about: 'three boxes on a porch, a big one that looked like the best one, a little one that would not move, and a boy who was sure he was strong', art: 'CS1109', alt: 'A woman in a red coat and a small boy on a porch beside three closed boxes, a big one, a middle-size one and a little one', cast: ['Frederick', 'Georgette'], words: ['Georgette had three boxes on her porch, a big one, a middle-size one and a little one. They all go inside, she said. Will you help me, Frederick? Frederick nodded so hard that his hair flopped.', 'He wanted the big box first, because the big box was the best one. He put both arms around it and got ready for a very hard lift. Up it came, as light as a feather! Frederick was so surprised that he laughed out loud.', 'He peeked inside, and the big box was full of pillows, right to the top. I am so strong, he told Georgette. He carried it in, and he carried the middle-size box in after it.', 'Then he came back for the little box. It would be no work at all for a boy so strong. He pulled and he pushed, and he grunted like a bear. The little box did not move, not even a bit.', 'Frederick sat down beside it and looked. It was so little, and the pillow box had been so big! How can a little thing be this heavy? he asked.', 'A big thing is not always heavy, said Georgette. And a grown-up helps lift anything heavy, so shall I carry this one? No, thank you, said Frederick, because he was not done looking.', 'He opened the flaps, and the little box was full of fat books, packed right to the top. He took one book out and gave the box a push. This time it slid a tiny bit. One fewer book, and the box was not as heavy!', 'So he took out one more, and then one more, until no books were left inside. Five books stood on the porch, one, two, three, four, five. The box was empty now, and Frederick picked it up with one hand.', 'He carried the books in by himself, with Georgette holding the door. First he took two, then he took two more, and then he took the last one. On the shelf he put them all back together and counted, one, two, three, four, five.', 'Last of all he carried in the empty box, upside down on his head like a hat. The box was never heavy, he said from under it. The books were! Georgette laughed, and she let him choose a book to read. He chose the littlest one, just to see what was in it.', 'A big thing is not always heavy, and a little thing is not always light. Lift to find out, and count to know how many.'], more: [{ serial: 'CS1110', after: 1, alt: 'A small boy lifting a big box high with both arms, his mouth open in surprise' }, { serial: 'CS1111', after: 3, alt: 'A small boy pushing with both hands at a little box that does not move' }, { serial: 'CS1112', after: 6, alt: 'A small boy giving a little open box a push, one fat book on the porch beside him' }, { serial: 'CS1113', after: 8, alt: 'A small boy carrying two books in through a door that a woman in a red coat holds open' }, { serial: 'CS1114', after: 9, alt: 'A small boy with an empty box upside down on his head like a hat, a woman in a red coat laughing beside a shelf of books' }], audio: ['[cheerful] Georgette had three boxes on her porch, a big one, a middle-size one and a little one. [warmly] They all go inside, she said. Will you help me, Frederick? [eager] Frederick nodded so hard that his hair flopped.', '[confident] He wanted the big box first, because the big box was the best one. He put both arms around it and got ready for a very hard lift. [surprised] Up it came, as light as a feather! [giggles] Frederick was so surprised that he laughed out loud.', '[curious] He peeked inside, and the big box was full of pillows, right to the top. [proudly] I am so strong, he told Georgette. He carried it in, and he carried the middle-size box in after it.', '[playful] Then he came back for the little box. It would be no work at all for a boy so strong. [straining] He pulled and he pushed, and he grunted like a bear. [puzzled] The little box did not move, not even a bit.', '[thoughtful] Frederick sat down beside it and looked. It was so little, and the pillow box had been so big! [in a small voice] How can a little thing be this heavy? he asked.', '[warmly] A big thing is not always heavy, said Georgette. And a grown-up helps lift anything heavy, so shall I carry this one? [firmly] No, thank you, said Frederick, because he was not done looking.', '[curious] He opened the flaps, and the little box was full of fat books, packed right to the top. [slowly] He took one book out and gave the box a push. This time it slid a tiny bit. [excited] One fewer book, and the box was not as heavy!', '[determined] So he took out one more, and then one more, until no books were left inside. [slowly, counting] Five books stood on the porch, one, two, three, four, five. [delighted] The box was empty now, and Frederick picked it up with one hand.', '[proudly] He carried the books in by himself, with Georgette holding the door. First he took two, then he took two more, and then he took the last one. [slowly, counting] On the shelf he put them all back together and counted, one, two, three, four, five.', '[amused] Last of all he carried in the empty box, upside down on his head like a hat. [laughing] The box was never heavy, he said from under it. The books were! [warmly] Georgette laughed, and she let him choose a book to read. He chose the littlest one, just to see what was in it.', '[slowly, warmly] A big thing is not always heavy, and a little thing is not always light. Lift to find out, and count to know how many.'] },
+    'feelings-pk3': { title: 'The big hello', about: 'a game on the rug, a hello that was much too big, a slow breath, a sock that was too small, and a soft scarf from a cubby', art: 'CS1115', alt: 'A small boy in his coat at a classroom door, watching a girl and a boy who kneel by a big box on a rug', cast: ['Mike', 'Chloe', 'Frederick'], words: ['On the rug at school, Chloe and Frederick were busy with a big box. Mike watched them from the door with his coat still on. He wanted to play too.', 'So he ran across the room, and he used his biggest voice. Hello! I am playing! he shouted, and he dropped his ball onto the rug. Bonk went the ball, right into the side of the box.', 'Chloe\'s eyebrows squeezed down, and Frederick put one finger to his lips. Shh! said Chloe. Not now, Mike! Frederick bent down and looked into the box.', 'Mike\'s face felt hot, and his hands made tight fists. I feel mad, he told Miss Hazel, who had seen it all. She sat down beside him, and they took a slow breath together. They breathed in as if they smelled a flower, and out as if they blew a candle.', 'That helped a little. You can try again, said Miss Hazel. First watch the game, and see how your friends play it. So Mike did not run this time. He stood still at the edge of the rug, and he watched.', 'Chloe was walking on her tiptoes, and Frederick was talking in a whisper. The big box lay on its side, like a little room. In the room lay a teddy bear, with a sock on top of him for a blanket. Oh, whispered Mike. The bear is sleeping!', 'So that was why his big voice did not fit! A whisper is for a sleeping baby, and it is for a sleeping bear too. Mike looked at the sock. It was much too small for a blanket, and the bear\'s feet stuck out.', 'He tiptoed to his cubby, and he tiptoed back with his own soft scarf. Can I play too, please? he whispered. I have a much better blanket for the bear, and it is soft.', 'Yes! whispered Chloe, and her whole face smiled. Mike tucked the scarf around the bear, feet and all. Thank you, whispered Frederick, and he moved over to make room for Mike.', 'They played the sleeping game until it was time to go outside, and nobody woke the bear. Out by the slide, Miss Hazel stood close by. Mike held the bear up high, and he used his biggest voice once more. Wake up, bear! he shouted. This time, everybody cheered.', 'First watch the game, and then ask, can I play too? A whisper fits a quiet game, and a big voice fits the playground.'], more: [{ serial: 'CS1116', after: 1, alt: 'A small boy shouting hello with both arms up while his ball bumps into the side of a big box' }, { serial: 'CS1117', after: 3, alt: 'A teacher sitting beside a small boy with tight fists, the two of them taking a slow breath together' }, { serial: 'CS1118', after: 5, alt: 'A teddy bear asleep in a big box with a sock for a blanket, a girl on her tiptoes beside it and a boy with a finger to his lips' }, { serial: 'CS1119', after: 7, alt: 'A small boy on his tiptoes holding out a soft scarf and whispering to a girl by a big box' }, { serial: 'CS1120', after: 9, alt: 'A small boy by a slide holding a teddy bear up high and shouting, two friends cheering beside him and their teacher close by' }], audio: ['[cheerful] On the rug at school, Chloe and Frederick were busy with a big box. [longing] Mike watched them from the door with his coat still on. He wanted to play too.', '[excited] So he ran across the room, and he used his biggest voice. [shouting] Hello! I am playing! he shouted, and he dropped his ball onto the rug. [a ball bumping] Bonk went the ball, right into the side of the box.', '[dismayed] Chloe\'s eyebrows squeezed down, and Frederick put one finger to his lips. [whispering sharply] Shh! said Chloe. Not now, Mike! [calmly] Frederick bent down and looked into the box.', '[hurt] Mike\'s face felt hot, and his hands made tight fists. [in a small, cross voice] I feel mad, he told Miss Hazel, who had seen it all. [gently] She sat down beside him, and they took a slow breath together. They breathed in as if they smelled a flower, and out as if they blew a candle.', '[softly] That helped a little. You can try again, said Miss Hazel. First watch the game, and see how your friends play it. [thoughtful] So Mike did not run this time. He stood still at the edge of the rug, and he watched.', '[curious] Chloe was walking on her tiptoes, and Frederick was talking in a whisper. [slowly] The big box lay on its side, like a little room. In the room lay a teddy bear, with a sock on top of him for a blanket. [whispering, amazed] Oh, whispered Mike. The bear is sleeping!', '[hushed] So that was why his big voice did not fit! A whisper is for a sleeping baby, and it is for a sleeping bear too. [thoughtful] Mike looked at the sock. It was much too small for a blanket, and the bear\'s feet stuck out.', '[quietly, eager] He tiptoed to his cubby, and he tiptoed back with his own soft scarf. [whispering] Can I play too, please? he whispered. I have a much better blanket for the bear, and it is soft.', '[whispering happily] Yes! whispered Chloe, and her whole face smiled. [softly] Mike tucked the scarf around the bear, feet and all. Thank you, whispered Frederick, and he moved over to make room for Mike.', '[playful] They played the sleeping game until it was time to go outside, and nobody woke the bear. [cheerful] Out by the slide, Miss Hazel stood close by. Mike held the bear up high, and he used his biggest voice once more. [shouting happily] Wake up, bear! he shouted. [laughing] This time, everybody cheered.', '[slowly, warmly] First watch the game, and then ask, can I play too? A whisper fits a quiet game, and a big voice fits the playground.'] },
+    'science-pk3': { title: 'Who is pushing the swing?', about: 'a little swing that moved with nobody on it, a bird much too small to push, a long quiet wait on the back step, and hair that tickled a nose', art: 'CS1121', alt: 'A small girl at a kitchen window looking out at a little swing that is moving under an old tree with nobody on it', cast: ['Chloe', 'Georgette'], words: ['A little swing hung from the old tree in Georgette\'s yard. One morning Chloe looked out of the kitchen window, and the swing was moving. Back and forth it went, back and forth, and nobody at all was on it.', 'Who is pushing the swing? asked Chloe. That is a fine question, said Georgette. Things move when something pushes or pulls them. Shall we put our boots on and go out into the yard to see?', 'Out they went, across the wet grass. Chloe looked behind the old tree, and nobody was hiding there. She looked up into the branches and saw one brown bird. It was much too little to push a swing.', 'We stay back from a moving swing, said Georgette, so they sat down on the back step to wait. Little by little, the swing went slower. Then it hung still, as still as a sleeping cat.', 'Now I will try something, said Chloe. Holding Georgette\'s hand, she walked up, gave the seat one small push and stepped back again. Away it went, and back it came. A push made it go, she said. But I was in the kitchen before, so who pushed it then?', 'They went back to the step to look some more. The swing went slower and slower, and it stopped. Georgette drank her tea, and Chloe watched the swing for a long, long time. Nothing happened at all.', 'Then her hair tickled her nose. The leaves on the old tree began to shake, and one yellow leaf skipped across the grass. And the swing began to move!', 'Chloe jumped up from the step so fast that Georgette jumped too. It is the wind! she cried. I cannot see it, but it blew my hair, and it blew the leaves. The wind pushed the swing!', 'Georgette clapped her hands. You wondered, you tried it, and you looked, she said. That is how we find things out. Chloe tipped her head back. High over the yard, a white cloud was sliding along. Is the wind pushing that too? she asked. It is, said Georgette, all the way across the sky.', 'When the swing hung still again, Chloe climbed on and held tight with both hands. Now it needs a push, she said, and I do not want to wait for the wind. So Georgette gave her a gentle push, and Chloe\'s feet flew up toward the cloud.', 'Things move when something pushes or pulls them. When you want to know what did it, ask a question, try it, and look.'], more: [{ serial: 'CS1122', after: 2, alt: 'A small girl looking up into the branches of an old tree at one little brown bird, a woman in a red coat beside her' }, { serial: 'CS1123', after: 4, alt: 'A small girl holding the hand of a woman in a red coat and giving the seat of a little swing one small push' }, { serial: 'CS1124', after: 6, alt: 'A small girl on a back step with her hair blown across her nose, leaves shaking on the old tree and one yellow leaf skipping over the grass' }, { serial: 'CS1125', after: 8, alt: 'A small girl with her head tipped back, pointing up at one white cloud high over the yard, a woman in a red coat beside her' }, { serial: 'CS1126', after: 9, alt: 'A small girl on a little swing holding tight with both hands, a woman in a red coat giving her a gentle push from behind' }], audio: ['[calmly] A little swing hung from the old tree in Georgette\'s yard. [surprised] One morning Chloe looked out of the kitchen window, and the swing was moving. Back and forth it went, back and forth, and nobody at all was on it.', '[curious] Who is pushing the swing? asked Chloe. [warmly] That is a fine question, said Georgette. Things move when something pushes or pulls them. Shall we put our boots on and go out into the yard to see?', '[eager] Out they went, across the wet grass. Chloe looked behind the old tree, and nobody was hiding there. [thoughtful] She looked up into the branches and saw one brown bird. It was much too little to push a swing.', '[calmly] We stay back from a moving swing, said Georgette, so they sat down on the back step to wait. [slowly] Little by little, the swing went slower. Then it hung still, as still as a sleeping cat.', '[determined] Now I will try something, said Chloe. Holding Georgette\'s hand, she walked up, gave the seat one small push and stepped back again. [cheerful] Away it went, and back it came. [thoughtful] A push made it go, she said. But I was in the kitchen before, so who pushed it then?', '[calmly] They went back to the step to look some more. The swing went slower and slower, and it stopped. [hushed] Georgette drank her tea, and Chloe watched the swing for a long, long time. Nothing happened at all.', '[wind blowing softly] Then her hair tickled her nose. The leaves on the old tree began to shake, and one yellow leaf skipped across the grass. [excited] And the swing began to move!', '[delighted] Chloe jumped up from the step so fast that Georgette jumped too. It is the wind! she cried. I cannot see it, but it blew my hair, and it blew the leaves. The wind pushed the swing!', '[warmly] Georgette clapped her hands. You wondered, you tried it, and you looked, she said. That is how we find things out. [curious] Chloe tipped her head back. High over the yard, a white cloud was sliding along. [thoughtful] Is the wind pushing that too? she asked. It is, said Georgette, all the way across the sky.', '[playful] When the swing hung still again, Chloe climbed on and held tight with both hands. [cheerful] Now it needs a push, she said, and I do not want to wait for the wind. [laughing] So Georgette gave her a gentle push, and Chloe\'s feet flew up toward the cloud.', '[slowly, warmly] Things move when something pushes or pulls them. When you want to know what did it, ask a question, try it, and look.'] },
+    'my-world-pk3': { title: 'A picture for the baker', about: 'a loaf of bread every Saturday, a picture carried in two hands, a tall man behind the counter, and a woman in a green cap who knew Mike\'s name', art: 'CS1127', alt: 'A small boy and his grandpa walking hand in hand along a street toward a bakery', cast: ['Mike', 'Chloe'], words: ['Every Saturday, Mike and his grandpa walked to the bakery for a loaf of bread. They did it again and again, so it was their tradition. The baker had curly gray hair, a white apron and the biggest laugh on the street.', 'This Saturday, Mike had something for her. He had made her a picture of a loaf of bread, brown and round. He carried it all the way there in two hands.', 'But a tall man stood behind the counter today. The baker is not working this morning, he said kindly. Mike\'s picture drooped in his hands.', 'They were still customers, so they did what customers do. First Mike chose a round loaf, and next Grandpa paid for it. Last, the tall man put it in a bag for them to take home.', 'On the way home, they stopped at the playground. Chloe was there with her mom, and she waved from the top of the slide. She waited until the bottom was clear, and then down she came, feet first.', 'Hello, Mike! called somebody from the bench. It was a woman in a green cap and a yellow raincoat. A little white dog sat on a leash beside her. Mike did not know anybody in a green cap, and he stepped closer to Grandpa.', 'Then the woman laughed, and it was the biggest laugh on the street. Mike looked again, slowly this time. He looked at her face, and he looked at the curly gray hair under the cap.', 'You are the baker! he shouted. You have new clothes on, but you are still you! I am, she said. Even a baker takes a morning off to walk her dog.', 'So Mike gave her the picture. It was a little bent from the long walk. She held it up high, and she said it looked good enough to eat, crust and all.', 'Grandpa took off his blue coat and held it behind his back. Do you know me now? he asked. Mike laughed at him. You are Grandpa, he said. I know your face, and I know your mustache too!', 'The next Saturday, the baker was back in her white apron. On the wall behind her hung the picture of the bread. Every Saturday after that, Mike looked for it before he looked at anything else.', 'We know people by their faces, whatever they wear. New clothes do not change who someone is.'], more: [{ serial: 'CS1128', after: 1, alt: 'A small boy carrying a picture of a round brown loaf of bread in two hands' }, { serial: 'CS1129', after: 2, alt: 'A tall man behind a bakery counter, and a small boy in front of it whose picture droops in his hands' }, { serial: 'CS1130', after: 4, alt: 'A small girl sitting at the top of a slide and waving, her mom standing at the bottom' }, { serial: 'CS1131', after: 5, alt: 'A woman in a green cap and a yellow raincoat on a bench with a little white dog, and a small boy stepping closer to his grandpa' }, { serial: 'CS1132', after: 8, alt: 'A woman in a green cap holding a picture of a loaf of bread up high, a small boy beaming up at her' }], audio: ['[warmly] Every Saturday, Mike and his grandpa walked to the bakery for a loaf of bread. They did it again and again, so it was their tradition. [cheerful] The baker had curly gray hair, a white apron and the biggest laugh on the street.', '[proudly] This Saturday, Mike had something for her. He had made her a picture of a loaf of bread, brown and round. He carried it all the way there in two hands.', '[surprised] But a tall man stood behind the counter today. [calmly] The baker is not working this morning, he said kindly. [sadly] Mike\'s picture drooped in his hands.', '[gently] They were still customers, so they did what customers do. First Mike chose a round loaf, and next Grandpa paid for it. Last, the tall man put it in a bag for them to take home.', '[cheerful] On the way home, they stopped at the playground. Chloe was there with her mom, and she waved from the top of the slide. [calmly] She waited until the bottom was clear, and then down she came, feet first.', '[brightly] Hello, Mike! called somebody from the bench. [puzzled] It was a woman in a green cap and a yellow raincoat. A little white dog sat on a leash beside her. Mike did not know anybody in a green cap, and he stepped closer to Grandpa.', '[a big, jolly laugh] Then the woman laughed, and it was the biggest laugh on the street. [thoughtful] Mike looked again, slowly this time. He looked at her face, and he looked at the curly gray hair under the cap.', '[amazed] You are the baker! he shouted. You have new clothes on, but you are still you! [laughing] I am, she said. Even a baker takes a morning off to walk her dog.', '[proudly] So Mike gave her the picture. It was a little bent from the long walk. [delighted] She held it up high, and she said it looked good enough to eat, crust and all.', '[playful] Grandpa took off his blue coat and held it behind his back. Do you know me now? he asked. [giggles] Mike laughed at him. You are Grandpa, he said. I know your face, and I know your mustache too!', '[warmly] The next Saturday, the baker was back in her white apron. On the wall behind her hung the picture of the bread. [cheerful] Every Saturday after that, Mike looked for it before he looked at anything else.', '[slowly, warmly] We know people by their faces, whatever they wear. New clothes do not change who someone is.'] },
+    'arts-pk3': { title: 'Nothing to shake', about: 'a music basket that came around empty, a shoe that made no sound, a box of crayons that did, and a hand held up', art: 'CS1133', alt: 'A teacher holding a basket out to a small boy on a rug, and the basket is empty', cast: ['Frederick', 'Chloe', 'Mike'], words: ['It was music time, and Miss Hazel carried the basket around the rug. Chloe took the shaker, Mike took the drum, and a girl in a yellow dress took the bell. Then the basket came to Frederick, and it was empty.', 'Each thing made its own sound. Shh-shh went the shaker, boom went the drum, and ting went the bell. Frederick had nothing to shake, nothing to tap and nothing to ring.', 'So he looked for something. He pulled off one shoe and shook it, and it made no sound at all. He shook the class teddy as hard as he could, and the teddy only flopped its ears.', 'He shook the box of crayons, and that did rattle! But crayons are for drawing, said Miss Hazel, and she set the box back on its shelf. Frederick sat down with his chin in his hands.', 'Miss Hazel began to play her little guitar. Listen first, she said, and then move. The music was slow, so the children swayed slowly, like tall grass. Then the music went fast, and all their feet went fast too.', 'Soon Miss Hazel held one hand up, the way she always did when it was time to stop. Everybody stopped and held still, and the room got quiet. It was so quiet that Frederick heard one tiny sound. Hmm, hmm, hmm. Somebody was still humming the song!', 'He looked at Chloe, and her mouth was shut. He looked at Mike, and Mike was as still as a stone. Then Frederick put two fingers on his own throat, and he felt it buzz. The hum was coming from him!', 'I have one! he cried. I have a thing to play, and it is inside me! La, la, la! sang Frederick, as loud as the drum. He did not need a shaker or a bell for that.', 'A singer makes music with a voice, said Miss Hazel, and you had yours the whole time. She played the song again. This time the shaker, the drum, the bell and Frederick all made music together.', 'When her hand went up, Frederick stopped with the others, right on time. At going-home time, his dad asked what he had played. Frederick opened his mouth wide and pointed inside. This, he said. And I do not have to put it back in the basket.', 'Music can come from a thing we play, or from our own voice. Listen first, and stop when the hand goes up.'], more: [{ serial: 'CS1134', after: 2, alt: 'A small boy shaking one shoe beside his ear, one sock showing on his foot' }, { serial: 'CS1135', after: 3, alt: 'A small boy sitting with his chin in his hands, a box of crayons back on its shelf behind him' }, { serial: 'CS1136', after: 5, alt: 'A teacher with one hand held up, children holding still all around her, and a small boy with his head tipped to listen' }, { serial: 'CS1137', after: 7, alt: 'A small boy singing loud with his arms out wide and his mouth wide open' }, { serial: 'CS1138', after: 9, alt: 'A small boy with his mouth open wide, pointing inside it, while his dad bends down to look' }], audio: ['[cheerful] It was music time, and Miss Hazel carried the basket around the rug. [calmly] Chloe took the shaker, Mike took the drum, and a girl in a yellow dress took the bell. [dismayed] Then the basket came to Frederick, and it was empty.', '[brightly] Each thing made its own sound. [a shaker rattling] Shh-shh went the shaker, boom went the drum, and ting went the bell. [sadly] Frederick had nothing to shake, nothing to tap and nothing to ring.', '[determined] So he looked for something. He pulled off one shoe and shook it, and it made no sound at all. [amused] He shook the class teddy as hard as he could, and the teddy only flopped its ears.', '[hopeful] He shook the box of crayons, and that did rattle! [gently] But crayons are for drawing, said Miss Hazel, and she set the box back on its shelf. [in a small, sad voice] Frederick sat down with his chin in his hands.', '[warmly] Miss Hazel began to play her little guitar. Listen first, she said, and then move. [calmly] The music was slow, so the children swayed slowly, like tall grass. Then the music went fast, and all their feet went fast too.', '[hushed] Soon Miss Hazel held one hand up, the way she always did when it was time to stop. Everybody stopped and held still, and the room got quiet. [curious] It was so quiet that Frederick heard one tiny sound. Hmm, hmm, hmm. Somebody was still humming the song!', '[puzzled] He looked at Chloe, and her mouth was shut. He looked at Mike, and Mike was as still as a stone. [amazed] Then Frederick put two fingers on his own throat, and he felt it buzz. The hum was coming from him!', '[excited] I have one! he cried. I have a thing to play, and it is inside me! [singing] La, la, la! sang Frederick, as loud as the drum. He did not need a shaker or a bell for that.', '[warmly] A singer makes music with a voice, said Miss Hazel, and you had yours the whole time. [cheerful] She played the song again. This time the shaker, the drum, the bell and Frederick all made music together.', '[calmly] When her hand went up, Frederick stopped with the others, right on time. [playful] At going-home time, his dad asked what he had played. [proudly] Frederick opened his mouth wide and pointed inside. This, he said. [giggles] And I do not have to put it back in the basket.', '[slowly, warmly] Music can come from a thing we play, or from our own voice. Listen first, and stop when the hand goes up.'] },
+    'sounds-pk3': { title: 'What shall we call the fish?', about: 'a new orange fish on the shelf by the window, one friend who said Fish, one friend who said Dog, and a girl who liked both of her friends', art: 'CS1139', alt: 'A teacher beside a big glass tank with one orange fish on a shelf by the window, three small children looking up at it', cast: ['Chloe', 'Mike', 'Frederick'], words: ['A new fish came to school, in a big glass tank on the shelf by the window. It was orange, with a tail like a little fan. This fish needs a name, said Miss Hazel, and I wonder what you will choose.', 'Fish! said Frederick at once. A fish should be called Fish, because that is what it is. That is a true name, said Miss Hazel. Fish starts with fff, and so does fan.', 'Dog! said Mike. Everybody turned around to look at him. I wanted us to get a dog, said Mike, and we got a fish. So I want a fish called Dog.', 'Fish, said Frederick, and Dog, said Mike, again and again. The fish swam round and round its tank. Chloe did not say anything yet. She liked both of her friends, and she wanted a name that both of them liked.', 'So she said Mike\'s word quietly to herself, and then she said more words like it. Dog, log, frog, she whispered. They rhyme, because they all sound the same at the end.', 'The last one felt funny in her mouth, so she said it one more time, very slowly. Fff-rrr, og. Chloe sat up straight. She had heard fff at the very start, the same as the start of fish!', 'Frog! said Chloe out loud. We can call the fish Frog! It starts like fish, so that is for Frederick. And it rhymes with dog, so that is for Mike.', 'Frederick tried it slowly, fff-rrr, og, and he nodded his head three times. It does start like fish, he said. Mike tried it too, and he found that frog and dog do rhyme. But a fish is not a frog! he said.', 'And it is not a dog, said Chloe. Mike thought about that for a while, and then he had to laugh. All right, he said. Frog.', 'So Miss Hazel asked who liked the name, and three small hands went up. Then she put her own hand up too. Good morning, Frog, said the children every day after that.', 'Visitors to the class always looked around for something green. The children pointed up at the orange fish, and nobody ever got tired of it. Frog swam round and round the tank, as happy as ever, and did not seem to mind.', 'Words that rhyme sound the same at the end. Listen to the very start of a word too, because two words can start the same.'], more: [{ serial: 'CS1140', after: 2, alt: 'A small boy with his arms folded, and everybody turned around to look at him' }, { serial: 'CS1141', after: 3, alt: 'Two small boys leaning toward each other, and a small girl between them who does not say anything' }, { serial: 'CS1142', after: 5, alt: 'A small girl who sat up straight, one finger in the air and her eyes wide' }, { serial: 'CS1143', after: 9, alt: 'Three small hands up in the air, and a teacher who put her own hand up too, under a tank with an orange fish' }, { serial: 'CS1144', after: 10, alt: 'A visitor looking around the floor of a classroom while three children point up at an orange fish' }], audio: ['[cheerful] A new fish came to school, in a big glass tank on the shelf by the window. It was orange, with a tail like a little fan. [warmly] This fish needs a name, said Miss Hazel, and I wonder what you will choose.', '[confident] Fish! said Frederick at once. A fish should be called Fish, because that is what it is. [thoughtful] That is a true name, said Miss Hazel. Fish starts with fff, and so does fan.', '[loudly] Dog! said Mike. [surprised] Everybody turned around to look at him. [grumbling] I wanted us to get a dog, said Mike, and we got a fish. So I want a fish called Dog.', '[playful] Fish, said Frederick, and Dog, said Mike, again and again. The fish swam round and round its tank. [calmly] Chloe did not say anything yet. She liked both of her friends, and she wanted a name that both of them liked.', '[thoughtful] So she said Mike\'s word quietly to herself, and then she said more words like it. [slowly] Dog, log, frog, she whispered. They rhyme, because they all sound the same at the end.', '[curious] The last one felt funny in her mouth, so she said it one more time, very slowly. [slowly] Fff-rrr, og. [gasps] Chloe sat up straight. She had heard fff at the very start, the same as the start of fish!', '[excited] Frog! said Chloe out loud. We can call the fish Frog! [eager] It starts like fish, so that is for Frederick. And it rhymes with dog, so that is for Mike.', '[thoughtful] Frederick tried it slowly, fff-rrr, og, and he nodded his head three times. It does start like fish, he said. [grumbling] Mike tried it too, and he found that frog and dog do rhyme. But a fish is not a frog! he said.', '[amused] And it is not a dog, said Chloe. [laughing] Mike thought about that for a while, and then he had to laugh. All right, he said. Frog.', '[warmly] So Miss Hazel asked who liked the name, and three small hands went up. Then she put her own hand up too. [cheerful] Good morning, Frog, said the children every day after that.', '[playful] Visitors to the class always looked around for something green. [giggles] The children pointed up at the orange fish, and nobody ever got tired of it. Frog swam round and round the tank, as happy as ever, and did not seem to mind.', '[slowly, warmly] Words that rhyme sound the same at the end. Listen to the very start of a word too, because two words can start the same.'] },
+    'stories-pk3': { title: 'One curvy yellow line', about: 'a bedtime book about a monkey, a fruit bowl with nothing in it, one curvy yellow line on a list for the store, and a drawing that was not done yet', art: 'CS1145', alt: 'A dad reading a book about a monkey to a small boy at bedtime', cast: ['Frederick'], words: ['At bedtime, Dad read Frederick a book about a monkey who ate bananas all day long. That is like me! said Frederick. I like bananas too! But the fruit bowl in the kitchen had no bananas in it, not even one.', 'In the morning, Dad wrote a list for the store, so that he would remember what to buy. Frederick wanted to put something on it too. You can draw it, said Dad. A drawing can tell an idea.', 'So Frederick took the yellow crayon, and he drew one curvy line at the bottom of the list. There, he said. Now you will not forget.', 'When Dad came home from the store, Frederick ran to look in the bag. Out came one long yellow squash with a curvy neck. Dad held up the list and read it again. I saw a yellow thing with a curve, he said, so did I get it wrong?', 'Frederick nodded, and his lip wobbled a little, because he did not like squash. Then he looked at his curvy line for a long time. It could be a squash, or a moon, or even a smile. His picture did not tell enough!', 'I can make it better, he said. He opened the monkey book, and he looked closely at the picture. The bananas there grew in a bunch, all joined at the top. So Frederick drew more curvy lines, and he joined them at the top.', 'He looked again. Was that enough for Dad? Then he had his very best idea. Beside the bunch he drew a round head with two round ears, and under it a long, curly tail.', 'Dad looked at the new list, and he began to laugh. A monkey! he said. And what does a monkey eat all day long? It must be bananas! Frederick nodded, because that was just what the monkey was for.', 'The picture shows, and words can tell, said Dad. Shall we put the word there too? He wrote it under the bunch, and Frederick put his finger on it. What does this say? he asked. It says bananas, said Dad.', 'The next day, the list went to the store in Mom\'s pocket. Mom had never seen it before. She came home with a big bunch of bananas. She came home with a question, too. Who drew this fine monkey, she asked, and does he want the first one?', 'A drawing can tell an idea. Look again and add what is missing, and your picture tells even more.'], more: [{ serial: 'CS1146', after: 2, alt: 'A small boy with a yellow crayon drawing one curvy line at the bottom of a list on the kitchen table' }, { serial: 'CS1147', after: 3, alt: 'A dad holding up a list beside one long yellow squash from a shopping bag, a small boy staring at it' }, { serial: 'CS1148', after: 5, alt: 'A small boy looking closely at a picture of a bunch of bananas in his monkey book, a yellow crayon in his hand' }, { serial: 'CS1149', after: 7, alt: 'A dad laughing at the new list, and a small boy beside him who nods' }, { serial: 'CS1150', after: 9, alt: 'A mom coming home with a big bunch of bananas in one hand and the list in the other' }], audio: ['[warmly] At bedtime, Dad read Frederick a book about a monkey who ate bananas all day long. [delighted] That is like me! said Frederick. I like bananas too! [sadly] But the fruit bowl in the kitchen had no bananas in it, not even one.', '[calmly] In the morning, Dad wrote a list for the store, so that he would remember what to buy. [eager] Frederick wanted to put something on it too. [warmly] You can draw it, said Dad. A drawing can tell an idea.', '[carefully] So Frederick took the yellow crayon, and he drew one curvy line at the bottom of the list. [proudly] There, he said. Now you will not forget.', '[cheerful] When Dad came home from the store, Frederick ran to look in the bag. [dismayed] Out came one long yellow squash with a curvy neck. [puzzled] Dad held up the list and read it again. I saw a yellow thing with a curve, he said, so did I get it wrong?', '[in a small, sad voice] Frederick nodded, and his lip wobbled a little, because he did not like squash. [thoughtful] Then he looked at his curvy line for a long time. It could be a squash, or a moon, or even a smile. His picture did not tell enough!', '[determined] I can make it better, he said. He opened the monkey book, and he looked closely at the picture. [curious] The bananas there grew in a bunch, all joined at the top. So Frederick drew more curvy lines, and he joined them at the top.', '[thoughtful] He looked again. Was that enough for Dad? [excited] Then he had his very best idea. Beside the bunch he drew a round head with two round ears, and under it a long, curly tail.', '[laughing] Dad looked at the new list, and he began to laugh. A monkey! he said. And what does a monkey eat all day long? It must be bananas! [proudly] Frederick nodded, because that was just what the monkey was for.', '[warmly] The picture shows, and words can tell, said Dad. Shall we put the word there too? He wrote it under the bunch, and Frederick put his finger on it. [curious] What does this say? he asked. It says bananas, said Dad.', '[cheerful] The next day, the list went to the store in Mom\'s pocket. Mom had never seen it before. [delighted] She came home with a big bunch of bananas. [amused] She came home with a question, too. Who drew this fine monkey, she asked, and does he want the first one?', '[slowly, warmly] A drawing can tell an idea. Look again and add what is missing, and your picture tells even more.'] },
+    'shapes-k': { title: 'One patch short', about: 'a quilt for a porch chair, patches sorted by color, one bare place at the very end, and a hunt at the bottom of the scrap basket', art: 'CS1151', alt: 'A woman in a red coat sewing at a table, and a girl and a boy on the floor with a heap of square cloth patches', cast: ['Chloe', 'Mike', 'Georgette'], words: ['Georgette was sewing a quilt for the chair on her porch. It was made of cloth patches, and every patch was a square. Chloe and Mike were her helpers, and their job was to lay the patches out on the floor.', 'First they sorted the patches by color. The red ones went here, the blue ones went there and the yellow ones went by the door. Then Chloe laid them out in rows, one square beside the next. Every full side had to touch.', 'At the very end, one place was still bare. It had four sides, all the same length, and four square corners. A square hole! said Chloe. And the square patches are all gone.', 'Mike dug down to the bottom of the scrap basket. All he found there were two yellow triangles. Each one had three sides and three corners, and one of its corners was a square corner.', 'Triangles will not do it, said Mike. He laid them in the hole anyway, with two of their short sides together. They made one big triangle. It stuck out over the patches beside it, and the top of the hole was still bare.', 'See? said Mike. Triangles only make more triangles. But Chloe was looking at the long, slanted side of each triangle. Those two sides were not touching anything at all.', 'She picked one triangle up and turned it around. Then she slid it back, so that the two long sides lay together. Nothing stuck out now. Four sides and four square corners, she said. It is a square!', 'Mike put his nose almost on the patch. They are the very same two triangles, he said. Turn a piece and join it another way, said Georgette, and the new shape can change. You found that before I could tell you, Chloe.', 'Georgette sewed the triangles in, and then she sewed all the way around the edge. If we sorted the patches by shape now, she asked, how many groups would there be? Two, said Chloe. A great big group of squares, and a tiny group of triangles.', 'The quilt went onto the porch chair before supper. Chloe liked to sit on the yellow square that was really two triangles. Mike said it was the best seat on the whole quilt. He also said that he had found the triangles, which was true.', 'Shapes can join to make a new shape. Turn a piece and join it another way, and the same two triangles can make a square.'], more: [{ serial: 'CS1152', after: 1, alt: 'A girl laying square patches out in rows on the floor, each one beside the next' }, { serial: 'CS1153', after: 2, alt: 'A girl pointing at one bare place with four square corners in the rows of patches' }, { serial: 'CS1154', after: 4, alt: 'Two yellow triangles laid as one big triangle that sticks out over the patches beside it, a boy with his arms folded' }, { serial: 'CS1155', after: 6, alt: 'A girl sliding one turned triangle back so that two long sides lay together and nothing stuck out' }, { serial: 'CS1156', after: 9, alt: 'A girl sitting on a quilt on a porch chair, a boy leaning on the arm of the chair beside her' }], audio: ['[calmly] Georgette was sewing a quilt for the chair on her porch. It was made of cloth patches, and every patch was a square. [cheerful] Chloe and Mike were her helpers, and their job was to lay the patches out on the floor.', '[calmly] First they sorted the patches by color. The red ones went here, the blue ones went there and the yellow ones went by the door. [thoughtful] Then Chloe laid them out in rows, one square beside the next. Every full side had to touch.', '[dismayed] At the very end, one place was still bare. [slowly] It had four sides, all the same length, and four square corners. [in a bright, quick voice] A square hole! said Chloe. And the square patches are all gone.', '[calmly] Mike dug down to the bottom of the scrap basket. All he found there were two yellow triangles. [slowly] Each one had three sides and three corners, and one of its corners was a square corner.', '[in a husky little voice] Triangles will not do it, said Mike. [calmly] He laid them in the hole anyway, with two of their short sides together. [amused] They made one big triangle. It stuck out over the patches beside it, and the top of the hole was still bare.', '[in a husky little voice] See? said Mike. Triangles only make more triangles. [thoughtful] But Chloe was looking at the long, slanted side of each triangle. Those two sides were not touching anything at all.', '[slowly] She picked one triangle up and turned it around. Then she slid it back, so that the two long sides lay together. [gasps] Nothing stuck out now. [in a bright, quick voice] Four sides and four square corners, she said. It is a square!', '[amazed] Mike put his nose almost on the patch. [in a husky little voice] They are the very same two triangles, he said. [in a warm, low voice] Turn a piece and join it another way, said Georgette, and the new shape can change. You found that before I could tell you, Chloe.', '[calmly] Georgette sewed the triangles in, and then she sewed all the way around the edge. [in a warm, low voice] If we sorted the patches by shape now, she asked, how many groups would there be? [in a bright, quick voice] Two, said Chloe. A great big group of squares, and a tiny group of triangles.', '[cheerful] The quilt went onto the porch chair before supper. Chloe liked to sit on the yellow square that was really two triangles. [in a husky little voice] Mike said it was the best seat on the whole quilt. He also said that he had found the triangles, which was true.', '[slowly, warmly] Shapes can join to make a new shape. Turn a piece and join it another way, and the same two triangles can make a square.'] },
+    'words-k': { title: 'How to turn a cat into a dog', about: 'a rainy afternoon with the letter tiles, a boy who said it could not be done, one hard rule, and two tries that were not words', art: 'CS1157', alt: 'Two boys at a low table with a heap of letter tiles in a study, rain on the round window and a woman in a red coat reading in her chair', cast: ['Frederick', 'Mike', 'Georgette'], words: ['It rained all afternoon, so Frederick and Mike played with the letter tiles in Georgette\'s study. Frederick had spelled cat, and Mike had spelled dog. Mine is better, said Mike, because a dog can fetch.', 'Frederick looked at the two words for a long while, first at one and then at the other. I can turn my cat into a dog, he said. You cannot, said Mike, and nobody else can do it either.', 'Georgette looked up from her book. Then here is a rule for you, she said. Change one letter at a time, and every step on the way must be a real word.', 'Frederick began at the front. He took away the c and put down a d, and he sounded out what he had made. It said dat. That is not a word, said Mike happily.', 'So Frederick put the c back, and he tried the other end. He took away the t and put down a g. This time the tiles said cag. Not a word either, said Mike, and after two tries it is still a cat.', 'Frederick rested his chin on the table. The front would not change, and the end would not change. That left one letter, the one in the middle. It was a vowel, and he knew what a vowel can do. Change the vowel, and you change the word!', 'He looked over at dog, and its middle letter was o. So he took the letter a out of cat and put the letter o in its place. He kept the c and the t, and he said only the new sound. Cot!', 'Mike opened his mouth to say that it was not a word, and then he shut it again. A cot is a little bed, he said slowly. I sleep on one at my grandpa\'s house.', 'After that, the front let go. The c went out and a d went in, and the cot turned into a dot. Then the end let go too. The t went out, a g went in, and there it sat on the table. Dog!', 'Cat, cot, dot, dog, read Georgette. Three changes, and each letter changed one time. The front door was shut, Frederick, so you went in by the middle.', 'Mike looked at the tiles for a long time. Then he pulled them all over to his side of the table. Do not talk to me, he said. I am turning a pig into a pen. He did it before supper, in two changes, and he would not tell anybody the word in the middle.', 'Change a letter, and you make a new word. When the front and the end will not do it, try the vowel in the middle.'], more: [{ serial: 'CS1158', after: 2, alt: 'A woman in a red coat who looked up from her book, one finger raised, and two boys turning to listen' }, { serial: 'CS1159', after: 5, alt: 'A boy who rested his chin on the table and stares at three tiles, another boy grinning beside him' }, { serial: 'CS1160', after: 7, alt: 'A boy with his mouth open and one finger up, who shut it again before he said a word' }, { serial: 'CS1161', after: 8, alt: 'A boy with both arms in the air at the table, and a woman in a red coat clapping' }, { serial: 'CS1162', after: 10, alt: 'A boy bent over the tiles with one arm curled around them, another boy trying to peek' }], audio: ['[rain falling on a window] It rained all afternoon, so Frederick and Mike played with the letter tiles in Georgette\'s study. [calmly] Frederick had spelled cat, and Mike had spelled dog. [in a husky little voice] Mine is better, said Mike, because a dog can fetch.', '[in a soft, careful voice] Frederick looked at the two words for a long while, first at one and then at the other. I can turn my cat into a dog, he said. [in a husky little voice] You cannot, said Mike, and nobody else can do it either.', '[in a warm, low voice] Georgette looked up from her book. Then here is a rule for you, she said. Change one letter at a time, and every step on the way must be a real word.', '[calmly] Frederick began at the front. He took away the c and put down a d, and he sounded out what he had made. [puzzled] It said dat. [in a husky little voice] That is not a word, said Mike happily.', '[calmly] So Frederick put the c back, and he tried the other end. He took away the t and put down a g. [slowly] This time the tiles said cag. [in a husky little voice] Not a word either, said Mike, and after two tries it is still a cat.', '[thoughtful] Frederick rested his chin on the table. The front would not change, and the end would not change. [slowly] That left one letter, the one in the middle. It was a vowel, and he knew what a vowel can do. Change the vowel, and you change the word!', '[carefully] He looked over at dog, and its middle letter was o. So he took the letter a out of cat and put the letter o in its place. [in a soft, careful voice] He kept the c and the t, and he said only the new sound. Cot!', '[amused] Mike opened his mouth to say that it was not a word, and then he shut it again. [in a husky little voice] A cot is a little bed, he said slowly. I sleep on one at my grandpa\'s house.', '[quickly] After that, the front let go. The c went out and a d went in, and the cot turned into a dot. [excited] Then the end let go too. The t went out, a g went in, and there it sat on the table. Dog!', '[in a warm, low voice] Cat, cot, dot, dog, read Georgette. Three changes, and each letter changed one time. The front door was shut, Frederick, so you went in by the middle.', '[calmly] Mike looked at the tiles for a long time. Then he pulled them all over to his side of the table. [in a husky little voice] Do not talk to me, he said. I am turning a pig into a pen. [amused] He did it before supper, in two changes, and he would not tell anybody the word in the middle.', '[slowly, warmly] Change a letter, and you make a new word. When the front and the end will not do it, try the vowel in the middle.'] },
     'counting-pk4': { title: 'The tall pail', about: 'a sandbox with new sand, a castle that needed six towers, a tall pail and a short one, and one tower with no flag', art: 'CS1163', alt: 'A small boy and a small girl in a park sandbox, a woman in a red coat on a bench close by with a tall pail and a short pail', cast: ['Mike', 'Chloe', 'Georgette'], words: ['The sandbox in the park had new sand, and Mike had a plan. I will build a castle with six towers, he said, the biggest castle this park has ever seen.', 'Georgette sat on the bench close by, with two pails in her bag. One was tall and thin, and one was short and wide. Mike grabbed the tall one fast. The tall one holds more, he told Chloe, so you can have the little one.', 'Chloe did not mind a bit. She filled the short, wide pail, turned it over and patted the bottom. Out came a fat, round tower.', 'Mike filled his tall pail right to the top, and out came a skinny tower. It leaned, and then it fell over. Mine had more sand, said Mike, so yours should be the small one. He looked from one pail to the other for a long time.', 'Then he had an idea, and nobody gave it to him. He filled the tall pail to the top again. He poured it all into Chloe\'s pail, every last bit, and he looked inside.', 'The short pail was not full! There was still room at the top. Your pail holds more, said Mike slowly, and mine is only taller. You poured to find out, said Georgette, and now you know.', 'So they shared the short, wide pail and took turns. Chloe made three towers on one side of the castle, and Mike made three on the other side. Three and three make six, said Chloe.', 'Every tower needed a flag. Georgette had brought some little paper flags, and Mike put one flag on each tower, one for one. When his hands were empty, one tower still stood bare.', 'One tower is left over, said Mike, so it is not the same number. He counted the flags with his finger. Five flags, and six towers! He looked all around the sandbox, and then he looked under the bench.', 'A big green leaf lay there in the shade. Mike poked a twig through it and planted it on the bare tower. Five paper flags and one leaf flag, he said. Five and one make six too!', 'Now nothing is left over, said Chloe, so it is the same number. Georgette came to see, and she walked all the way around the castle.', 'Which pail built all this? she asked. The little one, said Mike, and he patted it. At going-home time the tall pail got a job too. It carried the five paper flags, with plenty of room to spare.', 'Taller does not always mean it holds more, so pour to find out. And the same number can be made in different ways.'], more: [{ serial: 'CS1164', after: 3, alt: 'A small boy in a sandbox frowning at a skinny sand tower that has fallen over, a fat round sand tower standing beside it' }, { serial: 'CS1165', after: 4, alt: 'A small boy pouring sand from a tall pail into a short, wide pail in a sandbox' }, { serial: 'CS1166', after: 6, alt: 'A small girl and a small boy building a sand castle with towers on two sides, sharing one short, wide pail' }, { serial: 'CS1167', after: 8, alt: 'A small boy with empty hands beside a sand castle, little paper flags on its towers and one tower bare' }, { serial: 'CS1168', after: 11, alt: 'A woman in a red coat carrying a tall pail out of a park, a small boy and a small girl walking beside her' }], audio: ['[cheerful] The sandbox in the park had new sand, and Mike had a plan. [in a husky little voice] I will build a castle with six towers, he said, the biggest castle this park has ever seen.', '[calmly] Georgette sat on the bench close by, with two pails in her bag. One was tall and thin, and one was short and wide. Mike grabbed the tall one fast. [in a husky little voice] The tall one holds more, he told Chloe, so you can have the little one.', '[calmly] Chloe did not mind a bit. She filled the short, wide pail, turned it over and patted the bottom. [pleased] Out came a fat, round tower.', '[calmly] Mike filled his tall pail right to the top, and out came a skinny tower. It leaned, and then it fell over. [in a husky little voice] Mine had more sand, said Mike, so yours should be the small one. [thoughtful] He looked from one pail to the other for a long time.', '[calmly] Then he had an idea, and nobody gave it to him. He filled the tall pail to the top again. [slowly] He poured it all into Chloe\'s pail, every last bit, and he looked inside.', '[surprised] The short pail was not full! There was still room at the top. [in a husky little voice] Your pail holds more, said Mike slowly, and mine is only taller. [in a warm, low voice] You poured to find out, said Georgette, and now you know.', '[cheerful] So they shared the short, wide pail and took turns. Chloe made three towers on one side of the castle, and Mike made three on the other side. [in a bright, quick voice] Three and three make six, said Chloe.', '[calmly] Every tower needed a flag. Georgette had brought some little paper flags, and Mike put one flag on each tower, one for one. [worried] When his hands were empty, one tower still stood bare.', '[in a husky little voice] One tower is left over, said Mike, so it is not the same number. He counted the flags with his finger. Five flags, and six towers! [calmly] He looked all around the sandbox, and then he looked under the bench.', '[calmly] A big green leaf lay there in the shade. Mike poked a twig through it and planted it on the bare tower. [proud] Five paper flags and one leaf flag, he said. Five and one make six too!', '[in a bright, quick voice] Now nothing is left over, said Chloe, so it is the same number. [warmly] Georgette came to see, and she walked all the way around the castle.', '[in a warm, low voice] Which pail built all this? she asked. [giggles] The little one, said Mike, and he patted it. [cheerful] At going-home time the tall pail got a job too. It carried the five paper flags, with plenty of room to spare.', '[slowly, warmly] Taller does not always mean it holds more, so pour to find out. And the same number can be made in different ways.'] },
     'feelings-pk4': { title: 'The dragon who needed a road', about: 'a loud dragon on a porch, a quiet road of blocks, one stomp in the wrong place, and a question Chloe had never asked before', art: 'CS1169', alt: 'A small girl roaring like a dragon on a porch with her arms up like claws, a small boy arriving at the porch steps', cast: ['Chloe', 'Frederick'], words: ['Frederick came to play on Chloe\'s porch, and Chloe was ready. Today we are dragons, she said. Dragons roar, and dragons stomp, and dragons never ever sit down!', 'She roared her very best roar. Frederick did not roar back. He sat down by the box of blocks and began to lay them end to end, very straight. Chloe\'s dad looked up from his book in the porch chair, and then he went on reading.', 'Chloe roared again, closer, in case he had not heard. Frederick put his hands over his ears. Everybody loves dragons, thought Chloe, so why is he building a silly road?', 'She stomped around the porch one more time, with her eyes on the sky. Her foot came down in the middle of the road, and blocks flew everywhere.', 'Frederick did not shout. His mouth went small, and he turned his back and looked at the floor. Chloe\'s face felt hot, and her tummy felt tight. She wanted to roar, and she wanted to hide.', 'She did neither. She took one slow breath, and then she used her words. I am sorry I broke your road, she said. I was not looking.', 'Frederick still looked at the floor. So Chloe walked around until she could see his face, and she asked him something she had never asked before. How do you feel?', 'Sad, said Frederick, and your roar hurts my ears. I like quiet games, where things go in a line. Chloe blinked, because she had been so sure.', 'He likes roads, she thought, and I like dragons, and we are still friends who like different things! It was a big thought, and she held on to it for a moment.', 'Then the big thought turned into a plan, and it was all her own. My dragon has a cave under the bench, she said, but she has no way to get home. She needs a long road, so could you build it?', 'Frederick turned around. A road to a cave, he said slowly. With a bridge? With a bridge! said Chloe. You build, and I will carry the blocks, and the dragon will only whisper.', 'So Frederick built, and Chloe carried. The road went past the flowerpot and over a bridge, all the way to the bench. Roar, whispered the dragon, and she walked home along it, one careful step at a time.', 'Frederick laughed out loud. Can the dragon come back tomorrow? he asked. She can, said Chloe, and she will bring the blocks.', 'Friends can like different things. Say sorry, ask how your friend feels, and make a plan together, so you stay friends.'], more: [{ serial: 'CS1170', after: 1, alt: 'A small boy sitting on a porch laying wooden blocks end to end in a straight road, a man reading in a porch chair behind him' }, { serial: 'CS1171', after: 4, alt: 'A small boy sitting with his back turned, looking at the porch floor, wooden blocks scattered around him and a small girl standing still behind him' }, { serial: 'CS1172', after: 6, alt: 'A small girl crouching in front of a small boy on a porch to see his face' }, { serial: 'CS1173', after: 10, alt: 'A small girl carrying an armful of wooden blocks to a small boy who is building a bridge of blocks on a porch' }, { serial: 'CS1174', after: 11, alt: 'A road of wooden blocks running past a flowerpot and over a bridge to a bench, a small girl stepping along beside it on careful feet while a small boy laughs' }], audio: ['[cheerful] Frederick came to play on Chloe\'s porch, and Chloe was ready. [in a bright, quick voice] Today we are dragons, she said. Dragons roar, and dragons stomp, and dragons never ever sit down!', '[loud, playful] She roared her very best roar. [calmly] Frederick did not roar back. He sat down by the box of blocks and began to lay them end to end, very straight. Chloe\'s dad looked up from his book in the porch chair, and then he went on reading.', '[calmly] Chloe roared again, closer, in case he had not heard. Frederick put his hands over his ears. [puzzled] Everybody loves dragons, thought Chloe, so why is he building a silly road?', '[calmly] She stomped around the porch one more time, with her eyes on the sky. [a clatter of wooden blocks] Her foot came down in the middle of the road, and blocks flew everywhere.', '[gently] Frederick did not shout. His mouth went small, and he turned his back and looked at the floor. [slowly] Chloe\'s face felt hot, and her tummy felt tight. She wanted to roar, and she wanted to hide.', '[gently] She did neither. [a slow breath in and out] She took one slow breath, and then she used her words. [in a bright, quick voice] I am sorry I broke your road, she said. I was not looking.', '[gently] Frederick still looked at the floor. So Chloe walked around until she could see his face, and she asked him something she had never asked before. [softly] How do you feel?', '[in a soft, careful voice] Sad, said Frederick, and your roar hurts my ears. I like quiet games, where things go in a line. [surprised] Chloe blinked, because she had been so sure.', '[thoughtful] He likes roads, she thought, and I like dragons, and we are still friends who like different things! It was a big thought, and she held on to it for a moment.', '[warmly] Then the big thought turned into a plan, and it was all her own. [in a bright, quick voice] My dragon has a cave under the bench, she said, but she has no way to get home. She needs a long road, so could you build it?', '[in a soft, careful voice] Frederick turned around. A road to a cave, he said slowly. With a bridge? [excited] With a bridge! said Chloe. You build, and I will carry the blocks, and the dragon will only whisper.', '[cheerful] So Frederick built, and Chloe carried. The road went past the flowerpot and over a bridge, all the way to the bench. [whispering] Roar, whispered the dragon, and she walked home along it, one careful step at a time.', '[in a soft, careful voice] Frederick laughed out loud. Can the dragon come back tomorrow? he asked. [warmly] She can, said Chloe, and she will bring the blocks.', '[slowly, warmly] Friends can like different things. Say sorry, ask how your friend feels, and make a plan together, so you stay friends.'] },
-    'science-pk4': { title: 'Around the corner', about: 'a long hall with a corner at its end, a small blue ball that would only go straight, a slipper in the way, and the lid of an old shoebox', art: 'CS1175', alt: 'A small boy kneeling at one end of a long hall with a small blue ball, a woman in a red coat watering a fern beside him', cast: ['Frederick', 'Mike', 'Georgette'], words: ['Mike was in Georgette\'s kitchen, and Frederick was in the hall with his small blue ball. I will send it to you, called Frederick. It will go down the hall and around the corner, all by itself!', 'That was his prediction, his guess before he tried. He gave the ball a push to make it start. It rolled down the hall, as straight as a string, and hit the wall at the end. Then it rolled back a little way and stopped.', 'Nothing came, called Mike from the kitchen. The kitchen door was around the corner, and the ball sat in the hall, nowhere near it.', 'He tried again with a harder push. The ball went faster, and it hit the same wall in the same place. Why will it not turn? asked Frederick. That is a good question, said Georgette, and she went on watering her fern.', 'Frederick pushed once more, and this time something new happened. One of Georgette\'s slippers lay in the hall. The ball clipped its side and swung off toward the coat rack.', 'It turned! said Frederick. He looked closely at the slipper, and then at the ball. It turned when it bumped. A bump can make it change direction!', 'So he made a plan. The ball needed something bigger than a slipper to bump. He looked in the paper basket by the door and pulled out the lid of an old shoebox.', 'First he planned, and next he built. He stood the lid flat against the end wall, and then he tested. The ball rolled down, hit the lid, and came straight back to his toes.', 'It still did not turn, said Frederick. He thought about the slipper, which had been lying crooked. I will change one thing, he said, and only one.', 'He turned the lid so that it stood slanted across the corner, with a fat book behind it. Is it coming? called Mike. This is only a test, said Frederick, and he held his breath.', 'He pushed, and the ball ran down the hall, met the slanted lid, and swung around the corner, out of sight. It came! shouted Mike. It came all by itself!', 'Then something rumbled, and the blue ball came back around the corner. It bumped off the lid and rolled up the hall to Frederick. Mike had sent it home.', 'Georgette put down her watering can to watch. You two have built a road with a corner, she said. Frederick shook his head. We built a bump, he said, in just the right place.', 'A push can make a thing start, and a bump can make it change direction. Guess, then try, and when it does not work, change one thing and test again.'], more: [{ serial: 'CS1176', after: 2, alt: 'A small boy standing in a kitchen doorway with his arms out and his hands empty, looking along a hall' }, { serial: 'CS1177', after: 4, alt: 'A small blue ball rolling away from a slipper on a hall floor toward a coat rack, a small boy watching with wide eyes' }, { serial: 'CS1178', after: 6, alt: 'A small boy pulling the lid of an old shoebox out of a paper basket by a door' }, { serial: 'CS1179', after: 9, alt: 'A small boy at the end of a hall holding a shoebox lid slanted across the corner with a fat book' }, { serial: 'CS1180', after: 12, alt: 'Two small boys, one at each end of a slanted shoebox lid at a hall corner, a small blue ball between them and a woman in a red coat watching with a watering can' }], audio: ['[cheerful] Mike was in Georgette\'s kitchen, and Frederick was in the hall with his small blue ball. [in a soft, careful voice] I will send it to you, called Frederick. It will go down the hall and around the corner, all by itself!', '[calmly] That was his prediction, his guess before he tried. He gave the ball a push to make it start. It rolled down the hall, as straight as a string, and hit the wall at the end. [a soft thump] Then it rolled back a little way and stopped.', '[in a husky little voice] Nothing came, called Mike from the kitchen. [calmly] The kitchen door was around the corner, and the ball sat in the hall, nowhere near it.', '[calmly] He tried again with a harder push. The ball went faster, and it hit the same wall in the same place. [in a soft, careful voice] Why will it not turn? asked Frederick. [in a warm, low voice] That is a good question, said Georgette, and she went on watering her fern.', '[calmly] Frederick pushed once more, and this time something new happened. One of Georgette\'s slippers lay in the hall. [surprised] The ball clipped its side and swung off toward the coat rack.', '[in a soft, careful voice] It turned! said Frederick. He looked closely at the slipper, and then at the ball. It turned when it bumped. A bump can make it change direction!', '[calmly] So he made a plan. The ball needed something bigger than a slipper to bump. He looked in the paper basket by the door and pulled out the lid of an old shoebox.', '[calmly] First he planned, and next he built. He stood the lid flat against the end wall, and then he tested. [a soft thump] The ball rolled down, hit the lid, and came straight back to his toes.', '[in a soft, careful voice] It still did not turn, said Frederick. [thoughtful] He thought about the slipper, which had been lying crooked. I will change one thing, he said, and only one.', '[calmly] He turned the lid so that it stood slanted across the corner, with a fat book behind it. [in a husky little voice] Is it coming? called Mike. [in a soft, careful voice] This is only a test, said Frederick, and he held his breath.', '[calmly] He pushed, and the ball ran down the hall, met the slanted lid, and swung around the corner, out of sight. [shouting, delighted] It came! shouted Mike. It came all by itself!', '[calmly] Then something rumbled, and the blue ball came back around the corner. It bumped off the lid and rolled up the hall to Frederick. [giggles] Mike had sent it home.', '[in a warm, low voice] Georgette put down her watering can to watch. You two have built a road with a corner, she said. [in a soft, careful voice] Frederick shook his head. We built a bump, he said, in just the right place.', '[slowly, warmly] A push can make a thing start, and a bump can make it change direction. Guess, then try, and when it does not work, change one thing and test again.'] },
-    'my-world-pk4': { title: 'Turn at the sleeping dog', about: 'a friend coming to play for the very first time, a map with two houses and no way between them, a high window, and a big brown dog who would not stay put', art: 'CS1181', alt: 'A small boy at a table drawing two houses side by side with a crayon, a woman in a red coat looking over his shoulder', cast: ['Mike', 'Chloe', 'Georgette'], words: ['Chloe was coming to play at Mike\'s house on Saturday, for the very first time. She did not know the way there from Georgette\'s house. I will draw her a map, said Mike.', 'He drew his house with its blue door, and he drew Georgette\'s house with its red gate. Those are fine houses, said Georgette, but where is the way between them?', 'Mike did not know how to draw a way. So Georgette took him up to her high window, and they looked down through the glass. The street lay below like a gray ribbon. The roofs were squares, and the park was a green patch.', 'It looks like a picture, said Mike, a picture from above! He hurried back to the table and drew it all again, with a ribbon for the street and squares for the roofs.', 'Now for the corner where Chloe must turn. A big brown dog was sleeping on the step there, and Mike drew him with care, ears and all. Turn at the dog, he said.', 'After lunch, Mike and Georgette walked the map, hand in hand, to test it. At the crossing, the crossing guard held up her stop sign, and the cars waited. That is her job, said Mike, and the sign is her tool.', 'Soon they came to the corner. Mike looked at his map, and then he looked at the step. The step was empty. Far down the wrong street, a brown tail went wagging after a boy with a sandwich.', 'He moved! said Mike. If Chloe turns at the dog, she will turn wherever he happens to be. He stood very still and thought. A dog goes where he likes, and Chloe needed something that stayed.', 'He looked up the street and down. A bus went by, and then it was gone. Then Mike saw it, tall over every roof, right where it had always been.', 'The water tower! he said. It is easy to see, and it stays in one place. It was there when I was a baby! That is called a landmark, said Georgette. Mike rubbed out the dog and drew the tower.', 'On Saturday the doorbell rang. There stood Chloe with the map in her hand and Georgette behind her. I turned at the tower, said Chloe. Easy!', 'And guess who was fast asleep by the park gate? she said. A big brown dog! Mike laughed. He gets around, said Mike, and that is why he is not on my map.', 'A map is a picture of a place from above. A landmark is easy to see and stays in one place, so it can show the way.'], more: [{ serial: 'CS1182', after: 2, alt: 'A small boy and a woman in a red coat at a high closed window, looking down at a gray street, square roofs and a green park' }, { serial: 'CS1183', after: 4, alt: 'A big brown dog asleep on a doorstep at a street corner' }, { serial: 'CS1184', after: 5, alt: 'A crossing guard holding up her stop sign at a street crossing while a small boy and a woman in a red coat cross hand in hand' }, { serial: 'CS1185', after: 6, alt: 'A small boy holding a paper map and staring at an empty doorstep at a street corner' }, { serial: 'CS1186', after: 10, alt: 'A small girl at a front door with a blue frame holding up a paper map, a woman in a red coat behind her and a small boy opening the door' }], audio: ['[cheerful] Chloe was coming to play at Mike\'s house on Saturday, for the very first time. She did not know the way there from Georgette\'s house. [in a husky little voice] I will draw her a map, said Mike.', '[calmly] He drew his house with its blue door, and he drew Georgette\'s house with its red gate. [in a warm, low voice] Those are fine houses, said Georgette, but where is the way between them?', '[calmly] Mike did not know how to draw a way. So Georgette took him up to her high window, and they looked down through the glass. [amazed] The street lay below like a gray ribbon. The roofs were squares, and the park was a green patch.', '[in a husky little voice] It looks like a picture, said Mike, a picture from above! [cheerful] He hurried back to the table and drew it all again, with a ribbon for the street and squares for the roofs.', '[calmly] Now for the corner where Chloe must turn. A big brown dog was sleeping on the step there, and Mike drew him with care, ears and all. [in a husky little voice] Turn at the dog, he said.', '[calmly] After lunch, Mike and Georgette walked the map, hand in hand, to test it. At the crossing, the crossing guard held up her stop sign, and the cars waited. [in a husky little voice] That is her job, said Mike, and the sign is her tool.', '[calmly] Soon they came to the corner. Mike looked at his map, and then he looked at the step. [worried] The step was empty. Far down the wrong street, a brown tail went wagging after a boy with a sandwich.', '[in a husky little voice] He moved! said Mike. If Chloe turns at the dog, she will turn wherever he happens to be. [thoughtful] He stood very still and thought. A dog goes where he likes, and Chloe needed something that stayed.', '[calmly] He looked up the street and down. A bus went by, and then it was gone. [slowly] Then Mike saw it, tall over every roof, right where it had always been.', '[excited] The water tower! he said. It is easy to see, and it stays in one place. It was there when I was a baby! [in a warm, low voice] That is called a landmark, said Georgette. [calmly] Mike rubbed out the dog and drew the tower.', '[cheerful] On Saturday the doorbell rang. There stood Chloe with the map in her hand and Georgette behind her. [in a bright, quick voice] I turned at the tower, said Chloe. Easy!', '[in a bright, quick voice] And guess who was fast asleep by the park gate? she said. A big brown dog! [giggles] Mike laughed. He gets around, said Mike, and that is why he is not on my map.', '[slowly, warmly] A map is a picture of a place from above. A landmark is easy to see and stays in one place, so it can show the way.'] },
-    'arts-pk4': { title: 'The bird that would not stay', about: 'a birthday picture on blue paper, a box of yarn, shiny paper and jar lids, a door that let the wind in, and a bird that kept turning into something else', art: 'CS1187', alt: 'A small girl at a kitchen table with a big sheet of blue paper and a box of red yarn, shiny paper and jar lids', cast: ['Chloe', 'Mike'], words: ['Tomorrow was Mike\'s birthday, and Chloe was making him a picture. On the kitchen table lay a big sheet of blue paper and a box of red yarn, shiny paper and jar lids.', 'It will be a bird, she said. She laid down a paper scrap for the body, a jar lid for the head and red yarn for the legs. She glued nothing yet, because she was still thinking.', 'Then Dad opened the back door to shake out the mat, and the wind came in. Oh no! The bird\'s legs slid up, and its head rolled away to its tail.', 'My bird! cried Chloe. She pushed every piece back and held it all down with both hands. Her arms got tired. Then her nose began to itch.', 'When she let go to scratch, her sleeve dragged the yarn. Chloe looked down, all ready to be cross, and then she looked again. The red legs stuck out behind now, like a tail. That is not a bird, she said. That is a fish!', 'Nobody had told her it could do that! She slid the jar lid up high, and it was a sun. Down it came again, and the fish had one big round eye. What I only lay down can move and change, she said.', 'Next came a boat, a hat and a very odd cat, and each one was gone a moment later. She did not mind at all. Then she made the bird again, a better bird, with shiny wings.', 'This is the one for Mike, she said, and I want it to stay. So she asked Dad for the glue. One hand held the paper still, and the other pressed each piece down.', 'When the glue was dry, Dad opened the back door again. The wind blew in, and not one piece moved. What we glue stays, said Chloe.', 'The next day, Mike looked at his present for a long time. I see a bird, he said, with a jar lid for a head. Then he asked something that looking could not show him. Why are its legs red?', 'Because it is a running bird, said Chloe, and running makes legs hot. I made it from yarn and paper and a lid. It was a fish first, and then a boat.', 'Mike turned the picture over. Where did the fish go? he asked. It is still in the box, said Chloe. Shall we make it? They made it four times that day, and they glued nothing at all.', 'What we glue stays, and what we only lay down can move and change. Think of an idea, make it, and then tell about it.'], more: [{ serial: 'CS1188', after: 2, alt: 'A man shaking a mat at an open back door while the wind blows yarn and paper scraps across blue paper on a kitchen table, a small girl reaching for them' }, { serial: 'CS1189', after: 3, alt: 'A small girl holding paper and yarn down on blue paper with both hands, her nose wrinkled' }, { serial: 'CS1190', after: 6, alt: 'A small girl laughing at a kitchen table and sliding a jar lid across blue paper, yarn and shiny paper scraps all around it' }, { serial: 'CS1191', after: 7, alt: 'A small girl holding blue paper still with one hand and pressing a piece of shiny paper down with the other, a man beside her with a glue stick' }, { serial: 'CS1192', after: 9, alt: 'A small boy holding a picture on blue paper and looking closely at it, a small girl watching him and waiting' }], audio: ['[cheerful] Tomorrow was Mike\'s birthday, and Chloe was making him a picture. On the kitchen table lay a big sheet of blue paper and a box of red yarn, shiny paper and jar lids.', '[in a bright, quick voice] It will be a bird, she said. [calmly] She laid down a paper scrap for the body, a jar lid for the head and red yarn for the legs. She glued nothing yet, because she was still thinking.', '[calmly] Then Dad opened the back door to shake out the mat, and the wind came in. [a puff of wind] Oh no! The bird\'s legs slid up, and its head rolled away to its tail.', '[upset] My bird! cried Chloe. [calmly] She pushed every piece back and held it all down with both hands. Her arms got tired. Then her nose began to itch.', '[calmly] When she let go to scratch, her sleeve dragged the yarn. Chloe looked down, all ready to be cross, and then she looked again. The red legs stuck out behind now, like a tail. [slowly] That is not a bird, she said. That is a fish!', '[amazed] Nobody had told her it could do that! She slid the jar lid up high, and it was a sun. Down it came again, and the fish had one big round eye. [in a bright, quick voice] What I only lay down can move and change, she said.', '[playful] Next came a boat, a hat and a very odd cat, and each one was gone a moment later. She did not mind at all. [warmly] Then she made the bird again, a better bird, with shiny wings.', '[in a bright, quick voice] This is the one for Mike, she said, and I want it to stay. [calmly] So she asked Dad for the glue. One hand held the paper still, and the other pressed each piece down.', '[calmly] When the glue was dry, Dad opened the back door again. The wind blew in, and not one piece moved. [in a bright, quick voice] What we glue stays, said Chloe.', '[calmly] The next day, Mike looked at his present for a long time. [in a husky little voice] I see a bird, he said, with a jar lid for a head. Then he asked something that looking could not show him. Why are its legs red?', '[in a bright, quick voice] Because it is a running bird, said Chloe, and running makes legs hot. I made it from yarn and paper and a lid. It was a fish first, and then a boat.', '[calmly] Mike turned the picture over. [in a husky little voice] Where did the fish go? he asked. [giggles] It is still in the box, said Chloe. Shall we make it? They made it four times that day, and they glued nothing at all.', '[slowly, warmly] What we glue stays, and what we only lay down can move and change. Think of an idea, make it, and then tell about it.'] },
+    'science-pk4': { title: 'Around the corner', about: 'a long hall with a corner at its end, a small blue ball that would only go straight, a slipper in the way, and the lid of an old shoebox', art: 'CS1175', alt: 'A small boy kneeling at one end of a long hall with a small blue ball, a woman in a red coat watering a fern beside him', cast: ['Frederick', 'Mike', 'Georgette'], words: ['Mike was in Georgette\'s kitchen, and Frederick was in the hall with his small blue ball. I will send it to you, called Frederick. It will go down the hall and around the corner, all by itself!', 'That was his prediction, his guess before he tried. He gave the ball a push to make it start. It rolled down the hall, as straight as a string, and hit the wall at the end. Then it rolled back a little way and stopped.', 'Nothing came, called Mike from the kitchen. The kitchen door was around the corner, and the ball sat in the hall, nowhere near it.', 'He tried again with a harder push. The ball went faster, and it hit the same wall in the same place. Why will it not turn? asked Frederick. That is a good question, said Georgette, and she went on watering her fern.', 'Frederick pushed once more, and this time something new happened. One of Georgette\'s slippers lay in the hall. The ball clipped its side and swung off toward the coat rack.', 'It turned! said Frederick. He looked closely at the slipper, and then at the ball. It turned when it bumped. A bump can make it change direction!', 'So he made a plan. The ball needed something bigger than a slipper to bump. He looked in the paper basket by the door and pulled out the lid of an old shoebox.', 'First he planned, and next he built. He stood the lid flat against the end wall, and then he tested. The ball rolled down, hit the lid, and rolled straight back the way it came.', 'It still did not turn, said Frederick. He thought about the slipper, which had been lying crooked. I will change one thing, he said, and only one.', 'He turned the lid so that it stood slanted across the corner, with a fat book behind it. Is it coming? called Mike. This is only a test, said Frederick, and he held his breath.', 'He pushed, and the ball ran down the hall, met the slanted lid, and swung around the corner, out of sight. It came! shouted Mike. It came all by itself!', 'Then something rumbled, and the blue ball came back around the corner. It bumped off the lid and rolled up the hall to Frederick. Mike had sent it home.', 'Georgette put down her watering can to watch. You two have built a road with a corner, she said. Frederick shook his head. We built a bump, he said, in just the right place.', 'A push can make a thing start, and a bump can make it change direction. Guess, then try, and when it does not work, change one thing and test again.'], more: [{ serial: 'CS1176', after: 2, alt: 'A small boy standing in a kitchen doorway with his arms out and his hands empty, looking along a hall' }, { serial: 'CS1177', after: 4, alt: 'A small blue ball rolling away from a slipper on a hall floor toward a coat rack, a small boy watching with wide eyes' }, { serial: 'CS1178', after: 6, alt: 'A small boy pulling the lid of an old shoebox out of a paper basket by a door' }, { serial: 'CS1179', after: 9, alt: 'A small boy at the end of a hall holding a shoebox lid slanted across the corner with a fat book' }, { serial: 'CS1180', after: 12, alt: 'Two small boys, one at each end of a slanted shoebox lid at a hall corner, a small blue ball between them and a woman in a red coat watching with a watering can' }], audio: ['[cheerful] Mike was in Georgette\'s kitchen, and Frederick was in the hall with his small blue ball. [in a soft, careful voice] I will send it to you, called Frederick. It will go down the hall and around the corner, all by itself!', '[calmly] That was his prediction, his guess before he tried. He gave the ball a push to make it start. It rolled down the hall, as straight as a string, and hit the wall at the end. [a soft thump] Then it rolled back a little way and stopped.', '[in a husky little voice] Nothing came, called Mike from the kitchen. [calmly] The kitchen door was around the corner, and the ball sat in the hall, nowhere near it.', '[calmly] He tried again with a harder push. The ball went faster, and it hit the same wall in the same place. [in a soft, careful voice] Why will it not turn? asked Frederick. [in a warm, low voice] That is a good question, said Georgette, and she went on watering her fern.', '[calmly] Frederick pushed once more, and this time something new happened. One of Georgette\'s slippers lay in the hall. [surprised] The ball clipped its side and swung off toward the coat rack.', '[in a soft, careful voice] It turned! said Frederick. He looked closely at the slipper, and then at the ball. It turned when it bumped. A bump can make it change direction!', '[calmly] So he made a plan. The ball needed something bigger than a slipper to bump. He looked in the paper basket by the door and pulled out the lid of an old shoebox.', '[calmly] First he planned, and next he built. He stood the lid flat against the end wall, and then he tested. [a soft thump] The ball rolled down, hit the lid, and rolled straight back the way it came.', '[in a soft, careful voice] It still did not turn, said Frederick. [thoughtful] He thought about the slipper, which had been lying crooked. I will change one thing, he said, and only one.', '[calmly] He turned the lid so that it stood slanted across the corner, with a fat book behind it. [in a husky little voice] Is it coming? called Mike. [in a soft, careful voice] This is only a test, said Frederick, and he held his breath.', '[calmly] He pushed, and the ball ran down the hall, met the slanted lid, and swung around the corner, out of sight. [shouting, delighted] It came! shouted Mike. It came all by itself!', '[calmly] Then something rumbled, and the blue ball came back around the corner. It bumped off the lid and rolled up the hall to Frederick. [giggles] Mike had sent it home.', '[in a warm, low voice] Georgette put down her watering can to watch. You two have built a road with a corner, she said. [in a soft, careful voice] Frederick shook his head. We built a bump, he said, in just the right place.', '[slowly, warmly] A push can make a thing start, and a bump can make it change direction. Guess, then try, and when it does not work, change one thing and test again.'] },
+    'my-world-pk4': { title: 'Turn at the sleeping dog', about: 'a friend coming to play for the very first time, a map with two houses and no way between them, a high window, and a big brown dog asleep on a step', art: 'CS1181', alt: 'A small boy at a table drawing two houses side by side with a crayon, a woman in a red coat looking over his shoulder', cast: ['Mike', 'Chloe', 'Georgette'], words: ['Chloe was coming to play at Mike\'s house on Saturday, for the very first time. She did not know the way there from Georgette\'s house. I will draw her a map, said Mike.', 'He drew his house with its blue door, and he drew Georgette\'s house with its red gate. Those are fine houses, said Georgette, but where is the way between them?', 'Mike did not know how to draw a way. So Georgette took him up to her high window, and they looked down through the glass. The street lay below like a gray ribbon. The roofs were squares, and the park was a green patch.', 'It looks like a picture, said Mike, a picture from above! He hurried back to the table and drew it all again, with a ribbon for the street and squares for the roofs.', 'Now for the corner where Chloe must turn. A big brown dog was sleeping on the step there, and Mike drew him with care, ears and all. Turn at the dog, he said.', 'After lunch, Mike and Georgette walked the map, hand in hand, to test it. At the crossing, the crossing guard held up her stop sign, and the cars waited. That is her job, said Mike, and the sign is her tool.', 'Soon they came to the corner. Mike looked at his map, and then he looked at the step. The step was empty. Far down the wrong street, a brown tail went wagging after a boy with a sandwich.', 'He moved! said Mike. If Chloe turns at the dog, she will turn wherever he happens to be. He stood very still and thought. A dog goes where he likes, and Chloe needed something that stayed.', 'He looked down the right street. A bus went by, and then it was gone. But at the far end stood something taller than every roof, right where it had always been.', 'The water tower! he said. It is easy to see, and it stays in one place. It was there when I was a baby! That is called a landmark, said Georgette. Back at the table, Mike drew the map again, with the tower in the dog\'s place.', 'On Saturday the doorbell rang. There stood Chloe with the map in her hand and Georgette behind her. I turned toward the tower, said Chloe. Easy!', 'And guess who was fast asleep by the park gate? she said. A big brown dog! Mike laughed. He gets around, said Mike, and that is why he is not on my map.', 'A map is a picture of a place from above. A landmark is easy to see and stays in one place, so it can show the way.'], more: [{ serial: 'CS1182', after: 2, alt: 'A small boy and a woman in a red coat at a high closed window, looking down at a gray street, square roofs and a green park' }, { serial: 'CS1183', after: 4, alt: 'A big brown dog asleep on a doorstep at a street corner' }, { serial: 'CS1184', after: 5, alt: 'A crossing guard holding up her stop sign at a street crossing while a small boy and a woman in a red coat cross hand in hand' }, { serial: 'CS1185', after: 6, alt: 'A small boy holding a paper map and staring at an empty doorstep at a street corner' }, { serial: 'CS1186', after: 10, alt: 'A small girl at a front door with a blue frame holding up a paper map, a woman in a red coat behind her and a small boy opening the door' }], audio: ['[cheerful] Chloe was coming to play at Mike\'s house on Saturday, for the very first time. She did not know the way there from Georgette\'s house. [in a husky little voice] I will draw her a map, said Mike.', '[calmly] He drew his house with its blue door, and he drew Georgette\'s house with its red gate. [in a warm, low voice] Those are fine houses, said Georgette, but where is the way between them?', '[calmly] Mike did not know how to draw a way. So Georgette took him up to her high window, and they looked down through the glass. [amazed] The street lay below like a gray ribbon. The roofs were squares, and the park was a green patch.', '[in a husky little voice] It looks like a picture, said Mike, a picture from above! [cheerful] He hurried back to the table and drew it all again, with a ribbon for the street and squares for the roofs.', '[calmly] Now for the corner where Chloe must turn. A big brown dog was sleeping on the step there, and Mike drew him with care, ears and all. [in a husky little voice] Turn at the dog, he said.', '[calmly] After lunch, Mike and Georgette walked the map, hand in hand, to test it. At the crossing, the crossing guard held up her stop sign, and the cars waited. [in a husky little voice] That is her job, said Mike, and the sign is her tool.', '[calmly] Soon they came to the corner. Mike looked at his map, and then he looked at the step. [worried] The step was empty. Far down the wrong street, a brown tail went wagging after a boy with a sandwich.', '[in a husky little voice] He moved! said Mike. If Chloe turns at the dog, she will turn wherever he happens to be. [thoughtful] He stood very still and thought. A dog goes where he likes, and Chloe needed something that stayed.', '[calmly] He looked down the right street. A bus went by, and then it was gone. [slowly] But at the far end stood something taller than every roof, right where it had always been.', '[excited] The water tower! he said. It is easy to see, and it stays in one place. It was there when I was a baby! [in a warm, low voice] That is called a landmark, said Georgette. [calmly] Back at the table, Mike drew the map again, with the tower in the dog\'s place.', '[cheerful] On Saturday the doorbell rang. There stood Chloe with the map in her hand and Georgette behind her. [in a bright, quick voice] I turned toward the tower, said Chloe. Easy!', '[in a bright, quick voice] And guess who was fast asleep by the park gate? she said. A big brown dog! [giggles] Mike laughed. He gets around, said Mike, and that is why he is not on my map.', '[slowly, warmly] A map is a picture of a place from above. A landmark is easy to see and stays in one place, so it can show the way.'] },
+    'arts-pk4': { title: 'The bird that would not stay', about: 'a birthday picture on blue paper, a box of yarn, shiny paper and jar lids, a door that let the wind in, and a nose that began to itch', art: 'CS1187', alt: 'A small girl at a kitchen table with a big sheet of blue paper and a box of red yarn, shiny paper and jar lids', cast: ['Chloe', 'Mike'], words: ['Tomorrow was Mike\'s birthday, and Chloe was making him a picture. On the kitchen table lay a big sheet of blue paper and a box of red yarn, shiny paper and jar lids.', 'It will be a bird, she said. She laid down a paper scrap for the body, a jar lid for the head and red yarn for the legs. She glued nothing yet, because she was still thinking.', 'Then Dad opened the back door to shake out the mat, and the wind came in. Oh no! The bird\'s legs slid up, and its head rolled away to its tail.', 'My bird! cried Chloe. She pushed every piece back and held it all down with both hands. Her arms got tired. Then her nose began to itch.', 'When she let go to scratch, her sleeve dragged the yarn. Chloe looked down, all ready to be cross, and then she looked again. The red legs stuck out behind now, like a tail. That is not a bird, she said. That is a fish!', 'Nobody had told her it could do that! She slid the jar lid up high, and it was a sun. Down it came again, and the fish had one big round eye. What I only lay down can move and change, she said.', 'Next came a boat, a hat and a very odd cat, and each one was gone a moment later. She did not mind at all. Then she made the bird again, a better bird, with shiny wings.', 'This is the one for Mike, she said, and I want it to stay. So she asked Dad for the glue. One hand held the paper still, and the other pressed each piece down.', 'When the glue was dry, Dad opened the back door again. The wind blew in, and not one piece moved. What we glue stays, said Chloe.', 'The next day, Mike looked at his present for a long time. I see a bird, he said, with a jar lid for a head. Then he asked something that looking could not show him. Why are its legs red?', 'Because it is a running bird, said Chloe, and running makes legs hot. I made it from yarn and paper and a lid. It was a fish first, and then a boat.', 'Mike turned the picture over. Where did the fish go? he asked. It is still in the box, said Chloe. Shall we make it? They made it four times that day, and they glued nothing at all.', 'What we glue stays, and what we only lay down can move and change. Think of an idea, make it, and then tell about it.'], more: [{ serial: 'CS1188', after: 2, alt: 'A man shaking a mat at an open back door while the wind blows yarn and paper scraps across blue paper on a kitchen table, a small girl reaching for them' }, { serial: 'CS1189', after: 3, alt: 'A small girl holding paper and yarn down on blue paper with both hands, her nose wrinkled' }, { serial: 'CS1190', after: 6, alt: 'A small girl laughing at a kitchen table and sliding a jar lid across blue paper, yarn and shiny paper scraps all around it' }, { serial: 'CS1191', after: 7, alt: 'A small girl holding blue paper still with one hand and pressing a piece of shiny paper down with the other, a man beside her with a glue stick' }, { serial: 'CS1192', after: 9, alt: 'A small boy holding a picture on blue paper and looking closely at it, a small girl watching him and waiting' }], audio: ['[cheerful] Tomorrow was Mike\'s birthday, and Chloe was making him a picture. On the kitchen table lay a big sheet of blue paper and a box of red yarn, shiny paper and jar lids.', '[in a bright, quick voice] It will be a bird, she said. [calmly] She laid down a paper scrap for the body, a jar lid for the head and red yarn for the legs. She glued nothing yet, because she was still thinking.', '[calmly] Then Dad opened the back door to shake out the mat, and the wind came in. [a puff of wind] Oh no! The bird\'s legs slid up, and its head rolled away to its tail.', '[upset] My bird! cried Chloe. [calmly] She pushed every piece back and held it all down with both hands. Her arms got tired. Then her nose began to itch.', '[calmly] When she let go to scratch, her sleeve dragged the yarn. Chloe looked down, all ready to be cross, and then she looked again. The red legs stuck out behind now, like a tail. [slowly] That is not a bird, she said. That is a fish!', '[amazed] Nobody had told her it could do that! She slid the jar lid up high, and it was a sun. Down it came again, and the fish had one big round eye. [in a bright, quick voice] What I only lay down can move and change, she said.', '[playful] Next came a boat, a hat and a very odd cat, and each one was gone a moment later. She did not mind at all. [warmly] Then she made the bird again, a better bird, with shiny wings.', '[in a bright, quick voice] This is the one for Mike, she said, and I want it to stay. [calmly] So she asked Dad for the glue. One hand held the paper still, and the other pressed each piece down.', '[calmly] When the glue was dry, Dad opened the back door again. The wind blew in, and not one piece moved. [in a bright, quick voice] What we glue stays, said Chloe.', '[calmly] The next day, Mike looked at his present for a long time. [in a husky little voice] I see a bird, he said, with a jar lid for a head. Then he asked something that looking could not show him. Why are its legs red?', '[in a bright, quick voice] Because it is a running bird, said Chloe, and running makes legs hot. I made it from yarn and paper and a lid. It was a fish first, and then a boat.', '[calmly] Mike turned the picture over. [in a husky little voice] Where did the fish go? he asked. [giggles] It is still in the box, said Chloe. Shall we make it? They made it four times that day, and they glued nothing at all.', '[slowly, warmly] What we glue stays, and what we only lay down can move and change. Think of an idea, make it, and then tell about it.'] },
     'talking-pk4': { title: 'Three things for the hens', about: 'three brown hens at the end of a yard, a blue cup, a boy who was very fast, and a job that had a first, a next and a last', art: 'CS1193', alt: 'A woman in a red coat and a small boy at the end of a yard beside a wire hen run with brown hens in it', cast: ['Frederick', 'Georgette'], words: ['Georgette had three brown hens at the end of her yard, and Frederick had come to help. I can do any job, he said, because I am very fast.', 'Then here is a job with three steps, said Georgette. First, get the blue cup from the shed. Next, fill it from the corn bin. Last, pour the corn into the long dish by the gate.', 'Frederick was off at the word shed. He came back with the blue cup held high. It was empty. He looked at the hens, and the hens looked at the cup.', 'What came after the cup? he asked. Georgette told him all three steps again, and this time he ran at the word bin. He filled the cup and stood there, with no idea where corn went next.', 'He could have asked a third time, but he scratched his head and thought instead. My feet go before my ears are done, he said slowly. That is the trouble!', 'So he made up a trick of his own. He held on to his shirt with both hands, so that his feet would wait. Please say it once more, he said, and he listened right to the end.', 'Then he said them to himself on three fingers. Cup, corn, dish. First, next, last. Off he went, and he did not need to be fast. The corn rattled into the long dish, and three hens came running.', 'Georgette came down the path. You fed the hens? she said, and her voice went up at the end, so Frederick knew she was asking. I fed the hens, he said, and his voice went down, because he was telling.', 'He said it once more, and he made one word strong. I fed the hens! It sounded just as proud as he felt.', 'Now I have three steps for you, said Frederick. First, open the gate. Next, go in. Last, shut the gate, so that no hen gets out. Open and shut are opposites, he added, in case she did not know.', 'Georgette set off at the word gate. She opened it and went in, and then she stood among the hens. What came last? she asked, and her eyes were twinkling.', 'Frederick ran and shut the gate himself. You went before your ears were done, he said. Hold on to your coat, listen to all three, and then say them to yourself!', 'So Georgette held her red coat with both hands, said her steps on three fingers, and did them in order. The hens, who had listened to none of it, ate every bit of the corn.', 'Listen to all three steps, say them to yourself, and then do them in order, first, next and last.'], more: [{ serial: 'CS1194', after: 2, alt: 'A small boy holding an empty blue cup up high in front of brown hens that look up at it' }, { serial: 'CS1195', after: 5, alt: 'A small boy standing still and holding on to his own shirt with both hands while a woman in a red coat talks to him' }, { serial: 'CS1196', after: 6, alt: 'A small boy pouring corn from a blue cup into a long dish while brown hens come running' }, { serial: 'CS1197', after: 10, alt: 'A woman in a red coat standing among brown hens inside a hen run with the gate open behind her, a small boy running toward the gate' }, { serial: 'CS1198', after: 12, alt: 'A woman in a red coat holding her coat with both hands beside a closed gate, a small boy beside her holding up fingers and brown hens eating from a long dish' }], audio: ['[cheerful] Georgette had three brown hens at the end of her yard, and Frederick had come to help. [in a soft, careful voice] I can do any job, he said, because I am very fast.', '[in a warm, low voice] Then here is a job with three steps, said Georgette. First, get the blue cup from the shed. Next, fill it from the corn bin. Last, pour the corn into the long dish by the gate.', '[calmly] Frederick was off at the word shed. He came back with the blue cup held high. It was empty. [playful] He looked at the hens, and the hens looked at the cup.', '[in a soft, careful voice] What came after the cup? he asked. [calmly] Georgette told him all three steps again, and this time he ran at the word bin. He filled the cup and stood there, with no idea where corn went next.', '[calmly] He could have asked a third time, but he scratched his head and thought instead. [in a soft, careful voice] My feet go before my ears are done, he said slowly. That is the trouble!', '[calmly] So he made up a trick of his own. He held on to his shirt with both hands, so that his feet would wait. [in a soft, careful voice] Please say it once more, he said, and he listened right to the end.', '[calmly] Then he said them to himself on three fingers. [whispering] Cup, corn, dish. First, next, last. [cheerful] Off he went, and he did not need to be fast. The corn rattled into the long dish, and three hens came running.', '[calmly] Georgette came down the path. [in a warm, low voice, rising at the end] You fed the hens? she said, and her voice went up at the end, so Frederick knew she was asking. [in a soft, careful voice] I fed the hens, he said, and his voice went down, because he was telling.', '[calmly] He said it once more, and he made one word strong. [proud, stressing the word fed] I fed the hens! It sounded just as proud as he felt.', '[in a soft, careful voice] Now I have three steps for you, said Frederick. First, open the gate. Next, go in. Last, shut the gate, so that no hen gets out. Open and shut are opposites, he added, in case she did not know.', '[calmly] Georgette set off at the word gate. She opened it and went in, and then she stood among the hens. [in a warm, low voice] What came last? she asked, and her eyes were twinkling.', '[in a soft, careful voice] Frederick ran and shut the gate himself. You went before your ears were done, he said. Hold on to your coat, listen to all three, and then say them to yourself!', '[warmly] So Georgette held her red coat with both hands, said her steps on three fingers, and did them in order. [playful] The hens, who had listened to none of it, ate every bit of the corn.', '[slowly, warmly] Listen to all three steps, say them to yourself, and then do them in order, first, next and last.'] },
-    'letters-pk4': { title: 'The list with no words', about: 'a shopping list of five big letters, a store whose signs were all in small ones, a letter Mike could not find anywhere, and a hope for doughnuts', art: 'CS1199', alt: 'A woman in a red coat handing a small paper list to a small boy beside a shopping cart at the door of a grocery store', cast: ['Mike', 'Georgette'], words: ['Georgette needed five things from the store, and her list had no words on it. It had five big letters. You know your letters, she told Mike, so you can be my finder.', 'The first letter was B. B, said Mike. Buh! I can hear its sound at the start of its name. Buh, buh, bananas! A yellow bunch went into the cart.', 'Next came M. Mike said its name slowly, and this time he heard the sound at the end. Mmm, he said. Mmm, milk! Georgette lifted the milk down from the cold shelf.', 'Then came S, with its sound at the end of its name too. Sss, soup, said Mike, but where was the soup? He looked up. Signs hung over the shelves, and every letter on them was small.', 'He found a small s quite easily. It is the same as big S, he said, only smaller. Under that sign stood rows and rows of soup.', 'The fourth letter was E. Mike looked for a small one with three straight arms, and no sign had it. He walked up one side of the store and down the other. This store has no E, he said.', 'Georgette waited and said nothing. Mike looked at the list again, and he thought about what E was for. E is for eggs, he said slowly, so I do not need the sign first. I can look for the eggs!', 'He found them beside the butter, in their gray boxes. A sign hung over them, and its first letter was small and round, with a little line inside. That round one is over the eggs, said Mike. So that one must be small e!', 'It is, said Georgette. Small e has a different shape from big E, and it is still the same letter. Mike looked at it hard, to keep it.', 'The last letter was W, and Mike said its name out loud. Double-u, duh. Duh, duh, doughnuts! He looked up at Georgette with very big eyes.', 'Georgette laughed. W does not say its sound in its name, she said, so listen for it in a word. Wuh, wagon, and wuh, window. Wuh, said Mike with a sigh, wuh, wuh, watermelon.', 'The watermelon was as big as a pillow, and Georgette lifted it in. A finder who learns a new letter has earned something, she said, and it need not be on the list. Mike knew the way, and he did not need a letter to find the doughnuts.', 'Some letters say their sound in their name, and for some we listen in a word. A small letter can have a different shape, and it is still the same letter.'], more: [{ serial: 'CS1200', after: 1, alt: 'A small boy lifting a yellow bunch of bananas into a shopping cart' }, { serial: 'CS1201', after: 5, alt: 'A small boy walking between tall store shelves and looking up and all around with a worried face' }, { serial: 'CS1202', after: 7, alt: 'A small boy pointing up from a shelf of gray egg boxes beside the butter' }, { serial: 'CS1203', after: 9, alt: 'A small boy looking up at a woman in a red coat with very big, hopeful eyes beside a shopping cart' }, { serial: 'CS1204', after: 11, alt: 'A woman in a red coat pushing a shopping cart with a big watermelon in it, a small boy running ahead of her down the store' }], audio: ['[cheerful] Georgette needed five things from the store, and her list had no words on it. It had five big letters. [in a warm, low voice] You know your letters, she told Mike, so you can be my finder.', '[calmly] The first letter was B. [in a husky little voice] B, said Mike. Buh! I can hear its sound at the start of its name. Buh, buh, bananas! [cheerful] A yellow bunch went into the cart.', '[calmly] Next came M. Mike said its name slowly, and this time he heard the sound at the end. [in a husky little voice, humming the sound] Mmm, he said. Mmm, milk! [calmly] Georgette lifted the milk down from the cold shelf.', '[calmly] Then came S, with its sound at the end of its name too. [in a husky little voice, hissing the sound] Sss, soup, said Mike, but where was the soup? [calmly] He looked up. Signs hung over the shelves, and every letter on them was small.', '[calmly] He found a small s quite easily. [in a husky little voice] It is the same as big S, he said, only smaller. [cheerful] Under that sign stood rows and rows of soup.', '[calmly] The fourth letter was E. Mike looked for a small one with three straight arms, and no sign had it. He walked up one side of the store and down the other. [worried] This store has no E, he said.', '[calmly] Georgette waited and said nothing. Mike looked at the list again, and he thought about what E was for. [in a husky little voice] E is for eggs, he said slowly, so I do not need the sign first. I can look for the eggs!', '[calmly] He found them beside the butter, in their gray boxes. A sign hung over them, and its first letter was small and round, with a little line inside. [slowly] That round one is over the eggs, said Mike. So that one must be small e!', '[in a warm, low voice] It is, said Georgette. Small e has a different shape from big E, and it is still the same letter. [calmly] Mike looked at it hard, to keep it.', '[calmly] The last letter was W, and Mike said its name out loud. [in a husky little voice] Double-u, duh. [hopeful] Duh, duh, doughnuts! [calmly] He looked up at Georgette with very big eyes.', '[laughing warmly] Georgette laughed. [in a warm, low voice] W does not say its sound in its name, she said, so listen for it in a word. Wuh, wagon, and wuh, window. [in a husky little voice, sighing] Wuh, said Mike with a sigh, wuh, wuh, watermelon.', '[cheerful] The watermelon was as big as a pillow, and Georgette lifted it in. [in a warm, low voice] A finder who learns a new letter has earned something, she said, and it need not be on the list. [giggles] Mike knew the way, and he did not need a letter to find the doughnuts.', '[slowly, warmly] Some letters say their sound in their name, and for some we listen in a word. A small letter can have a different shape, and it is still the same letter.'] },
-    'stories-pk4': { title: 'The longest word in the world', about: 'snow coming in the night, a list for the sledding hill, eight letters in one tight row, and a writer who could not read her own writing', art: 'CS1205', alt: 'A small girl at a window in the evening with a crayon and paper, the first snowflakes falling outside and a toy bear beside her', cast: ['Chloe', 'Frederick'], words: ['Snow was coming in the night, and tomorrow Chloe and Frederick were going to the sledding hill with Chloe\'s dad. I will need lots of things, said Chloe, and I will forget them all.', 'A list helps us remember, said Dad. So Chloe got a crayon and some paper. She could not write whole words yet, but she knew a way to begin.', 'She said hat, very slowly. She wrote H for its first sound and T for its last sound. Then she wrote S and D for her sled. C and P were for her cup, and B and R were for Bear, who loved snow.', 'She wrote fast, with every letter tight against the next one. Then she went to bed, very pleased with herself.', 'In the morning the whole world was white. Frederick came over with his boots on, and Chloe held up the list to pack by. It said H, T, S, D, C, P, B, R, all in one row.', 'That is the longest word in the world, said Frederick. What does it say? I do not know, said Chloe. I wrote it, and I cannot read it!', 'She could not see where one word stopped and the next one started. Dad was hunting for his gloves, so he was no help at all.', 'So Chloe put her finger under the first letter and said its sound. Then she said the sound of the next one. Huh, tuh, she said, and then faster, huh, tuh. Hat! she shouted. The hat stops right there!', 'She drew a fat line after the T. It looked like one more letter, and that was worse. She needed something to put between the words that was not a letter and not a line. What was left? Nothing was left. I can put nothing there! said Chloe.', 'On a new paper she wrote it all again. After every word, she laid her finger down and left a space as wide as that. Now it is four little words, said Frederick, and I can see where each one starts and stops.', 'Hat, sled, cup, Bear, read Chloe, and she hopped from word to word. They packed all four. At the hill the sled flew, the cup held warm cocoa, and Bear rode in front with snow on his ears.', 'That night, Chloe made a card for Dad. She drew the sled, and under it she wrote her name, the big C first and every letter after it in order. She left a wide space all around it, so that nobody could mix her up with a sled.', 'When we write, we leave a space between words, so a reader can see where each word starts and stops. A list helps us remember.'], more: [{ serial: 'CS1206', after: 3, alt: 'A small girl asleep in bed with a toy bear, a sheet of paper on the table beside her and snow falling at the window' }, { serial: 'CS1207', after: 5, alt: 'A small girl and a small boy in snow boots frowning at a list that the girl wrote and cannot read, a white snowy yard behind them through the door' }, { serial: 'CS1208', after: 7, alt: 'A small girl with her finger on a sheet of paper and her other arm up in the air, shouting with joy' }, { serial: 'CS1209', after: 10, alt: 'A small girl and a small boy flying down a snowy hill on a sled, a toy bear riding in front with snow on his ears and a man waiting at the bottom' }, { serial: 'CS1210', after: 11, alt: 'A small girl giving a folded card to a man in a kitchen in the evening, a cup of cocoa on the table' }], audio: ['[cheerful] Snow was coming in the night, and tomorrow Chloe and Frederick were going to the sledding hill with Chloe\'s dad. [in a bright, quick voice] I will need lots of things, said Chloe, and I will forget them all.', '[calmly] A list helps us remember, said Dad. So Chloe got a crayon and some paper. She could not write whole words yet, but she knew a way to begin.', '[slowly] She said hat, very slowly. She wrote H for its first sound and T for its last sound. [calmly] Then she wrote S and D for her sled. C and P were for her cup, and B and R were for Bear, who loved snow.', '[calmly] She wrote fast, with every letter tight against the next one. Then she went to bed, very pleased with herself.', '[amazed] In the morning the whole world was white. [calmly] Frederick came over with his boots on, and Chloe held up the list to pack by. It said H, T, S, D, C, P, B, R, all in one row.', '[in a soft, careful voice] That is the longest word in the world, said Frederick. What does it say? [in a bright, quick voice] I do not know, said Chloe. I wrote it, and I cannot read it!', '[worried] She could not see where one word stopped and the next one started. Dad was hunting for his gloves, so he was no help at all.', '[calmly] So Chloe put her finger under the first letter and said its sound. Then she said the sound of the next one. [slowly, sounding it out] Huh, tuh, she said, and then faster, huh, tuh. [excited] Hat! she shouted. The hat stops right there!', '[calmly] She drew a fat line after the T. It looked like one more letter, and that was worse. [thoughtful] She needed something to put between the words that was not a letter and not a line. What was left? Nothing was left. [in a bright, quick voice] I can put nothing there! said Chloe.', '[calmly] On a new paper she wrote it all again. After every word, she laid her finger down and left a space as wide as that. [in a soft, careful voice] Now it is four little words, said Frederick, and I can see where each one starts and stops.', '[in a bright, quick voice] Hat, sled, cup, Bear, read Chloe, and she hopped from word to word. [cheerful] They packed all four. At the hill the sled flew, the cup held warm cocoa, and Bear rode in front with snow on his ears.', '[warmly] That night, Chloe made a card for Dad. She drew the sled, and under it she wrote her name, the big C first and every letter after it in order. [playful] She left a wide space all around it, so that nobody could mix her up with a sled.', '[slowly, warmly] When we write, we leave a space between words, so a reader can see where each word starts and stops. A list helps us remember.'] },
-    'reading-1b': { title: 'Four lines on the fridge', about: 'an aunt at the dentist, four lines taped to her fridge, a fern that was already wet, a cat named Pickle, and a back door with a hand on its knob', art: 'CS1211', alt: 'A girl and a boy looking up at a sheet of paper taped to a fridge, a woman with a coffee cup at the kitchen table behind them', cast: ['Frederick'], words: ['Aunt Ruby had gone to the dentist, and she had left Imani in charge of everything. Frederick was in charge too. Imani\'s mom came along, but only, she said, to drink Aunt Ruby\'s coffee.', 'Four lines were taped to the fridge, and Imani read the first one fast. I watered the plants. Water the plants! she said, and she ran for the watering can.', 'Halfway to the fern, she stopped. Something in that line had not sounded like a job. She went back and looked at every letter. Watered, she read. It ends in E and D, so it is over, and Aunt Ruby did it already! The fern, which was very wet, looked glad.', 'Pickle is hiding in the, read Frederick, and he stopped at a long word. Imani covered half of it with her thumb. Bath, she read, and she moved her thumb. Tub. It is two little words joined. Bathtub!', 'And hiding ends in I, N and G, said Frederick, so it is still going on. Pickle is in there right now! They tiptoed to the bathroom, and two green eyes looked up from the tub. Aunt Ruby\'s cat did not come out.', 'She wants the yard, said Imani, and she read the third line on the run. Do open the back door. She had her hand on the knob before the line caught up with her.', 'Why would Aunt Ruby write that? It did not make sense, so Imani let go of the knob and walked back to the fridge.', 'This time she read every word. The first word was not do. It had an N and a T after it, with a tiny mark hanging between them. Don\'t, she read. The mark shows where a letter was left out. Do not open the back door!', 'Her knees felt funny. One little word had changed the whole picture. In the first picture, a cat sat in the sun. In the other one, a cat went over the fence and was gone.', 'Frederick read the last line slowly, to be safe. Give the goldfish two pinches. Pinches, he said. I hear two beats, so it is more than one pinch. And goldfish is gold and fish, said Imani. Two words joined again!', 'They gave two pinches, and not one flake more. Out came Pickle to watch the goldfish eat, and then she sat down by the back door, which stayed shut.', 'Aunt Ruby came home with her mouth still sleepy from the dentist. Did you read my note? she asked. Twice, said Imani, and the second time was the one that counted.', 'Read every word, because one little word can change the picture. If it does not make sense, stop, go back and fix it.'], more: [{ serial: 'CS1212', after: 2, alt: 'A girl stopped in the middle of a room with a watering can, looking back over her shoulder, a very wet fern on a stand in front of her' }, { serial: 'CS1213', after: 4, alt: 'Two green eyes and two gray ears looking up over the edge of a white bathtub, a girl and a boy peeking in at the bathroom door' }, { serial: 'CS1214', after: 5, alt: 'A girl with her hand on the knob of a closed back door, a gray cat sitting at her feet and looking up at the door' }, { serial: 'CS1215', after: 7, alt: 'A girl on her toes at a fridge with her finger under the first word of a line on a sheet of paper, her eyes wide' }, { serial: 'CS1216', after: 10, alt: 'A gray cat sitting by a closed back door and watching a goldfish bowl on a low table, a girl and a boy smiling beside it' }], audio: ['[cheerful] Aunt Ruby had gone to the dentist, and she had left Imani in charge of everything. Frederick was in charge too. Imani\'s mom came along, but only, she said, to drink Aunt Ruby\'s coffee.', '[calmly] Four lines were taped to the fridge, and Imani read the first one fast. I watered the plants. [in a clear, lively voice] Water the plants! she said, and she ran for the watering can.', '[calmly] Halfway to the fern, she stopped. Something in that line had not sounded like a job. She went back and looked at every letter. [in a clear, lively voice] Watered, she read. It ends in E and D, so it is over, and Aunt Ruby did it already! [playful] The fern, which was very wet, looked glad.', '[in a soft, careful voice] Pickle is hiding in the, read Frederick, and he stopped at a long word. [calmly] Imani covered half of it with her thumb. [in a clear, lively voice] Bath, she read, and she moved her thumb. Tub. It is two little words joined. Bathtub!', '[in a soft, careful voice] And hiding ends in I, N and G, said Frederick, so it is still going on. Pickle is in there right now! [hushed] They tiptoed to the bathroom, and two green eyes looked up from the tub. Aunt Ruby\'s cat did not come out.', '[in a clear, lively voice] She wants the yard, said Imani, [calmly] and she read the third line on the run. Do open the back door. She had her hand on the knob before the line caught up with her.', '[thoughtful] Why would Aunt Ruby write that? It did not make sense, so Imani let go of the knob and walked back to the fridge.', '[slowly] This time she read every word. The first word was not do. It had an N and a T after it, with a tiny mark hanging between them. [in a clear, lively voice] Don\'t, she read. The mark shows where a letter was left out. Do not open the back door!', '[hushed] Her knees felt funny. One little word had changed the whole picture. In the first picture, a cat sat in the sun. In the other one, a cat went over the fence and was gone.', '[in a soft, careful voice] Frederick read the last line slowly, to be safe. Give the goldfish two pinches. Pinches, he said. I hear two beats, so it is more than one pinch. [in a clear, lively voice] And goldfish is gold and fish, said Imani. Two words joined again!', '[cheerful] They gave two pinches, and not one flake more. Out came Pickle to watch the goldfish eat, and then she sat down by the back door, which stayed shut.', '[warmly] Aunt Ruby came home with her mouth still sleepy from the dentist. [in a slow, mumbling voice] Did you read my note? she asked. [in a clear, lively voice] Twice, said Imani, and the second time was the one that counted.', '[slowly, warmly] Read every word, because one little word can change the picture. If it does not make sense, stop, go back and fix it.'] },
-    'texas-1': { title: 'The star with four points', about: 'a paper flag for the school hall, stripes that were easy, a star that came out with four points and then six, and a letter in a book about Texas', art: 'CS1217', alt: 'A girl at a kitchen table setting out sheets of blue, white and red paper, scissors and glue, a woman in a red coat at the counter behind her', cast: ['Chloe', 'Frederick', 'Georgette'], words: ['Tomorrow was March 2, Texas Independence Day, and every first grader was bringing a paper flag for the school hall. Chloe meant to bring the best one. She set out blue, white and red paper on Georgette\'s kitchen table.', 'The stripes were easy. Blue stood tall down one side, with white beside it on top and red underneath. Blue is for loyal, white is for pure, and red is for brave, said Chloe as she glued.', 'Then came the one Lone Star, which had to have five points. Chloe drew one on white paper and cut it out. It had four. It looked like a kite.', 'Her next one had six points, like a snowflake. The third had five at last, but one point was so long that the star seemed to be pointing at the door.', 'Frederick sat across the table with his own flag. He knew a fold that made a star with one snip. Do you want me to, he began. No, thank you, said Chloe. Red is for brave, and I am doing it by myself.', 'Georgette said only that a book about Texas lay on the shelf, if anybody wanted a rest. Chloe did want a rest, because her scissors hand ached.', 'She turned the pages. Here was Stephen F. Austin, who kept trying. When one way did not work, he found another, until families had homes in Texas. Three stars are three tries, said Chloe, so he would like me.', 'The next page showed a letter in curly old writing, and Georgette read the words under it. William Travis led the people in the Alamo, and he wrote this letter to ask for help.', 'Chloe frowned at the letter with her chin on her fist. He was the leader, she said slowly, and he asked for help, and nobody says he was not brave. So asking must be a brave thing too, and maybe the hardest kind!', 'She slid off her chair, and it took her a moment to say it. Frederick, will you show me the fold? Frederick showed her gladly. He pointed, she folded, and she made the one snip herself.', 'Out fell a white star with five even points, and Chloe glued it in the middle of the blue. Then she saw that Frederick\'s stripes had gone on crooked. She held his ruler still while he set them straight.', 'In the morning, two flags hung side by side in the school hall. One star on each, said Frederick. And two of us in each star, said Chloe. That is the together part.', 'Red is for brave, and asking for help can be brave. The Lone Star stands for Texas, free and together.'], more: [{ serial: 'CS1218', after: 3, alt: 'A girl frowning at lopsided white paper stars on a kitchen table, scraps of white paper all around her' }, { serial: 'CS1219', after: 4, alt: 'A boy across a kitchen table holding out a folded piece of white paper to a girl who shakes her head' }, { serial: 'CS1220', after: 7, alt: 'A girl with her chin on her fist looking at an open book that shows an old letter, a woman in a red coat reading over her shoulder' }, { serial: 'CS1221', after: 9, alt: 'A boy pointing at a folded piece of white paper while a girl holds scissors ready to make one cut' }, { serial: 'CS1222', after: 11, alt: 'Two paper Texas flags hanging side by side on a school hall wall, a girl and a boy standing under them' }], audio: ['[cheerful] Tomorrow was March 2, Texas Independence Day, and every first grader was bringing a paper flag for the school hall. Chloe meant to bring the best one. She set out blue, white and red paper on Georgette\'s kitchen table.', '[calmly] The stripes were easy. Blue stood tall down one side, with white beside it on top and red underneath. [in a bright, quick voice] Blue is for loyal, white is for pure, and red is for brave, said Chloe as she glued.', '[calmly] Then came the one Lone Star, which had to have five points. Chloe drew one on white paper and cut it out. [playful] It had four. It looked like a kite.', '[calmly] Her next one had six points, like a snowflake. The third had five at last, but one point was so long that the star seemed to be pointing at the door.', '[calmly] Frederick sat across the table with his own flag. He knew a fold that made a star with one snip. [in a soft, careful voice] Do you want me to, he began. [in a bright, quick voice] No, thank you, said Chloe. Red is for brave, and I am doing it by myself.', '[in a warm, low voice] Georgette said only that a book about Texas lay on the shelf, if anybody wanted a rest. [calmly] Chloe did want a rest, because her scissors hand ached.', '[calmly] She turned the pages. Here was Stephen F. Austin, who kept trying. When one way did not work, he found another, until families had homes in Texas. [in a bright, quick voice] Three stars are three tries, said Chloe, so he would like me.', '[calmly] The next page showed a letter in curly old writing, and Georgette read the words under it. [in a warm, low voice] William Travis led the people in the Alamo, and he wrote this letter to ask for help.', '[thoughtful] Chloe frowned at the letter with her chin on her fist. [in a bright, quick voice] He was the leader, she said slowly, and he asked for help, and nobody says he was not brave. So asking must be a brave thing too, and maybe the hardest kind!', '[calmly] She slid off her chair, and it took her a moment to say it. [in a bright, quick voice] Frederick, will you show me the fold? [warmly] Frederick showed her gladly. He pointed, she folded, and she made the one snip herself.', '[delighted] Out fell a white star with five even points, and Chloe glued it in the middle of the blue. [calmly] Then she saw that Frederick\'s stripes had gone on crooked. She held his ruler still while he set them straight.', '[cheerful] In the morning, two flags hung side by side in the school hall. [in a soft, careful voice] One star on each, said Frederick. [in a bright, quick voice] And two of us in each star, said Chloe. That is the together part.', '[slowly, warmly] Red is for brave, and asking for help can be brave. The Lone Star stands for Texas, free and together.'] },
+    'letters-pk4': { title: 'The list with no words', about: 'a shopping list of five big letters, a store whose signs were all in small ones, a letter Mike could not find anywhere, and a hope for doughnuts', art: 'CS1199', alt: 'A woman in a red coat handing a small paper list to a small boy beside a shopping cart at the door of a grocery store', cast: ['Mike', 'Georgette'], words: ['Georgette needed five things from the store, and her list had no words on it. It had five big letters. You know your letters, she told Mike, so you can be my finder.', 'The first letter was B. B, said Mike. Buh! I can hear its sound at the start of its name. Buh, buh, bananas! A yellow bunch went into the cart.', 'Next came M. Mike said its name slowly, and this time he heard the sound at the end. Mmm, he said. Mmm, milk! Georgette lifted the milk down from the cold shelf.', 'Then came S, with its sound at the end of its name too. Sss, soup, said Mike, but where was the soup? He looked up. Signs hung over the shelves, and every letter on them was small.', 'He found a small s quite easily. It is the same as big S, he said, only smaller. Under that sign stood rows and rows of soup.', 'The fourth letter was E. Mike looked for a small one with three straight arms, and no sign had it. He walked up one side of the store and down the other. This store has no E, he said.', 'Georgette waited and said nothing. Mike looked at the list again, and he thought about what E was for. E is for eggs, he said slowly, so I do not need the sign first. I can look for the eggs!', 'He found them beside the butter, in their gray boxes. A sign hung over them, and its first letter was small and round, with a little line inside. That round one is over the eggs, said Mike. So that one must be small e!', 'It is, said Georgette. Small e has a different shape from big E, and it is still the same letter. Mike looked at it hard, to keep it.', 'The last letter was W, and Mike said its name out loud. Double-u. That name starts with duh! Duh, duh, doughnuts! He looked up at Georgette with very big eyes.', 'Georgette laughed. W does not say its sound in its name, she said, so listen for it in a word. Wuh, wagon, and wuh, window. Wuh, said Mike with a sigh, wuh, wuh, watermelon.', 'The watermelon was as big as a pillow, and Georgette lifted it in. A finder who learns a new letter has earned something, she said, and it need not be on the list. Mike knew the way, and he did not need a letter to find the doughnuts.', 'Some letters say their sound in their name, and for some we listen in a word. A small letter can have a different shape, and it is still the same letter.'], more: [{ serial: 'CS1200', after: 1, alt: 'A small boy lifting a yellow bunch of bananas into a shopping cart' }, { serial: 'CS1201', after: 5, alt: 'A small boy walking between tall store shelves and looking up and all around with a worried face' }, { serial: 'CS1202', after: 7, alt: 'A small boy pointing up from a shelf of gray egg boxes beside the butter' }, { serial: 'CS1203', after: 9, alt: 'A small boy looking up at a woman in a red coat with very big, hopeful eyes beside a shopping cart' }, { serial: 'CS1204', after: 11, alt: 'A woman in a red coat pushing a shopping cart with a big watermelon in it, a small boy running ahead of her down the store' }], audio: ['[cheerful] Georgette needed five things from the store, and her list had no words on it. It had five big letters. [in a warm, low voice] You know your letters, she told Mike, so you can be my finder.', '[calmly] The first letter was B. [in a husky little voice] B, said Mike. Buh! I can hear its sound at the start of its name. Buh, buh, bananas! [cheerful] A yellow bunch went into the cart.', '[calmly] Next came M. Mike said its name slowly, and this time he heard the sound at the end. [in a husky little voice, humming the sound] Mmm, he said. Mmm, milk! [calmly] Georgette lifted the milk down from the cold shelf.', '[calmly] Then came S, with its sound at the end of its name too. [in a husky little voice, hissing the sound] Sss, soup, said Mike, but where was the soup? [calmly] He looked up. Signs hung over the shelves, and every letter on them was small.', '[calmly] He found a small s quite easily. [in a husky little voice] It is the same as big S, he said, only smaller. [cheerful] Under that sign stood rows and rows of soup.', '[calmly] The fourth letter was E. Mike looked for a small one with three straight arms, and no sign had it. He walked up one side of the store and down the other. [worried] This store has no E, he said.', '[calmly] Georgette waited and said nothing. Mike looked at the list again, and he thought about what E was for. [in a husky little voice] E is for eggs, he said slowly, so I do not need the sign first. I can look for the eggs!', '[calmly] He found them beside the butter, in their gray boxes. A sign hung over them, and its first letter was small and round, with a little line inside. [slowly] That round one is over the eggs, said Mike. So that one must be small e!', '[in a warm, low voice] It is, said Georgette. Small e has a different shape from big E, and it is still the same letter. [calmly] Mike looked at it hard, to keep it.', '[calmly] The last letter was W, and Mike said its name out loud. [in a husky little voice] Double-u. That name starts with duh! [hopeful] Duh, duh, doughnuts! [calmly] He looked up at Georgette with very big eyes.', '[laughing warmly] Georgette laughed. [in a warm, low voice] W does not say its sound in its name, she said, so listen for it in a word. Wuh, wagon, and wuh, window. [in a husky little voice, sighing] Wuh, said Mike with a sigh, wuh, wuh, watermelon.', '[cheerful] The watermelon was as big as a pillow, and Georgette lifted it in. [in a warm, low voice] A finder who learns a new letter has earned something, she said, and it need not be on the list. [giggles] Mike knew the way, and he did not need a letter to find the doughnuts.', '[slowly, warmly] Some letters say their sound in their name, and for some we listen in a word. A small letter can have a different shape, and it is still the same letter.'] },
+    'stories-pk4': { title: 'The longest word in the world', about: 'snow coming in the night, a list for the sledding hill, eight letters in one tight row, and a writer who could not read her own writing', art: 'CS1205', alt: 'A small girl at a window in the evening with a crayon and paper, the first snowflakes falling outside and a toy bear beside her', cast: ['Chloe', 'Frederick'], words: ['Snow was coming in the night, and tomorrow Chloe and Frederick were going to the sledding hill with Chloe\'s dad. I will need lots of things, said Chloe, and I will forget them all.', 'A list helps us remember, said Dad. So Chloe got a crayon and some paper. She could not write whole words yet, but she knew a way to begin.', 'She said hat, very slowly. She wrote H for its first sound and T for its last sound. Then she wrote S and D for her sled. C and P were for her cup, and B and R were for Bear, who loved snow.', 'She wrote fast, with every letter tight against the next one. Then she went to bed, pleased with herself.', 'In the morning the whole world was white. Frederick came over with his boots on, and Chloe held up the list to pack by. It said H, T, S, D, C, P, B, R, all in one row.', 'That is the longest word in the world, said Frederick. What does it say? I do not know, said Chloe. I wrote it, and I cannot read it!', 'She could not see where one word stopped and the next one started. Dad was hunting for his gloves, so he was no help.', 'So Chloe put her finger under the first letter and said its sound. Then she said the sound of the next one. Huh, tuh, she said, and then faster, huh, tuh. Hat! she shouted. The hat stops right there!', 'She drew a fat line after the T. It looked like one more letter, and that was worse. She needed something to put between the words that was not a letter and not a line. What was left? Nothing was left. I can put nothing there! said Chloe.', 'On a new paper she wrote it all again. After every word, she laid her finger down and left a space that wide. Now it is four little words, said Frederick, and I can see where each one starts and stops.', 'Hat, sled, cup, Bear, read Chloe, and she hopped from word to word. They packed all four. At the hill Dad buckled on their helmets, so Bear got the hat. The sled flew, the cup held warm cocoa, and Bear rode in front.', 'That night, Chloe made a card for Dad. She drew the sled, and under it she wrote her name, the big C first and every letter after it in order. She left a wide space all around it, so that nobody could mix her up with a sled.', 'When we write, we leave a space between words, so a reader can see where each word starts and stops. A list helps us remember.'], more: [{ serial: 'CS1206', after: 3, alt: 'A small girl asleep in bed with a toy bear, a sheet of paper on the table beside her and snow falling at the window' }, { serial: 'CS1207', after: 5, alt: 'A small girl and a small boy in snow boots frowning at a list that the girl wrote and cannot read, a white snowy yard behind them through the door' }, { serial: 'CS1208', after: 7, alt: 'A small girl with her finger on a sheet of paper and her other arm up in the air, shouting with joy' }, { serial: 'CS1209', after: 10, alt: 'A small girl and a small boy in helmets flying down a snowy hill on a sled, a toy bear in a red hat riding in front and a man waiting at the bottom' }, { serial: 'CS1210', after: 11, alt: 'A small girl giving a folded card to a man in a kitchen in the evening, a cup of cocoa on the table' }], audio: ['[cheerful] Snow was coming in the night, and tomorrow Chloe and Frederick were going to the sledding hill with Chloe\'s dad. [in a bright, quick voice] I will need lots of things, said Chloe, and I will forget them all.', '[calmly] A list helps us remember, said Dad. So Chloe got a crayon and some paper. She could not write whole words yet, but she knew a way to begin.', '[slowly] She said hat, very slowly. She wrote H for its first sound and T for its last sound. [calmly] Then she wrote S and D for her sled. C and P were for her cup, and B and R were for Bear, who loved snow.', '[calmly] She wrote fast, with every letter tight against the next one. Then she went to bed, pleased with herself.', '[amazed] In the morning the whole world was white. [calmly] Frederick came over with his boots on, and Chloe held up the list to pack by. It said H, T, S, D, C, P, B, R, all in one row.', '[in a soft, careful voice] That is the longest word in the world, said Frederick. What does it say? [in a bright, quick voice] I do not know, said Chloe. I wrote it, and I cannot read it!', '[worried] She could not see where one word stopped and the next one started. Dad was hunting for his gloves, so he was no help.', '[calmly] So Chloe put her finger under the first letter and said its sound. Then she said the sound of the next one. [slowly, sounding it out] Huh, tuh, she said, and then faster, huh, tuh. [excited] Hat! she shouted. The hat stops right there!', '[calmly] She drew a fat line after the T. It looked like one more letter, and that was worse. [thoughtful] She needed something to put between the words that was not a letter and not a line. What was left? Nothing was left. [in a bright, quick voice] I can put nothing there! said Chloe.', '[calmly] On a new paper she wrote it all again. After every word, she laid her finger down and left a space that wide. [in a soft, careful voice] Now it is four little words, said Frederick, and I can see where each one starts and stops.', '[in a bright, quick voice] Hat, sled, cup, Bear, read Chloe, and she hopped from word to word. [cheerful] They packed all four. At the hill Dad buckled on their helmets, so Bear got the hat. The sled flew, the cup held warm cocoa, and Bear rode in front.', '[warmly] That night, Chloe made a card for Dad. She drew the sled, and under it she wrote her name, the big C first and every letter after it in order. [playful] She left a wide space all around it, so that nobody could mix her up with a sled.', '[slowly, warmly] When we write, we leave a space between words, so a reader can see where each word starts and stops. A list helps us remember.'] },
+    'reading-1b': { title: 'Four lines on the fridge', about: 'an aunt at the dentist, four lines taped to her fridge, a fern, a cat named Pickle, and a back door with a hand on its knob', art: 'CS1211', alt: 'A girl and a boy looking up at a sheet of paper taped to a fridge, a woman with a coffee cup at the kitchen table behind them', cast: ['Frederick'], words: ['Aunt Ruby had gone to the dentist, and she had left Imani in charge of everything. Frederick was in charge too. Imani\'s mom came along, but only, she said, to drink Aunt Ruby\'s coffee.', 'Four lines were taped to the fridge, and Imani read the first one fast. I watered the plants. Water the plants! she said, and she ran for the watering can.', 'Halfway to the fern, she stopped. Something in that line had not sounded like a job. She went back and looked at every letter. Watered, she read. It ends in E and D, so it is over, and Aunt Ruby did it already! The fern, which was very wet, looked glad.', 'Pickle is hiding in the, read Frederick, and he stopped at a long word. Imani covered half of it with her thumb. Bath, she read, and she moved her thumb. Tub. It is two little words joined. Bathtub!', 'And hiding ends in I, N and G, said Frederick, so it is still going on. Pickle is in there right now! They tiptoed to the bathroom, and two green eyes looked up from the tub. Aunt Ruby\'s cat did not come out.', 'She wants the yard, said Imani, and she read the third line on the run. Do open the back door. She had her hand on the knob before the line caught up with her.', 'Why would Aunt Ruby write that? It did not make sense, so Imani let go of the knob and walked back to the fridge.', 'This time she read every word. The first word was not do. It had an N and a T after it, with a tiny mark hanging between them. Don\'t, she read. The mark shows where a letter was left out. Do not open the back door!', 'Her knees felt funny. One little word had changed the whole picture. In the first picture, a cat sat in the sun. In the other one, a cat went over the fence and was gone.', 'Frederick read the last line slowly, to be safe. Give the goldfish two pinches. Pinches, he said. The ending is its own beat, so it is more than one pinch. And goldfish is gold and fish, said Imani. Two words joined again!', 'They gave two pinches, and not one flake more. Out came Pickle to watch the goldfish eat, and then she sat down by the back door, which stayed shut.', 'Aunt Ruby came home with her mouth still sleepy from the dentist. Did you read my note? she asked. Twice, said Imani, and the second time was the one that counted.', 'Read every word, because one little word can change the picture. If it does not make sense, stop, go back and fix it.'], more: [{ serial: 'CS1212', after: 2, alt: 'A girl stopped in the middle of a room with a watering can, looking back over her shoulder, a very wet fern on a stand in front of her' }, { serial: 'CS1213', after: 4, alt: 'Two green eyes and two gray ears looking up over the edge of a white bathtub, a girl and a boy peeking in at the bathroom door' }, { serial: 'CS1214', after: 5, alt: 'A girl with her hand on the knob of a closed back door, a gray cat sitting at her feet and looking up at the door' }, { serial: 'CS1215', after: 7, alt: 'A girl on her toes at a fridge with her finger under the first word of a line on a sheet of paper, her eyes wide' }, { serial: 'CS1216', after: 10, alt: 'A gray cat sitting by a closed back door and watching a goldfish in a glass tank on a low table, a girl and a boy smiling beside it' }], audio: ['[cheerful] Aunt Ruby had gone to the dentist, and she had left Imani in charge of everything. Frederick was in charge too. Imani\'s mom came along, but only, she said, to drink Aunt Ruby\'s coffee.', '[calmly] Four lines were taped to the fridge, and Imani read the first one fast. I watered the plants. [in a clear, lively voice] Water the plants! she said, and she ran for the watering can.', '[calmly] Halfway to the fern, she stopped. Something in that line had not sounded like a job. She went back and looked at every letter. [in a clear, lively voice] Watered, she read. It ends in E and D, so it is over, and Aunt Ruby did it already! [playful] The fern, which was very wet, looked glad.', '[in a soft, careful voice] Pickle is hiding in the, read Frederick, and he stopped at a long word. [calmly] Imani covered half of it with her thumb. [in a clear, lively voice] Bath, she read, and she moved her thumb. Tub. It is two little words joined. Bathtub!', '[in a soft, careful voice] And hiding ends in I, N and G, said Frederick, so it is still going on. Pickle is in there right now! [hushed] They tiptoed to the bathroom, and two green eyes looked up from the tub. Aunt Ruby\'s cat did not come out.', '[in a clear, lively voice] She wants the yard, said Imani, [calmly] and she read the third line on the run. Do open the back door. She had her hand on the knob before the line caught up with her.', '[thoughtful] Why would Aunt Ruby write that? It did not make sense, so Imani let go of the knob and walked back to the fridge.', '[slowly] This time she read every word. The first word was not do. It had an N and a T after it, with a tiny mark hanging between them. [in a clear, lively voice] Don\'t, she read. The mark shows where a letter was left out. Do not open the back door!', '[hushed] Her knees felt funny. One little word had changed the whole picture. In the first picture, a cat sat in the sun. In the other one, a cat went over the fence and was gone.', '[in a soft, careful voice] Frederick read the last line slowly, to be safe. Give the goldfish two pinches. Pinches, he said. The ending is its own beat, so it is more than one pinch. [in a clear, lively voice] And goldfish is gold and fish, said Imani. Two words joined again!', '[cheerful] They gave two pinches, and not one flake more. Out came Pickle to watch the goldfish eat, and then she sat down by the back door, which stayed shut.', '[warmly] Aunt Ruby came home with her mouth still sleepy from the dentist. [in a slow, mumbling voice] Did you read my note? she asked. [in a clear, lively voice] Twice, said Imani, and the second time was the one that counted.', '[slowly, warmly] Read every word, because one little word can change the picture. If it does not make sense, stop, go back and fix it.'] },
+    'texas-1': { title: 'The star with four points', about: 'a paper flag for the school hall, stripes that were easy, a star that came out with four points and then six, and a letter in a book about Texas', art: 'CS1217', alt: 'A girl at a kitchen table setting out sheets of blue, white and red paper, scissors and glue, a woman in a red coat at the counter behind her', cast: ['Chloe', 'Frederick', 'Georgette'], words: ['Tomorrow was March 2, Texas Independence Day, and every first grader was bringing a paper flag for the school hall. Chloe meant to bring the best one. She set out blue, white and red paper on Georgette\'s kitchen table.', 'The stripes were easy. Blue stood tall down one side, with white beside it on top and red underneath. Blue is for loyal, white is for pure, and red is for brave, said Chloe as she glued.', 'Then came the one Lone Star, which had to have five points. Chloe drew one on white paper and cut it out. It had four. It looked like a kite.', 'Her next one had six points, like a snowflake. The third had five at last, but one point was so long that the star seemed to be pointing at the door.', 'Frederick sat across the table with his own flag. He knew a fold that made a star with one snip. Do you want me to, he began. No, thank you, said Chloe. Red is for brave, and I am doing it by myself.', 'Georgette said only that a book about Texas lay on the shelf, if anybody wanted a rest. Chloe did want a rest, because her scissors hand ached.', 'She turned the pages. Here was Stephen F. Austin, who kept trying. When one way did not work, he found another, until families had homes in Texas. Three stars are three tries, said Chloe, so he would like me.', 'The next page showed a letter in curly old writing, and Georgette read the words under it. William Travis led the people in the Alamo, and he wrote this letter to ask for help.', 'Chloe frowned at the letter with her chin on her fist. He was the leader, she said slowly, and he asked for help, and nobody says he was not brave. So asking must be a brave thing too, and maybe the hardest kind!', 'She slid off her chair, and it took her a moment to say it. Frederick, will you show me the fold? Frederick showed her gladly. He pointed, she folded, and she made the one snip herself.', 'Out fell a white star with five even points, and Chloe glued it in the middle of the blue. Then she saw that Frederick\'s stripes had gone on crooked. She held his ruler still while he set them straight.', 'In the morning, two flags hung side by side in the school hall. One star on each, said Frederick. And two of us in each flag, said Chloe. That is the together part.', 'Red is for brave, and asking for help can be brave. The Lone Star stands for Texas, free and together.'], more: [{ serial: 'CS1218', after: 3, alt: 'A girl frowning at lopsided white paper stars on a kitchen table, scraps of white paper all around her' }, { serial: 'CS1219', after: 4, alt: 'A boy across a kitchen table holding out a folded piece of white paper to a girl who shakes her head' }, { serial: 'CS1220', after: 7, alt: 'A girl with her chin on her fist looking at an open book that shows an old letter, a woman in a red coat reading over her shoulder' }, { serial: 'CS1221', after: 9, alt: 'A boy pointing at a folded piece of white paper while a girl holds scissors ready to make one cut' }, { serial: 'CS1222', after: 11, alt: 'Two paper Texas flags hanging side by side on a school hall wall, a girl and a boy standing under them' }], audio: ['[cheerful] Tomorrow was March 2, Texas Independence Day, and every first grader was bringing a paper flag for the school hall. Chloe meant to bring the best one. She set out blue, white and red paper on Georgette\'s kitchen table.', '[calmly] The stripes were easy. Blue stood tall down one side, with white beside it on top and red underneath. [in a bright, quick voice] Blue is for loyal, white is for pure, and red is for brave, said Chloe as she glued.', '[calmly] Then came the one Lone Star, which had to have five points. Chloe drew one on white paper and cut it out. [playful] It had four. It looked like a kite.', '[calmly] Her next one had six points, like a snowflake. The third had five at last, but one point was so long that the star seemed to be pointing at the door.', '[calmly] Frederick sat across the table with his own flag. He knew a fold that made a star with one snip. [in a soft, careful voice] Do you want me to, he began. [in a bright, quick voice] No, thank you, said Chloe. Red is for brave, and I am doing it by myself.', '[in a warm, low voice] Georgette said only that a book about Texas lay on the shelf, if anybody wanted a rest. [calmly] Chloe did want a rest, because her scissors hand ached.', '[calmly] She turned the pages. Here was Stephen F. Austin, who kept trying. When one way did not work, he found another, until families had homes in Texas. [in a bright, quick voice] Three stars are three tries, said Chloe, so he would like me.', '[calmly] The next page showed a letter in curly old writing, and Georgette read the words under it. [in a warm, low voice] William Travis led the people in the Alamo, and he wrote this letter to ask for help.', '[thoughtful] Chloe frowned at the letter with her chin on her fist. [in a bright, quick voice] He was the leader, she said slowly, and he asked for help, and nobody says he was not brave. So asking must be a brave thing too, and maybe the hardest kind!', '[calmly] She slid off her chair, and it took her a moment to say it. [in a bright, quick voice] Frederick, will you show me the fold? [warmly] Frederick showed her gladly. He pointed, she folded, and she made the one snip herself.', '[delighted] Out fell a white star with five even points, and Chloe glued it in the middle of the blue. [calmly] Then she saw that Frederick\'s stripes had gone on crooked. She held his ruler still while he set them straight.', '[cheerful] In the morning, two flags hung side by side in the school hall. [in a soft, careful voice] One star on each, said Frederick. [in a bright, quick voice] And two of us in each flag, said Chloe. That is the together part.', '[slowly, warmly] Red is for brave, and asking for help can be brave. The Lone Star stands for Texas, free and together.'] },
 };
 function courseStoryFor(courseId) { return COURSE_STORIES[courseId] || null; }
 const MASTERY_STORIES = {
@@ -159114,7 +159684,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2027-01-01 09:29 AM CST';
+const BUILD_STAMP = '2027-01-01 10:10 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -197588,7 +198158,9 @@ const KID_ANIMATION = () => `
    px on a phone), so the page's wobble swung a Step on the Circles chip about 30 px, out of its cell (pass MK, the second read). */
 @keyframes edu-wobble-chip { 0%, 100% { transform: translateX(0) rotate(0deg); } 20% { transform: translateX(-1.6px) rotate(-8deg); } 40% { transform: translateX(1.6px) rotate(8deg); } 60% { transform: translateX(-1px) rotate(-4deg); } 80% { transform: translateX(1px) rotate(4deg); } }
 .edu-wobble-chip { animation: edu-wobble-chip 0.55s ease-in-out; }
-/* All Aboard (pass QZ): a full train waits while its words are said, then rolls off the way its engine faces. */
+/* Push It or Pull It (pass RC): from the third toy on, its two pictures leave out the arrow that says which way the toy goes. */
+        .edu-no-arrow [data-on1="arrow"] { display: none; }
+        /* All Aboard (pass QZ): a full train waits while its words are said, then rolls off the way its engine faces. */
 .edu-gc-leave { animation: edu-gc-leave 2.2s ease-in 0.5s both; }
 @keyframes edu-gc-leave { from { transform: translateX(0); } to { transform: translateX(-115%); } }
 /* An SVG piece that takes taps keeps the browser's focus ring for the keyboard only (pass MM, Find the Letter in the real page):
@@ -204348,7 +204920,7 @@ function KidMouth({ k, feel }) {
         react_1.default.createElement("path", { d: "M43.2 61.4 Q50 63 56.8 61.4 Q55.2 67.6 50 67.8 Q44.8 67.6 43.2 61.4 Z", fill: k.mouth }),
         react_1.default.createElement("path", { d: "M44.4 62 Q50 63.4 55.6 62 L55 63.8 Q50 65 45 63.8 Z", fill: "#FFFFFF" }));
 }
-function KidFace({ k, feel = 'happy' }) {
+function KidFace({ k, feel = 'happy', blank = false }) {
     const ear = react_1.default.createElement("g", null,
         react_1.default.createElement("path", { d: "M28 44.4 C23.6 42.8 21.6 47.6 23 51.4 C24 54 26 55.6 28.8 55 Z", fill: k.skin, stroke: k.line, strokeWidth: "1.2", strokeLinejoin: "round" }),
         react_1.default.createElement("path", { d: "M26.8 47.4 C24.8 47.4 24.6 50.4 26.2 52.2", fill: "none", stroke: k.shade, strokeWidth: "1.3", strokeLinecap: "round" }));
@@ -204361,11 +204933,12 @@ function KidFace({ k, feel = 'happy' }) {
         react_1.default.createElement("ellipse", { cx: "36.6", cy: "57", rx: "4.6", ry: "2.8", fill: "#EE8F7E", opacity: "0.38" }),
         react_1.default.createElement("ellipse", { cx: "63.4", cy: "57", rx: "4.6", ry: "2.8", fill: "#EE8F7E", opacity: "0.38" }),
         k.front,
-        react_1.default.createElement(KidBrows, { k: k, feel: feel }),
-        react_1.default.createElement(KidFeelingEyes, { k: k, feel: feel }),
-        react_1.default.createElement("path", { d: "M51.6 52 Q53.6 56 51 57.4 Q49.8 58 48.4 57.4", fill: "none", stroke: k.shade, strokeWidth: "1.5", strokeLinecap: "round" }),
-        react_1.default.createElement(KidMouth, { k: k, feel: feel }),
-        feel === 'sad' && react_1.default.createElement("path", { d: "M38.4 53.6 C37 56.4 36.4 58 37.6 59.2 C38.8 60.2 40.4 59.4 40.2 57.8 C40 56.6 39.2 55.2 38.4 53.6 Z", fill: "#7FB6E8", stroke: "#4E86BC", strokeWidth: "0.8" })));
+        !blank && react_1.default.createElement("g", null,
+            react_1.default.createElement(KidBrows, { k: k, feel: feel }),
+            react_1.default.createElement(KidFeelingEyes, { k: k, feel: feel }),
+            react_1.default.createElement("path", { d: "M51.6 52 Q53.6 56 51 57.4 Q49.8 58 48.4 57.4", fill: "none", stroke: k.shade, strokeWidth: "1.5", strokeLinecap: "round" }),
+            react_1.default.createElement(KidMouth, { k: k, feel: feel }),
+            feel === 'sad' && react_1.default.createElement("path", { d: "M38.4 53.6 C37 56.4 36.4 58 37.6 59.2 C38.8 60.2 40.4 59.4 40.2 57.8 C40 56.6 39.2 55.2 38.4 53.6 Z", fill: "#7FB6E8", stroke: "#4E86BC", strokeWidth: "0.8" }))));
 }
 const KID_LOOKS = [
     { skin: '#F5CBA7', shade: '#E0A882', line: '#C98E68', brow: '#6B4026', mouth: '#B5524A', shirt: '#F08C4A', shirtShade: '#D6733A',
@@ -206250,11 +206823,33 @@ function SetGame({ round, onScore = null, demo = false }) {
         react_1.default.createElement(Done, { show: done })));
 }
 const PARTY_SHELF = { 3: [3], 4: [2, 2], 5: [3, 2], 6: [3, 3] };
+const WAGON_PLACES = [[25, 80], [50, 80], [75, 80]];
+const BOOK_PLACES = [[19, 80], [50, 80], [81, 80]];
+const STEPS_WORDS = { party: { hint: 'Listen to both steps. Then do them in order.', what: 'Pair', all: 'Five pairs brought' }, wagon: { hint: 'Listen to all three steps. Then do them in order.', what: 'Load', all: 'Four loads at the park' }, book: { hint: 'What happened first, next and last?', what: 'Book', all: 'Four books fixed' } };
+function LoosePage({ id, s }) { return react_1.default.createElement("g", null,
+    react_1.default.createElement("rect", { x: "0.6", y: "0.6", width: s - 1.2, height: s - 1.2, rx: "1.6", fill: "#FFFFFF", stroke: "#2E2E2E", strokeWidth: "0.8" }),
+    react_1.default.createElement("g", { transform: `translate(${s * 0.1} ${s * 0.1})` },
+        react_1.default.createElement(IconPic, { name: bookPage(id).icon, size: s * 0.8 }))); }
+function WagonBed() {
+    return react_1.default.createElement("g", null,
+        react_1.default.createElement("path", { d: "M93 72 Q97 66 97 58", fill: "none", stroke: "#4A4F55", strokeWidth: "2", strokeLinecap: "round" }),
+        react_1.default.createElement("rect", { x: "7", y: "68", width: "87", height: "25", rx: "3", fill: "#D94A3D", stroke: "#2E2E2E", strokeWidth: "0.9" }),
+        react_1.default.createElement("rect", { x: "10", y: "70.5", width: "81", height: "19", rx: "2", fill: "#F7D9CF", stroke: "#2E2E2E", strokeWidth: "0.6" }),
+        [22, 78].map((x) => react_1.default.createElement("g", { key: x },
+            react_1.default.createElement("circle", { cx: x, cy: "95", r: "7", fill: "#4A4F55", stroke: "#2E2E2E", strokeWidth: "0.9" }),
+            react_1.default.createElement("circle", { cx: x, cy: "95", r: "2.6", fill: "#F2C230" }))));
+}
+function OpenBook() { return react_1.default.createElement("g", null,
+    react_1.default.createElement("rect", { x: "1.5", y: "61", width: "97", height: "38", rx: "3", fill: "#3F78B4", stroke: "#2E2E2E", strokeWidth: "0.9" }),
+    react_1.default.createElement("path", { d: "M4 64 Q19 60.5 34.5 64 V96 Q19 92.5 4 96 Z M34.5 64 Q50 60.5 65.5 64 V96 Q50 92.5 34.5 96 Z M65.5 64 Q81 60.5 96 64 V96 Q81 92.5 65.5 96 Z", fill: "#FFFDF5", stroke: "#2E2E2E", strokeWidth: "0.7", strokeLinejoin: "round" })); }
 const partySpots = (n) => { const rows = PARTY_SHELF[n]; return rows.flatMap((c, r) => Array.from({ length: c }, (_, i) => [50 + (i - (c - 1) / 2) * (c === 2 ? 36 : 30), rows.length === 1 ? 29.5 : r ? 41 : 16])); };
 const PARTY_PLACES = [[30, 87], [70, 87]];
 const partyBack = (i) => [9.5 + i * 9, 67.5];
-function StepsGame({ round, onScore = null, demo = false }) {
-    const rounds = (0, react_1.useMemo)(() => stepsRounds(round), [round]);
+function StepsGame({ game, round, onScore = null, demo = false }) {
+    const rounds = (0, react_1.useMemo)(() => stepsDeal(game, round), [game, round]);
+    const set = rounds[0].set || 'party';
+    const W = STEPS_WORDS[set];
+    const places = set === 'wagon' ? WAGON_PLACES : set === 'book' ? BOOK_PLACES : PARTY_PLACES;
     const [k, setK] = (0, react_1.useState)(0);
     const [brought, setBrought] = (0, react_1.useState)([]);
     const [sign, setSign] = (0, react_1.useState)(null);
@@ -206267,6 +206862,7 @@ function StepsGame({ round, onScore = null, demo = false }) {
     const timer = (0, react_1.useRef)(null);
     const calm = prefersReducedMotion();
     const voice = canSpeak();
+    const [rolling, setRolling] = (0, react_1.useState)(false);
     const lastTap = (0, react_1.useRef)(null);
     const q = rounds[Math.min(k, rounds.length - 1)];
     const spots = partySpots(q.shelf.length);
@@ -206274,6 +206870,8 @@ function StepsGame({ round, onScore = null, demo = false }) {
     (0, react_1.useEffect)(() => { clearTimeout(timer.current); setBrought([]); setSign(null); setDrag(null); setClean(true); speak(stepsSay('ask', q)); return () => clearTimeout(timer.current); }, [q]);
     (0, react_1.useEffect)(() => { if (done && onScore && firstTime > 0)
         onScore(firstTime, 'high'); }, [done]);
+    (0, react_1.useEffect)(() => { setRolling(false); if (sign !== 'right')
+        return undefined; const t = setTimeout(() => setRolling(true), 1500); return () => clearTimeout(t); }, [sign, k]);
     (0, react_1.useEffect)(() => { if (sign !== 'right' || done)
         return undefined; return afterSaid(stepsSay('right', q), () => { if (k + 1 >= rounds.length) {
         setDone(true);
@@ -206290,8 +206888,11 @@ function StepsGame({ round, onScore = null, demo = false }) {
         if (typeof playTap === 'function')
             playTap();
         setBrought(r.brought);
-        if (r.sign === 'lands')
+        if (r.sign === 'lands') {
+            if (set === 'book')
+                speak(`${capFirst(bookPage(thing).says)}.`);
             return;
+        }
         setSign(r.sign);
         if (r.sign === 'right') {
             setFirstTime((n) => n + (clean ? 1 : 0));
@@ -206325,29 +206926,45 @@ function StepsGame({ round, onScore = null, demo = false }) {
         else if (tapped || y > 56)
             bring(thing);
     };
-    const size = q.shelf.length > 4 ? 21 : q.shelf.length > 3 ? 23 : 28;
+    const size = set === 'book' ? (q.shelf.length > 3 ? 24 : 27) : q.shelf.length > 4 ? 21 : q.shelf.length > 3 ? 23 : 28;
+    const roll = set === 'wagon' && rolling && !done && !calm;
     const taken = rounds.slice(0, k).flatMap((r) => r.want);
     const spot = (thing, i) => { if (drag && drag.thing === thing)
-        return [drag.x, drag.y]; const p = brought.indexOf(thing); return p >= 0 ? PARTY_PLACES[p] : spots[i]; };
+        return [drag.x, drag.y]; const p = brought.indexOf(thing); return p >= 0 ? places[p] : spots[i]; };
     const demoThing = demo && !sign ? q.want[brought.length] : null;
     const wrong = sign === 'order' || sign === 'wrong';
-    const words = done ? `Five pairs brought${firstTime ? `, ${firstTime} right the first time` : ''}. Tap the round arrow for more.` : sign ? stepsSay(sign, q) : voice ? 'Listen to both steps. Then do them in order.' : stepsSay('ask', q);
+    const words = done ? `${W.all}${firstTime ? `, ${firstTime} right the first time` : ''}. Tap the round arrow for more.` : sign ? stepsSay(sign, q) : voice && set !== 'book' ? W.hint : stepsSay('ask', q);
     const all = rounds.flatMap((r) => r.want);
     const again = () => speak(stepsSay('ask', q));
     useAskAgain(again, `${k}|${brought.join()}|${sign}|${drag ? 1 : 0}`, demo || !!sign || done);
     return (react_1.default.createElement("div", { className: "edu-game-box", style: { ...GAME_BOX, ...GB_BOX, padding: 12 }, "data-steps-want": done ? '' : q.want.join(' '), "data-right-hold": sign === 'right' && !done ? '' : undefined },
-        react_1.default.createElement(SpokenRow, { margin: "0 0 6px", minHeight: 44, texts: [...(voice ? ['Listen to both steps. Then do them in order.'] : []), ...['right', 'order', 'wrong', 'ask'].map((s) => stepsSay(s, q))], sizeAs: (s) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' } }, s), speaker: !sign && !done && canSpeak() && react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: again }) },
+        react_1.default.createElement(SpokenRow, { margin: "0 0 6px", minHeight: 44, texts: [...(voice ? [W.hint] : []), ...['right', 'order', 'wrong', 'ask'].map((s) => stepsSay(s, q))], sizeAs: (s) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' } }, s), speaker: !sign && !done && canSpeak() && react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: again }) },
             react_1.default.createElement("p", { "data-demo-look": "", "data-steps-words": "", style: { margin: 0, fontSize: 18, fontWeight: 700, color: sign === 'right' && !done ? B.green : B.ink, textAlign: 'center' } }, words)),
-        !voice && !done && react_1.default.createElement("div", { "data-steps-shown": "", role: "img", "aria-label": stepsSay('ask', q), style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, margin: '0 0 6px' } }, q.want.map((t, i) => react_1.default.createElement(react_1.default.Fragment, { key: t },
-            i === 1 && react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "24", height: "24", "aria-hidden": "true" },
+        !voice && !done && set !== 'book' && react_1.default.createElement("div", { "data-steps-shown": "", role: "img", "aria-label": stepsSay('ask', q), style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, margin: '0 0 6px' } }, q.want.map((t, i) => react_1.default.createElement(react_1.default.Fragment, { key: t },
+            i > 0 && react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "24", height: "24", "aria-hidden": "true" },
                 react_1.default.createElement("path", { d: "M3 12h16M13 6l6 6-6 6", fill: "none", stroke: B.ink, strokeWidth: "2.6", strokeLinecap: "round", strokeLinejoin: "round" })),
             react_1.default.createElement("span", { style: { display: 'inline-flex', alignItems: 'center', gap: 4 } },
                 react_1.default.createElement("b", { style: { fontSize: 18 } }, i + 1),
-                react_1.default.createElement(IconPic, { name: t, size: 46 }))))),
-        react_1.default.createElement("svg", { ref: scene, viewBox: "0 0 100 104", style: GB_SCENE, role: "group", "aria-label": done ? 'A party table with everything on it' : 'A shelf of things, and a table', onPointerMove: carry, onPointerUp: letGo, onPointerCancel: () => setDrag(null) },
+                react_1.default.createElement(IconPic, { name: t, size: q.want.length > 2 ? 34 : 46 }))))),
+        react_1.default.createElement("svg", { ref: scene, viewBox: "0 0 100 104", style: GB_SCENE, role: "group", "aria-label": set === 'wagon' ? (done ? 'A picnic in the park with everything on the grass' : 'A shelf of things, and a wagon') : set === 'book' ? (done ? 'Four fixed books' : 'Loose pages, and an open book') : done ? 'A party table with everything on it' : 'A shelf of things, and a table', onPointerMove: carry, onPointerUp: letGo, onPointerCancel: () => setDrag(null) },
             react_1.default.createElement("rect", { width: "100", height: "104", rx: "5", fill: "#FBF1DC" }),
-            react_1.default.createElement("path", { d: "M0 74 H100 V99 Q100 104 95 104 H5 Q0 104 0 99 Z", fill: "#E7D3AE" }),
-            done ? (react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M0 74 H100 V99 Q100 104 95 104 H5 Q0 104 0 99 Z", fill: set === 'wagon' ? '#BFD9A4' : '#E7D3AE' }),
+            done && set === 'wagon' ? (react_1.default.createElement("g", null,
+                react_1.default.createElement("rect", { width: "100", height: "60", rx: "5", fill: "#CFE8F5" }),
+                react_1.default.createElement("rect", { y: "50", width: "100", height: "54", rx: "5", fill: "#A9CF8B" }),
+                react_1.default.createElement("g", { transform: "translate(0 20)" },
+                    react_1.default.createElement(IconPic, { name: "tree", size: 34 })),
+                react_1.default.createElement("g", { transform: "translate(80 2)" },
+                    react_1.default.createElement(IconPic, { name: "sun", size: 17 })),
+                [[42, 2], [64, 1], [86, 3]].map(([x, who], i) => react_1.default.createElement("g", { key: x, className: calm ? undefined : 'edu-rise', style: { animationDelay: `${i * 0.15}s` } },
+                    react_1.default.createElement("g", { transform: `translate(${x - 13} 30) scale(0.28)` },
+                        react_1.default.createElement(KidFace, { k: picnicKids()[who] })))),
+                react_1.default.createElement("path", { d: "M5 63 H95 L99 101 H1 Z", fill: "#FFFFFF", stroke: "#C0503F", strokeWidth: "1.4", strokeLinejoin: "round" }))) : done && set === 'book' ? (react_1.default.createElement("g", null, rounds.map((r, i) => react_1.default.createElement("g", { key: r.want[0], className: calm ? undefined : 'edu-rise', style: { animationDelay: `${i * 0.15}s` } },
+                react_1.default.createElement("g", { transform: `translate(${i % 2 ? 53 : 9} ${i < 2 ? 5 : 54})` },
+                    react_1.default.createElement("rect", { width: "38", height: "45", rx: "2.4", fill: PICNIC_CUPS[i % PICNIC_CUPS.length], stroke: "#2E2E2E", strokeWidth: "0.9" }),
+                    react_1.default.createElement("path", { d: "M5 0.6 V44.4", stroke: "#2E2E2E", strokeWidth: "0.7" }),
+                    react_1.default.createElement("g", { transform: "translate(8 9)" },
+                        react_1.default.createElement(LoosePage, { id: r.want[2], s: 27 }))))))) : set === 'book' ? null : done ? (react_1.default.createElement("g", null,
                 react_1.default.createElement("path", { d: "M2 5 Q50 21 98 5", fill: "none", stroke: "#6B5A3A", strokeWidth: "0.9" }),
                 [8, 20, 32, 44, 56, 68, 80, 92].map((x, i) => { const y = 5 + 7.9 * (1 - ((x - 50) / 48) ** 2); return react_1.default.createElement("path", { key: x, d: `M${x - 4.4} ${y} L${x + 4.4} ${y} L${x} ${y + 8.4} Z`, fill: PICNIC_CUPS[i % PICNIC_CUPS.length], stroke: "#2E2E2E", strokeWidth: "0.5", strokeLinejoin: "round" }); }),
                 [[20, 2], [50, 1], [80, 3]].map(([x, who], i) => react_1.default.createElement("g", { key: x, className: calm ? undefined : 'edu-rise', style: { animationDelay: `${i * 0.15}s` } },
@@ -206356,25 +206973,31 @@ function StepsGame({ round, onScore = null, demo = false }) {
                 react_1.default.createElement("rect", { x: "4", y: "2", width: "92", height: "52", rx: "2.5", fill: "#F1DDB6", stroke: "#A9783F", strokeWidth: "1" }),
                 (q.shelf.length > 3 ? [27, 52] : [43]).map((y) => react_1.default.createElement("g", { key: y },
                     react_1.default.createElement("rect", { x: "3", y: y, width: "94", height: "3.6", rx: "1.2", fill: "#C98F4E", stroke: "#8A5A26", strokeWidth: "0.8" }))))),
-            react_1.default.createElement("path", { d: "M6 60 L94 60 L99 99 L1 99 Z", fill: "#DCEBF7", stroke: "#4F7FA8", strokeWidth: "1", strokeLinejoin: "round" }),
-            react_1.default.createElement("path", { d: "M1 99 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0", fill: "#DCEBF7", stroke: "#4F7FA8", strokeWidth: "0.9" }),
-            !done && PARTY_PLACES.map(([x, y], i) => react_1.default.createElement("g", { key: x, "data-steps-place": i + 1, "data-demo-drop": demo && !sign && brought.length === i ? '' : undefined },
-                react_1.default.createElement("ellipse", { cx: x, cy: y + 1.5, rx: "16", ry: "10.6", fill: "#FFFFFF", stroke: wrong ? B.clay : sign === 'right' ? B.green : '#4F7FA8', strokeWidth: wrong || sign === 'right' ? 1.6 : 0.9, strokeDasharray: wrong ? '3 2' : undefined }),
-                react_1.default.createElement("circle", { cx: x - 15, cy: y - 6.4, r: "4", fill: "#FFFFFF", stroke: "#2E2E2E", strokeWidth: "0.6" }),
-                react_1.default.createElement("text", { x: x - 15, y: y - 6.2, fontSize: "5.6", fontWeight: "700", fontFamily: FONT, textAnchor: "middle", dominantBaseline: "central", fill: "#2E2E2E" }, i + 1))),
-            !done && taken.map((t, i) => { const [x, y] = partyBack(i); return react_1.default.createElement("g", { key: t, transform: `translate(${x - 4.6} ${y - 4.6})`, style: { pointerEvents: 'none' } },
+            set === 'book' && !done && react_1.default.createElement(OpenBook, null),
+            set === 'wagon' && !done && react_1.default.createElement("g", { key: `w${k}`, style: roll ? { transform: 'translate(108px, 0)', transition: 'transform 1.3s ease-in' } : undefined },
+                react_1.default.createElement(WagonBed, null)),
+            set === 'party' && react_1.default.createElement("g", null,
+                "        ",
+                react_1.default.createElement("path", { d: "M6 60 L94 60 L99 99 L1 99 Z", fill: "#DCEBF7", stroke: "#4F7FA8", strokeWidth: "1", strokeLinejoin: "round" }),
+                react_1.default.createElement("path", { d: "M1 99 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0", fill: "#DCEBF7", stroke: "#4F7FA8", strokeWidth: "0.9" })),
+            !done && places.map(([x, y], i) => react_1.default.createElement("g", { key: `${k}.${x}`, "data-steps-place": i + 1, "data-demo-drop": demo && !sign && brought.length === i ? '' : undefined, style: roll ? { transform: 'translate(108px, 0)', transition: 'transform 1.3s ease-in' } : undefined },
+                set === 'party' ? react_1.default.createElement("ellipse", { cx: x, cy: y + 1.5, rx: "16", ry: "10.6", fill: "#FFFFFF", stroke: wrong ? B.clay : sign === 'right' ? B.green : '#4F7FA8', strokeWidth: wrong || sign === 'right' ? 1.6 : 0.9, strokeDasharray: wrong ? '3 2' : undefined }) : react_1.default.createElement("rect", { x: x - (set === 'book' ? 14 : 11.6), y: y - (set === 'book' ? 14 : 11.6), width: set === 'book' ? 28 : 23.2, height: set === 'book' ? 28 : 23.2, rx: "2.4", fill: set === 'book' ? '#F4EEDC' : '#FFFFFF', stroke: wrong ? B.clay : sign === 'right' ? B.green : '#4F7FA8', strokeWidth: wrong || sign === 'right' ? 1.6 : 0.9, strokeDasharray: wrong ? '3 2' : undefined }),
+                react_1.default.createElement("circle", { cx: x - (set === 'party' ? 15 : 11), cy: y - (set === 'party' ? 6.4 : set === 'book' ? 18 : 13.5), r: "4", fill: "#FFFFFF", stroke: "#2E2E2E", strokeWidth: "0.6" }),
+                react_1.default.createElement("text", { x: x - (set === 'party' ? 15 : 11), y: y - (set === 'party' ? 6.2 : set === 'book' ? 17.8 : 13.3), fontSize: "5.6", fontWeight: "700", fontFamily: FONT, textAnchor: "middle", dominantBaseline: "central", fill: "#2E2E2E" }, i + 1))),
+            !done && set === 'party' && taken.map((t, i) => { const [x, y] = partyBack(i); return react_1.default.createElement("g", { key: t, transform: `translate(${x - 4.6} ${y - 4.6})`, style: { pointerEvents: 'none' } },
                 react_1.default.createElement(IconPic, { name: t, size: 9.2 })); }),
-            done && all.map((t, i) => { const [x, y] = [12 + (i % 5) * 19, i < 5 ? 68 : 86]; return react_1.default.createElement("g", { key: t, transform: `translate(${x - 8.5} ${y - 8.5})` },
+            done && set !== 'book' && all.map((t, i) => { const [x, y] = set === 'wagon' ? [13 + (i % 6) * 14.8, i < 6 ? 73 : 89] : [12 + (i % 5) * 19, i < 5 ? 68 : 86]; return react_1.default.createElement("g", { key: t, transform: `translate(${x - 8.5} ${y - 8.5})` },
                 react_1.default.createElement(IconPic, { name: t, size: 17 })); }),
             !done && q.shelf.map((t, i) => ({ t, i })).sort((a, b) => (drag && drag.thing === a.t ? 1 : 0) - (drag && drag.thing === b.t ? 1 : 0)).map(({ t, i }) => {
                 const [x, y] = spot(t, i);
                 const held = drag && drag.thing === t;
                 const s = held ? size * 1.12 : size;
-                return (react_1.default.createElement("g", { key: `${k}-${t}`, role: "button", tabIndex: 0, "aria-label": t, "data-steps-thing": t, "data-on-table": brought.includes(t) ? '' : undefined, "data-demo-drag": demoThing === t ? '' : undefined, onPointerDown: (e) => lift(t, e), onKeyDown: pressKeys(() => (brought.includes(t) ? takeBack(t) : bring(t))), style: { transform: `translate(${x - s / 2}px, ${y - s / 2}px)`, transition: held || calm ? 'none' : 'transform 0.25s ease', cursor: sign ? 'default' : 'grab', touchAction: 'none' } },
+                const off = roll && brought.includes(t);
+                return (react_1.default.createElement("g", { key: `${k}-${t}`, role: "button", tabIndex: 0, "aria-label": set === 'book' ? capFirst(bookPage(t).says) : t, "data-steps-thing": t, "data-on-table": brought.includes(t) ? '' : undefined, "data-demo-drag": demoThing === t ? '' : undefined, onPointerDown: (e) => lift(t, e), onKeyDown: pressKeys(() => (brought.includes(t) ? takeBack(t) : bring(t))), style: { transform: `translate(${x - s / 2 + (off ? 108 : 0)}px, ${y - s / 2}px)`, transition: held || calm ? 'none' : off ? 'transform 1.3s ease-in' : 'transform 0.25s ease', cursor: sign ? 'default' : 'grab', touchAction: 'none' } },
                     react_1.default.createElement("rect", { width: s, height: s, fill: "transparent" }),
-                    react_1.default.createElement(IconPic, { name: t, size: s })));
+                    set === 'book' ? react_1.default.createElement(LoosePage, { id: t, s: s }) : react_1.default.createElement(IconPic, { name: t, size: s })));
             })),
-        gameDots(rounds.length, k, done, 'Pair'),
+        gameDots(rounds.length, k, done, W.what),
         react_1.default.createElement(Done, { show: done })));
 }
 const gcBuffers = {};
@@ -206461,7 +207084,7 @@ function gcPress(ref, fn) {
             fn(e); } };
 }
 const GC_PAINT = ['#4A86C5', '#7DC383', '#F2C230', '#9B7FC7', '#4FB3A5', '#F09A3E'];
-function HitchCar({ word = null, paint = GC_PAINT[0], w = 80, engine = false, next = false, glow = false }) {
+function HitchCar({ word = null, print = null, paint = GC_PAINT[0], w = 80, engine = false, next = false, glow = false }) {
     const st = { stroke: '#2E2E2E', strokeWidth: 2.4, strokeLinejoin: 'round', strokeLinecap: 'round' };
     const W = engine ? 136 : 100;
     const u = w / W;
@@ -206484,10 +207107,11 @@ function HitchCar({ word = null, paint = GC_PAINT[0], w = 80, engine = false, ne
             react_1.default.createElement("rect", { x: "4", y: "6", width: "92", height: "74", rx: "9", fill: paint, ...st, strokeWidth: glow ? 4.4 : 2.4 }),
             react_1.default.createElement("rect", { x: "13", y: "14", width: "74", height: "60", rx: "7", fill: "#FFFFFF", ...st, strokeWidth: "2" }),
             [26, 74].map((x) => wheel(x)))),
-        word !== null && react_1.default.createElement("span", { style: { position: 'absolute', left: (engine ? x0 + 6 : 13) * u, top: 14 * u, width: (engine ? 76 : 74) * u, height: 60 * u, display: 'flex', alignItems: 'center', justifyContent: 'center' } }, hitchPic(word).startsWith('pic:') ? react_1.default.createElement(StudentPicture, { name: word, size: Math.round(57 * u) }) : react_1.default.createElement(IconPic, { name: word, size: Math.round(60 * u) }))));
+        word !== null && react_1.default.createElement("span", { style: { position: 'absolute', left: (engine ? x0 + 6 : 13) * u, top: 14 * u, width: (engine ? 76 : 74) * u, height: 60 * u, display: 'flex', alignItems: 'center', justifyContent: 'center' } }, print ? react_1.default.createElement("span", { style: { fontFamily: FONT, fontWeight: 700, color: B.ink, lineHeight: 1, whiteSpace: 'nowrap', fontSize: Math.round(print.length === 1 ? 44 * u : Math.min(36, 122 / print.length) * u) } }, print) : hitchPic(word).startsWith('pic:') ? react_1.default.createElement(StudentPicture, { name: word, size: Math.round(57 * u) }) : react_1.default.createElement(IconPic, { name: word, size: Math.round(60 * u) }))));
 }
-function HitchGame({ round, onScore = null, demo = false }) {
-    const trains = (0, react_1.useMemo)(() => hitchRounds(round), [round]);
+function HitchGame({ game, round, onScore = null, demo = false }) {
+    const trains = (0, react_1.useMemo)(() => hitchDeal(game, round), [game, round]);
+    const mode = trains[0].mode || null;
     const { after, later, clear } = useGcLater();
     const [boxRef, inner] = useGcWidth();
     const [k, setK] = (0, react_1.useState)(0);
@@ -206507,21 +207131,23 @@ function HitchGame({ round, onScore = null, demo = false }) {
     const grip = (0, react_1.useRef)(null);
     const q = trains[Math.min(k, trains.length - 1)];
     const voice = canSpeak();
+    const lineOf = (what, t, car = '', n = 0) => (t.mode ? trainSay(what, t, car, n) : hitchLine(what, t.engine, car, [t.engine, ...t.right]));
+    const faceOf = (t, car = null) => (t.mode === 'small' ? (car || t.engine.toUpperCase()) : t.mode === 'two' ? car : null);
+    const asked = (t) => (mode === 'small' ? `This word is ${t.engine}. Find its small letters, in order.` : mode === 'two' ? 'Two words make this word. Which one comes first?' : voice ? 'Which cars rhyme with the picture on the engine?' : `Which cars rhyme with ${t.engine}?`);
     const tell = (text, isGood = false) => { setLine(voice ? '' : text); setGood(isGood && !voice); };
     const open = (n) => { clear(); trying.current = false; setK(n); setOn([]); setLift(null); setDrag(null); setMiss(null); setGo(false); tell(''); holdNow.current = voice && !demo; if (voice && !demo)
-        later(() => { holdNow.current = false; }, 120); speak(hitchLine('ask', trains[n].engine)); };
+        later(() => { holdNow.current = false; }, 120); speak(lineOf('ask', trains[n])); };
     (0, react_1.useEffect)(() => { slips.current = []; setDone(false); open(0); return clear; }, [trains]);
     (0, react_1.useEffect)(() => { if (!done)
         return; const clean = trains.length - new Set(slips.current).size; if (onScore && clean > 0)
         onScore(clean, 'high'); }, [done]);
     const leave = () => {
         setGo(true);
-        const all = [q.engine, ...q.right];
-        tell(sentencesOf(hitchLine('go', q.engine, '', all))[0], true);
-        after(hitchLine('go', q.engine, '', all), () => { if (k + 1 < trains.length) {
+        tell(sentencesOf(lineOf('go', q))[0], true);
+        after(lineOf('go', q), () => { if (k + 1 < trains.length) {
             open(k + 1);
             return;
-        } holdNow.current = false; tell(''); setDone(true); speak('Three trains left the station. You found every rhyme!'); });
+        } holdNow.current = false; tell(''); setDone(true); speak(mode === 'small' ? 'Three trains left the station. You found every small letter!' : mode === 'two' ? 'Three trains left the station. You found both words every time!' : 'Three trains left the station. You found every rhyme!'); });
     };
     const tryCar = (w) => {
         if (holdNow.current || done || on.includes(w))
@@ -206529,8 +207155,8 @@ function HitchGame({ round, onScore = null, demo = false }) {
         setLift(null);
         holdNow.current = true;
         trying.current = true;
-        const right = q.right.includes(w);
-        const words = hitchLine(right ? 'yes' : 'no', q.engine, w);
+        const right = hitchFits(q, on, w);
+        const words = lineOf(right ? 'yes' : 'no', q, w, on.length);
         tell(words, right);
         if (right) {
             const now = [...on, w];
@@ -206551,7 +207177,7 @@ function HitchGame({ round, onScore = null, demo = false }) {
         after(words, () => { trying.current = false; tell(''); holdNow.current = false; }, { hold: voice ? 800 : 1800, beat: 150 });
     };
     const take = (w) => { if (holdNow.current || done)
-        return; setLift(w); tell(hitchLine('word', q.engine, w)); speak(hitchLine('word', q.engine, w)); };
+        return; setLift(w); tell(lineOf('word', q, w)); speak(lineOf('word', q, w)); };
     const down = (w, e) => { if (holdNow.current || done)
         return; pressed.current = Date.now(); grabPointer(boxRef.current, e); grip.current = { w, x: e.clientX, y: e.clientY, far: false }; take(w); };
     const move = (e) => { const g = grip.current; if (!g)
@@ -206563,38 +207189,38 @@ function HitchGame({ round, onScore = null, demo = false }) {
         tryCar(g.w); };
     const again = () => { if (done || go || trying.current || on.length === q.right.length)
         return; clear(); setMiss(null); tell(''); const busy = voice && voiceTalking(); holdNow.current = busy; if (busy)
-        later(() => { holdNow.current = false; }, 120); speak(hitchLine('ask', q.engine)); };
+        later(() => { holdNow.current = false; }, 120); speak(lineOf('ask', q)); };
     const cols = inner >= 440 ? 6 : 3;
     const car = Math.min(104, Math.floor((inner - 24 - (cols - 1) * 8) / cols));
-    const unit = Math.min(104, Math.floor((inner - 24 - 10) / 3.36));
+    const unit = Math.min(104, Math.floor((inner - 24 - 10) / (1.36 + q.right.length)));
     const nextRight = q.right.find((w) => !on.includes(w));
-    const small = Math.min(62, Math.floor((inner - 34) / 3.36));
-    const heads = [`Which cars rhyme with ${q.engine}?`, ...q.cars.map((w) => (w && q.right.includes(w) ? hitchLine('yes', q.engine, w) : hitchLine('no', q.engine, w)))];
+    const small = Math.min(62, Math.floor((inner - 34) / (1.36 + Math.max(...trains.map((t) => t.right.length)))));
+    const heads = mode ? [asked(q), ...q.right.flatMap((_, n) => q.cars.map((w) => lineOf(w === q.right[n] ? 'yes' : 'no', q, w, n)))] : [`Which cars rhyme with ${q.engine}?`, ...q.cars.map((w) => (w && q.right.includes(w) ? hitchLine('yes', q.engine, w) : hitchLine('no', q.engine, w)))];
     return (react_1.default.createElement("div", { ref: boxRef, className: "edu-game-box", "data-hitch-answer": done ? '' : q.right.filter((w) => !on.includes(w)).join(' '), "data-right-hold": go ? '' : undefined, style: gcBox(), onPointerMove: move, onPointerUp: up, onPointerCancel: up },
-        react_1.default.createElement(GcHead, { texts: voice ? ['Which cars rhyme with the picture on the engine?'] : heads, right: good, speaker: !done && voice && react_1.default.createElement(GcAgain, { "data-demo-replay": "", onClick: again }), line: done ? 'Three trains left the station!' : line || (voice ? 'Which cars rhyme with the picture on the engine?' : `Which cars rhyme with ${q.engine}?`) }),
+        react_1.default.createElement(GcHead, { texts: voice ? [asked(q)] : heads, right: good, speaker: !done && voice && react_1.default.createElement(GcAgain, { "data-demo-replay": "", onClick: again }), line: done ? 'Three trains left the station!' : line || asked(q) }),
         done ? react_1.default.createElement("div", { "data-hitch-end": "", style: { display: 'grid', gap: 10, justifyContent: 'center' } }, trains.map((t) => react_1.default.createElement("div", { key: t.engine, style: { display: 'flex', alignItems: 'flex-end', borderBottom: `3px solid ${B.muted}` } },
             react_1.default.createElement(HitchCar, { engine: true, word: t.engine, w: Math.round(small * 1.36) }),
-            t.right.map((w, i) => react_1.default.createElement(HitchCar, { key: w, word: w, w: small, paint: GC_PAINT[i * 2] }))))) : (react_1.default.createElement("div", null,
-            react_1.default.createElement("div", { ref: trainRef, role: "button", tabIndex: 0, "aria-label": `The train. ${2 - on.length} ${on.length === 1 ? 'place' : 'places'} left. ${lift ? `Tap to put ${lift} on.` : ''}`, ...gcPress(pressed, () => { if (lift)
+            t.right.map((w, i) => react_1.default.createElement(HitchCar, { key: w, word: w, print: faceOf(t, w), w: small, paint: GC_PAINT[i * 2] }))))) : (react_1.default.createElement("div", null,
+            react_1.default.createElement("div", { ref: trainRef, role: "button", tabIndex: 0, "aria-label": `The train. ${q.right.length - on.length} ${q.right.length - on.length === 1 ? 'place' : 'places'} left. ${lift ? `Tap to put ${lift} on.` : ''}`, ...gcPress(pressed, () => { if (lift)
                     tryCar(lift);
                 else
                     again(); }), "data-demo-look": "", style: { cursor: 'pointer', borderRadius: 12, padding: '10px 0 0', borderBottom: `4px solid ${B.muted}`, overflow: 'hidden', background: '#E6F1F8' } },
                 react_1.default.createElement("div", { className: go && !prefersReducedMotion() ? 'edu-gc-leave' : undefined, style: { display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: 2, opacity: go && prefersReducedMotion() ? 0.45 : 1 } },
-                    react_1.default.createElement(HitchCar, { engine: true, word: q.engine, w: Math.round(unit * 1.36) }),
-                    [0, 1].map((i) => react_1.default.createElement("span", { key: i, "data-demo-drop": demo && i === on.length ? '' : undefined, "data-hitch-place": on[i] || '' },
-                        react_1.default.createElement(HitchCar, { word: on[i] || null, w: unit, paint: GC_PAINT[Math.max(0, q.cars.indexOf(on[i]))], next: i === on.length && !!lift }))))),
+                    react_1.default.createElement(HitchCar, { engine: true, word: q.engine, print: go ? null : faceOf(q), w: Math.round(unit * 1.36) }),
+                    q.right.map((_, i) => react_1.default.createElement("span", { key: i, "data-demo-drop": demo && i === on.length ? '' : undefined, "data-hitch-place": on[i] || '' },
+                        react_1.default.createElement(HitchCar, { word: on[i] || null, print: on[i] ? faceOf(q, on[i]) : null, w: unit, paint: GC_PAINT[Math.max(0, q.cars.indexOf(on[i]))], next: i === on.length && !!lift }))))),
             react_1.default.createElement("div", { role: "group", "aria-label": "Six cars", style: { display: 'grid', gridTemplateColumns: `repeat(${cols}, ${car}px)`, gap: 8, justifyContent: 'center', marginTop: 16 } }, q.cars.map((w, i) => {
                 const away = on.includes(w);
                 const held = drag && drag.w === w;
                 const up2 = lift === w;
-                return (react_1.default.createElement("div", { key: `${k}-${w}`, role: "button", tabIndex: away ? -1 : 0, "aria-hidden": away ? 'true' : undefined, "aria-label": capFirst(w), "aria-pressed": up2, "data-hitch-car": w, "data-demo-tap": demo && w === nextRight && !lift ? '' : undefined, "data-demo-drag": demo && w === nextRight ? '' : undefined, onPointerDown: (e) => { if (!away)
+                return (react_1.default.createElement("div", { key: `${k}-${w}`, role: "button", tabIndex: away ? -1 : 0, "aria-hidden": away ? 'true' : undefined, "aria-label": mode === 'small' ? `Small ${w}` : capFirst(w), "aria-pressed": up2, "data-hitch-car": w, "data-demo-tap": demo && w === nextRight && !lift ? '' : undefined, "data-demo-drag": demo && w === nextRight ? '' : undefined, onPointerDown: (e) => { if (!away)
                         down(w, e); }, onKeyDown: (e) => { if ((e.key === 'Enter' || e.key === ' ') && !away) {
                         e.preventDefault();
                         take(w);
                     } }, onClick: () => { if (!away && Date.now() - pressed.current > 700)
                         take(w); }, style: { width: car, visibility: away ? 'hidden' : 'visible', cursor: 'grab', touchAction: 'none', borderRadius: 12, position: 'relative', zIndex: held ? 5 : 1, transform: held ? `translate(${drag.dx}px, ${drag.dy}px) scale(1.06)` : up2 ? 'translateY(-6px)' : undefined, transition: held ? 'none' : 'transform 0.25s ease' } },
                     react_1.default.createElement("div", { "data-hitch-miss": miss === w ? '' : undefined, className: miss === w ? 'edu-wobble' : undefined, style: { borderRadius: 12 } },
-                        react_1.default.createElement(HitchCar, { word: w, w: car, paint: GC_PAINT[i], glow: up2 })),
+                        react_1.default.createElement(HitchCar, { word: w, print: faceOf(q, w), w: car, paint: GC_PAINT[i], glow: up2 })),
                     react_1.default.createElement("span", { "aria-hidden": "true", style: { display: 'block', height: 5, margin: '3px 14% 0', borderRadius: 3, background: up2 ? '#A87B12' : 'transparent' } })));
             })),
             react_1.default.createElement(GcDots, { of: trains.length, at: k, done: false, what: "Train" }))),
@@ -208153,7 +208779,8 @@ function useGaGame({ items, round, line, onScore, demo }) {
     const quiet = () => { if (stop.current)
         stop.current(); stop.current = null; };
     (0, react_1.useEffect)(() => { setK(0); setDone(false); setFirst(0); }, [round]);
-    (0, react_1.useEffect)(() => { quiet(); clean.current = true; setPraise(false); setWords(''); speak(line('start', q)); return quiet; }, [q]);
+    (0, react_1.useEffect)(() => { quiet(); clean.current = true; setPraise(false); setWords(''); const ask = line('start', q); if (ask)
+        speak(ask); return quiet; }, [q]);
     (0, react_1.useEffect)(() => { if (done && onScore && first > 0)
         onScore(first, 'high'); }, [done]);
     const hold = (text, then) => { quiet(); setPraise(true); setWords(text); stop.current = afterSaid(text, () => { setPraise(false); then(); }); };
@@ -208183,12 +208810,13 @@ function useGaDrag(off, onTap, onDrop) {
         onDrop(what, x, y); };
     return { drag, lift, scene, hands: { onPointerMove: carry, onPointerUp: letGo, onPointerCancel: () => setDrag(null) } };
 }
-function GaBoard({ g, start, end, texts, again, askKey, label, dots, high = 100, sceneRef, hands, attrs, children }) {
+function GaBoard({ g, start, end, texts, again, askKey, label, dots, high = 100, sceneRef, hands, attrs, children, below = null }) {
     useAskAgain(again, `${g.k}|${g.words}|${askKey}`, g.demo || g.off);
     return (react_1.default.createElement("div", { className: "edu-game-box", style: { ...GAME_BOX, ...GB_BOX, padding: 12 }, ...attrs, "data-right-hold": g.praise ? '' : undefined },
         react_1.default.createElement(SpokenRow, { margin: "0 0 6px", minHeight: 44, texts: texts, sizeAs: (s) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' } }, s), speaker: !g.off && canSpeak() && react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: again }) },
             react_1.default.createElement("p", { "data-demo-look": "", "data-ga-words": "", style: { margin: 0, fontSize: 18, fontWeight: 700, color: g.praise ? B.green : B.ink, textAlign: 'center' } }, g.done ? `${end}${g.first ? ` ${g.first} right the first time.` : ''} Tap the round arrow for more.` : g.words || start)),
         react_1.default.createElement("svg", { ref: sceneRef, viewBox: `0 0 100 ${high}`, style: GB_SCENE, role: "group", "aria-label": label, ...hands }, children),
+        below,
         gameDots(g.count, g.k, g.done, dots),
         react_1.default.createElement(Done, { show: g.done })));
 }
@@ -208297,21 +208925,987 @@ function PutBackGame({ round, onScore = null, demo = false }) {
             react_1.default.createElement("ellipse", { cx: "79", cy: "74", rx: "16", ry: "13", fill: "#FFFFFF", stroke: "#2E2E2E", strokeWidth: "1" }),
             gaPic(q.want, 79, 74, 19, 'w'))));
 }
-const GA_BOARDS = { 'sort-my-world': PutBackGame };
+const FEEL_DRAWN = { happy: 'happy', sad: 'sad', mad: 'angry', scared: 'scared' };
+const feelScene = (feel, who, calm) => (feel === 'happy' ? react_1.default.createElement("g", null,
+    react_1.default.createElement("g", { transform: "translate(-1 2) scale(0.36)" },
+        react_1.default.createElement(KidFace, { k: KID_LOOKS[(who + 1) % 4], feel: "happy" })),
+    gaPic('ball', 30, 36, 15))
+    : feel === 'sad' ? react_1.default.createElement("g", { className: calm ? undefined : 'edu-rise' }, gaPic('balloon', 24, 17, 30))
+        : feel === 'mad' ? react_1.default.createElement("g", null,
+            gaPic('teddy', 17, 25, 29),
+            react_1.default.createElement("path", { d: "M41 34 L27 27", stroke: "#2E2E2E", strokeWidth: "9", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M41 34 L33 30", stroke: KID_LOOKS[(who + 2) % 4].shirt, strokeWidth: "7", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M31 29 L27 27", stroke: KID_LOOKS[(who + 2) % 4].skin, strokeWidth: "7", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M27 24 L21.6 23 M26 27 L20.6 27 M27 30 L22 31.4", stroke: "#2E2E2E", strokeWidth: "4", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M27 24 L21.6 23 M26 27 L20.6 27 M27 30 L22 31.4", stroke: KID_LOOKS[(who + 2) % 4].skin, strokeWidth: "2.6", strokeLinecap: "round" }))
+            : react_1.default.createElement("g", null,
+                react_1.default.createElement("path", { d: "M8 20 Q-1 20 1 12 Q3 5 11 7 Q14 -1 23 1 Q31 2 31 9 Q40 9 38 16 Q37 20 31 20 Z", fill: "#6B7688", stroke: "#2E2E2E", strokeWidth: "1", strokeLinejoin: "round" }),
+                react_1.default.createElement("path", { d: "M21 21 L12 33 L18.4 33 L14 45 L28 29.6 L21.4 29.6 L27 21 Z", fill: "#F4C52E", stroke: "#2E2E2E", strokeWidth: "1", strokeLinejoin: "round" })));
+const feelHead = (who, feel, x, y, w) => react_1.default.createElement("svg", { x: x - w / 2, y: y - w * 0.57, width: w, height: w * 1.14, viewBox: "20 12 60 68.4" },
+    react_1.default.createElement(KidFace, { k: KID_LOOKS[who], feel: FEEL_DRAWN[feel] }));
+function FindFeelingGame({ round, onScore = null, demo = false }) {
+    const friends = (0, react_1.useMemo)(() => feelFriends(round), [round]);
+    const g = useGaGame({ items: friends, round, line: feelSay, onScore, demo });
+    const q = g.q;
+    const [part, setPart] = (0, react_1.useState)(0);
+    const [worn, setWorn] = (0, react_1.useState)(null);
+    const [wrong, setWrong] = (0, react_1.useState)(null);
+    const timer = (0, react_1.useRef)(null);
+    const calm = prefersReducedMotion();
+    (0, react_1.useEffect)(() => { clearTimeout(timer.current); setPart(0); setWorn(null); setWrong(null); return () => clearTimeout(timer.current); }, [q]);
+    const p = q.parts[Math.min(part, q.parts.length - 1)];
+    const put = (face) => {
+        if (g.off)
+            return;
+        if (typeof playTap === 'function')
+            playTap();
+        clearTimeout(timer.current);
+        setWorn(face);
+        if (face === p.feel) {
+            setWrong(null);
+            if (part + 1 < q.parts.length)
+                g.hold(feelSay('yes', q, part), () => { setPart(part + 1); setWorn(null); g.say(feelSay('start', q, part + 1)); });
+            else
+                g.win(feelSay('yes', q, part));
+            return;
+        }
+        setWrong(face);
+        g.miss(feelSay('no', q, part, face));
+        timer.current = setTimeout(() => { setWorn(null); setWrong(null); }, 2200);
+    };
+    const d = useGaDrag(g.off, put, (face, x, y) => { if (y < 62)
+        put(face); });
+    const n = q.faces.length;
+    const at = (i) => [50 + (i - (n - 1) / 2) * (n > 3 ? 24 : 30), 81];
+    const again = () => speak(feelSay('start', q, part));
+    const order = [...q.faces].sort((a, b) => (d.drag && d.drag.what === a ? 1 : 0) - (d.drag && d.drag.what === b ? 1 : 0));
+    return (react_1.default.createElement(GaBoard, { g: g, start: feelSay('start', q), end: "You found every feeling!", again: again, askKey: `${part}|${worn}|${d.drag ? 1 : 0}`, label: "A friend with no face yet, what happened, and faces to pick from", dots: "Friend", sceneRef: d.scene, hands: d.hands, texts: [{ who: 0, parts: [{ feel: 'scared', sign: 'body' }] }, { who: 0, parts: [{ feel: 'mad', sign: 'body' }] }].flatMap((x) => [feelSay('start', x), feelSay('no', x, 0, 'happy')]).concat(feelSay('no', { who: 0, parts: [{ feel: 'scared', sign: 'face' }] }, 0, 'mad'), 'You found every feeling! 5 right the first time. Tap the round arrow for more.'), attrs: { 'data-feel-answer': g.done ? '' : p.feel, 'data-feel-faces': q.faces.join(' ') } },
+        react_1.default.createElement("rect", { width: "100", height: "100", rx: "5", fill: "#DDEFF6" }),
+        react_1.default.createElement("path", { d: "M0 46 Q50 38 100 46 V64 H0 Z", fill: "#BFDDA2" }),
+        react_1.default.createElement("path", { d: "M0 62 H100 V95 Q100 100 95 100 H5 Q0 100 0 95 Z", fill: "#FBF1DC" }),
+        react_1.default.createElement("path", { d: "M0 62 H100", stroke: "#C9A66B", strokeWidth: "1" }),
+        react_1.default.createElement("g", { key: `${g.k}-${part}`, transform: "translate(59 9)" }, feelScene(p.feel, q.who, calm)),
+        react_1.default.createElement("g", { "data-feel-friend": "", "data-demo-drop": demo ? '' : undefined },
+            react_1.default.createElement("rect", { x: "2", y: "2", width: "54", height: "58", fill: "transparent" }),
+            react_1.default.createElement("g", { transform: "translate(-1 2) scale(0.6)" },
+                react_1.default.createElement(KidFace, { k: KID_LOOKS[q.who], feel: FEEL_DRAWN[worn] || 'happy', blank: !worn }),
+                !worn && react_1.default.createElement("ellipse", { cx: "50", cy: "53", rx: "15", ry: "16", fill: "#FFFFFF", opacity: "0.55", stroke: "#2E2E2E", strokeWidth: "1.6", strokeDasharray: "4 3" })),
+            wrong && gaMiss(4, 3, 50, 57)),
+        order.map((face) => {
+            const i = q.faces.indexOf(face);
+            const up = d.drag && d.drag.what === face;
+            const [x, y] = up ? [d.drag.x, d.drag.y] : at(i);
+            return (react_1.default.createElement("g", { key: `${g.k}-${face}`, role: "button", tabIndex: 0, "aria-label": `A ${face} face`, "data-feel-face": face, "data-demo-drag": demo && !g.off && face === p.feel ? '' : undefined, onPointerDown: d.lift(face), onKeyDown: pressKeys(() => put(face)), style: { cursor: 'grab', touchAction: 'none', opacity: worn === face && !up ? 0.35 : 1 } },
+                react_1.default.createElement("rect", { x: x - 11.6, y: y - 15, width: "23.2", height: "30", rx: "5", fill: up ? 'transparent' : '#FFFFFF', stroke: up ? 'none' : '#C9A66B', strokeWidth: "0.8" }),
+                feelHead(q.who, face, x, y, up ? 26 : 21),
+                wrong === face && gaMiss(x - 11.6, y - 15, 23.2, 30)));
+        })));
+}
+const MOVE_ARMS = { up: [[39, 48], [30, 32], [29, 12]], wide: [[39, 48], [24, 47], [8, 46]], head: [[39, 48], [17, 36], [35, 18]], hug: [[39, 48], [30, 60], [57, 58]], toes: [[37, 56], [25, 74], [36, 92]], rest: [[39, 48], [32, 58], [31, 68]] };
+function MoveKid({ who, pose = null }) {
+    const k = KID_LOOKS[who];
+    const at = MOVE_ARMS[pose] || MOVE_ARMS.rest;
+    const down = pose === 'toes';
+    const flip = (pts) => pts.map(([x, y]) => [100 - x, y]);
+    const arm = (pts, key) => { const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' '); return react_1.default.createElement("g", { key: key },
+        react_1.default.createElement("path", { d: d, fill: "none", stroke: "#2E2E2E", strokeWidth: "9.4", strokeLinecap: "round", strokeLinejoin: "round" }),
+        react_1.default.createElement("path", { d: d, fill: "none", stroke: k.shirt, strokeWidth: "7", strokeLinecap: "round", strokeLinejoin: "round" }),
+        react_1.default.createElement("circle", { cx: pts[2][0], cy: pts[2][1], r: "5.2", fill: k.skin, stroke: "#2E2E2E", strokeWidth: "1.3" })); };
+    const arms = react_1.default.createElement("g", null,
+        arm(at, 'l'),
+        arm(flip(at), 'r'));
+    const over = pose === 'head' || pose === 'hug' || down;
+    return (react_1.default.createElement("g", null,
+        [43, 57].map((x) => react_1.default.createElement("g", { key: x },
+            react_1.default.createElement("path", { d: `M${x} 64 L${x + (x < 50 ? -2 : 2)} 92`, stroke: "#2E2E2E", strokeWidth: "10.4", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: `M${x} 64 L${x + (x < 50 ? -2 : 2)} 92`, stroke: PICNIC_PANTS[who], strokeWidth: "8", strokeLinecap: "round" }),
+            react_1.default.createElement("ellipse", { cx: x + (x < 50 ? -4 : 4), cy: "95", rx: "7", ry: "4", fill: "#FFFFFF", stroke: "#2E2E2E", strokeWidth: "1.3" }))),
+        react_1.default.createElement("path", { d: down ? 'M37 50 Q50 40 63 50 L64 70 L36 70 Z' : 'M38 43 Q50 40 62 43 L64 69 L36 69 Z', fill: k.shirt, stroke: "#2E2E2E", strokeWidth: "1.3", strokeLinejoin: "round" }),
+        !over && arms,
+        react_1.default.createElement("svg", { x: "32", y: down ? 40 : 8, width: "36", height: "37.1", viewBox: "18 10 64 66" },
+            react_1.default.createElement(KidFace, { k: k, feel: "happy" })),
+        over && arms));
+}
+const MOVE_CARDS = [['up', 1, 53], ['wide', 34.5, 53], ['head', 68, 53], ['hug', 17.5, 81], ['toes', 51.5, 81]];
+function CopyMovesGame({ round, onScore = null, demo = false }) {
+    const turns = (0, react_1.useMemo)(() => copyRounds(round), [round]);
+    const g = useGaGame({ items: turns, round, line: (s, q) => copySay(s, q), onScore, demo });
+    const q = g.q;
+    const [shown, setShown] = (0, react_1.useState)(-1);
+    const [done, setDone] = (0, react_1.useState)(0);
+    const [turn, setTurn] = (0, react_1.useState)('show');
+    const [wrong, setWrong] = (0, react_1.useState)(null);
+    const [mixed, setMixed] = (0, react_1.useState)(0);
+    const [beat, setBeat] = (0, react_1.useState)(0);
+    const stop = (0, react_1.useRef)(null);
+    const calm = prefersReducedMotion();
+    const quiet = () => { if (stop.current)
+        stop.current(); stop.current = null; };
+    const show = (words) => { quiet(); setTurn('show'); setShown(-1); setDone(0); g.setWords(words); const step = (i) => { setWrong(null); if (i >= q.row.length) {
+        setShown(-1);
+        setTurn('copy');
+        g.say(copySay('turn', q));
+        return;
+    } setShown(i); g.setWords(COPY_MOVES[q.row[i]]); stop.current = afterSaid(COPY_MOVES[q.row[i]], () => step(i + 1), { hold: 1100, beat: 250 }); }; stop.current = afterSaid(words, () => step(0), { hold: 900, beat: 200 }); };
+    (0, react_1.useEffect)(() => { setMixed(0); setWrong(null); show(copySay('watch', q)); return quiet; }, [q]);
+    (0, react_1.useEffect)(() => { if (!g.praise || calm)
+        return undefined; setBeat(0); const t = setInterval(() => setBeat((b) => b + 1), 520); return () => clearInterval(t); }, [g.praise]);
+    const tap = (move) => {
+        if (g.off || turn !== 'copy')
+            return;
+        if (typeof playTap === 'function')
+            playTap();
+        const r = copyTry(q.row, done, move);
+        setDone(r.done);
+        if (r.sign === 'mix') {
+            setWrong(move);
+            setMixed(mixed + 1);
+            g.miss(copySay('mix', q));
+            show(copySay('mix', q));
+            return;
+        }
+        if (r.sign === 'all') {
+            g.win(copySay('all', q));
+            return;
+        }
+        speak(COPY_MOVES[move]);
+        g.setWords(COPY_MOVES[move]);
+    };
+    const again = () => { if (!g.off)
+        show(copySay('watch', q)); };
+    const dance = g.praise ? q.row[beat % q.row.length] : null;
+    const helps = mixed > 1;
+    const lead = g.done ? 'up' : dance || (turn === 'show' && shown >= 0 ? q.row[shown] : null);
+    const mine = g.done ? 'up' : dance || (turn === 'copy' && done > 0 ? q.row[done - 1] : null);
+    const next = q.row[done];
+    return (react_1.default.createElement(GaBoard, { g: g, start: copySay('watch', q), end: "Two whole dances!", again: again, askKey: `${done}|${turn}|${shown}`, label: "Two friends who dance, and five moves to pick from", dots: "Row", high: 108, texts: [...['watch', 'turn', 'mix', 'all'].map((x) => copySay(x, { ...q, last: true })), 'Two whole dances! 6 right the first time. Tap the round arrow for more.'], attrs: { 'data-copy-turn': g.done ? 'done' : turn, 'data-copy-answer': !g.off && turn === 'copy' ? next : '' } },
+        react_1.default.createElement("rect", { width: "100", height: "108", rx: "5", fill: "#FBF1DC" }),
+        react_1.default.createElement("path", { d: "M0 5 Q0 0 5 0 H95 Q100 0 100 5 V41 H0 Z", fill: "#F6EBD8" }),
+        react_1.default.createElement("path", { d: "M0 33 H100 V41 H0 Z", fill: "#D9C3E3" }),
+        react_1.default.createElement("path", { d: "M50 2 V40", stroke: "#C9A66B", strokeWidth: "0.8", strokeDasharray: "2 2" }),
+        [[4, q.who, lead, turn === 'show'], [56, (q.who + 2) % 4, mine, turn === 'copy']].map(([x, who, pose, on], i) => react_1.default.createElement("g", { key: i, "data-copy-kid": i ? 'mine' : 'friend' },
+            on && !g.off && react_1.default.createElement("rect", { x: x - 2, y: "1", width: "44", height: "39.4", rx: "4", fill: "#FFF3C4", stroke: "#A87B12", strokeWidth: "1" }),
+            react_1.default.createElement("g", { transform: `translate(${x} 0.6) scale(0.4)` },
+                react_1.default.createElement(MoveKid, { who: who, pose: pose })))),
+        q.row.map((m, i) => { const x = 50 + (i - (q.row.length - 1) / 2) * 12; const has = g.off || i < done; return react_1.default.createElement("g", { key: i },
+            react_1.default.createElement("rect", { x: x - 5.2, y: "42", width: "10.4", height: "10", rx: "2", fill: has ? '#DDF0DF' : '#FFFFFF', stroke: has ? B.green : '#A79A7E', strokeWidth: "0.9", strokeDasharray: has ? undefined : '2 1.4' }),
+            (has || helps) && react_1.default.createElement("g", { transform: `translate(${x - 4.6} 42.4) scale(0.092)`, opacity: has ? 1 : 0.55 },
+                react_1.default.createElement(MoveKid, { who: q.who, pose: m }))); }),
+        MOVE_CARDS.map(([m, x, y]) => react_1.default.createElement("g", { key: m, role: "button", tabIndex: 0, "aria-label": COPY_MOVES[m], "data-copy-move": m, "data-demo-tap": demo && !g.off && turn === 'copy' && m === next ? '' : undefined, onClick: () => tap(m), onKeyDown: pressKeys(() => tap(m)), style: { cursor: turn === 'copy' ? 'pointer' : 'default' } },
+            react_1.default.createElement("rect", { x: x, y: y, width: "31", height: "26.4", rx: "4", fill: "#FFFFFF", stroke: "#8A7A5A", strokeWidth: "1" }),
+            react_1.default.createElement("g", { opacity: turn === 'copy' || g.off ? 1 : 0.5, transform: `translate(${x + 2.9} ${y + 0.8}) scale(0.25)` },
+                react_1.default.createElement(MoveKid, { who: (q.who + 2) % 4, pose: m })),
+            wrong === m && gaMiss(x, y, 31, 26.4)))));
+}
+const HIDE_AT = { 2: [[27, 54], [73, 54]], 3: [[26, 36], [74, 36], [50, 72]], 4: [[26, 34], [74, 34], [26, 72], [74, 72]] };
+const hideBush = (x, y, tone) => react_1.default.createElement("g", { strokeLinejoin: "round" },
+    react_1.default.createElement("path", { d: `M${x - 19} ${y + 15} Q${x - 25} ${y + 2} ${x - 14} ${y} Q${x - 13} ${y - 11} ${x - 2} ${y - 9} Q${x + 9} ${y - 14} ${x + 14} ${y - 2} Q${x + 25} ${y} ${x + 20} ${y + 15} Z`, fill: tone, stroke: "#2E5A2C", strokeWidth: "1.3" }),
+    react_1.default.createElement("path", { d: `M${x - 11} ${y + 6} q3 -4 6 0 M${x + 1} ${y + 1} q3 -4 6 0 M${x + 7} ${y + 9} q3 -4 6 0 M${x - 4} ${y + 11} q3 -4 6 0`, fill: "none", stroke: "#2E5A2C", strokeWidth: "1", strokeLinecap: "round" }));
+function HideSeekGame({ round, onScore = null, demo = false }) {
+    const boards = (0, react_1.useMemo)(() => hideRounds(round), [round]);
+    const g = useGaGame({ items: boards, round, line: (s, q) => (s === 'start' ? '' : hideSay(s, q)), onScore, demo });
+    const q = g.q;
+    const [hid, setHid] = (0, react_1.useState)(false);
+    const [found, setFound] = (0, react_1.useState)([]);
+    const [peek, setPeek] = (0, react_1.useState)(null);
+    const stop = (0, react_1.useRef)(null);
+    const timer = (0, react_1.useRef)(null);
+    const calm = prefersReducedMotion();
+    const ask = () => g.say(hideSay('start', q));
+    (0, react_1.useEffect)(() => { setHid(false); setFound([]); setPeek(null); g.setWords(hideSay('hide', q)); stop.current = afterSaid(hideSay('hide', q), () => { setHid(true); timer.current = setTimeout(ask, calm ? 200 : 700); }, { hold: 1500 }); return () => { if (stop.current)
+        stop.current(); clearTimeout(timer.current); }; }, [q]);
+    const tap = (animal) => {
+        if (g.off || !hid)
+            return;
+        const r = hideTry(q, found, animal);
+        if (r === 'out')
+            return;
+        clearTimeout(timer.current);
+        if (typeof playTap === 'function')
+            playTap();
+        if (r === 'other') {
+            setPeek(animal);
+            g.miss(hideSay('other', { ...q, at: found.length }, animal));
+            timer.current = setTimeout(() => setPeek(null), 2400);
+            return;
+        }
+        setPeek(null);
+        setFound([...found, animal]);
+        if (r === 'all')
+            g.win(hideSay('all', q, animal));
+        else
+            g.say(hideSay('next', q, animal));
+    };
+    const again = () => speak(!hid ? hideSay('hide', q) : found.length ? `${HIDE_SOUNDS[q.calls[found.length]]}!` : hideSay('start', q));
+    const at = HIDE_AT[q.bushes.length];
+    const four = { calls: ['frog', 'cat'], at: 0 };
+    return (react_1.default.createElement(GaBoard, { g: g, start: hideSay('hide', q), end: "You found everybody!", again: again, askKey: `${found.length}|${hid}|${peek}`, label: hid ? `${q.bushes.length} bushes with an animal in each` : 'Animals in a meadow, each beside a bush', dots: "Meadow", sceneRef: null, hands: {}, texts: [hideSay('start', four), hideSay('next', four, 'frog'), hideSay('other', four, 'duck'), hideSay('all', four, 'frog'), 'You found everybody! 5 right the first time. Tap the round arrow for more.'], attrs: { 'data-hide-answer': !g.off && hid ? q.calls[found.length] : '', 'data-hide-bushes': q.bushes.join(' ') } },
+        react_1.default.createElement("rect", { width: "100", height: "100", rx: "5", fill: "#CFE8F5" }),
+        react_1.default.createElement("path", { d: "M0 26 Q24 16 50 24 T100 22 V95 Q100 100 95 100 H5 Q0 100 0 95 Z", fill: "#CDE7B4" }),
+        react_1.default.createElement("circle", { cx: "88", cy: "9", r: "5.4", fill: "#F6C945", stroke: "#2E2E2E", strokeWidth: "0.9" }),
+        react_1.default.createElement("path", { d: "M6 62 l1.6 -4 l1.4 4 M48 96 l1.6 -4 l1.4 4 M50 58 l1.6 -4 l1.4 4 M94 60 l1.4 -4 l1.6 4", fill: "none", stroke: "#6FA24E", strokeWidth: "0.9", strokeLinecap: "round" }),
+        q.bushes.map((animal, i) => {
+            const [x, y] = at[i];
+            const out = !hid || found.includes(animal) || peek === animal || g.done;
+            const wrong = peek === animal;
+            return (react_1.default.createElement("g", { key: `${g.k}-${animal}`, role: "button", tabIndex: 0, "aria-label": out ? `The ${animal}` : `Bush ${i + 1}`, "data-hide-bush": animal, "data-demo-tap": demo && !g.off && hid && q.calls[found.length] === animal ? '' : undefined, onClick: () => tap(animal), onKeyDown: pressKeys(() => tap(animal)), style: { cursor: hid && !g.off ? 'pointer' : 'default' } },
+                react_1.default.createElement("rect", { x: x - 24, y: y - 20, width: "48", height: "44", fill: "transparent" }),
+                react_1.default.createElement("g", { style: { transform: `translate(0px, ${out ? 0 : 19}px)`, opacity: out ? 1 : 0, transition: calm ? 'none' : 'transform 0.45s ease, opacity 0.2s ease 0.25s' } }, gaPic(`pic:${animal}`, x, y - 11, 28)),
+                hideBush(x, y + 9, ['#7DBB58', '#6BAE5A', '#8CC56B', '#74B34F'][i]),
+                wrong && gaMiss(x - 24, y - 26, 48, 51),
+                found.includes(animal) && react_1.default.createElement("circle", { cx: x + 19, cy: y - 14, r: "4.4", fill: B.green, stroke: "#FFFFFF", strokeWidth: "1" }),
+                found.includes(animal) && react_1.default.createElement("path", { d: `M${x + 16.8} ${y - 14} l1.7 1.8 l3 -3.6`, fill: "none", stroke: "#FFFFFF", strokeWidth: "1.3", strokeLinecap: "round", strokeLinejoin: "round" })));
+        })));
+}
+const PUSH_X = { 3: [35, 61, 87], 4: [32, 51, 70, 89] };
+const pushToy = (toy) => {
+    const st = { stroke: '#2E2E2E', strokeWidth: 1, strokeLinejoin: 'round' };
+    const wheel = (x) => react_1.default.createElement("g", { key: x },
+        react_1.default.createElement("circle", { cx: x, cy: "-3", r: "3.4", fill: "#3B3B3B", ...st }),
+        react_1.default.createElement("circle", { cx: x, cy: "-3", r: "1.3", fill: "#C9CED3" }));
+    return toy === 'box' ? react_1.default.createElement("g", null,
+        react_1.default.createElement("rect", { x: "-9", y: "-17", width: "18", height: "17", rx: "1", fill: "#C9975A", ...st }),
+        react_1.default.createElement("path", { d: "M-2.4 -17 h4.8 v6 h-4.8 Z", fill: "#E9C98E", ...st, strokeWidth: "0.7" }))
+        : toy === 'wagon' ? react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M-10 -14 H10 L8.6 -5 H-8.6 Z", fill: "#D9473B", ...st }),
+            react_1.default.createElement("path", { d: "M-10.6 -14 H10.6", stroke: "#2E2E2E", strokeWidth: "2.4", strokeLinecap: "round" }),
+            [-5.6, 5.6].map(wheel))
+            : react_1.default.createElement("g", null,
+                react_1.default.createElement("path", { d: "M-10 -5 V-10 Q-10 -12 -7.6 -12 L-5 -12.4 L-2.4 -17 H4 L7 -12 Q10.4 -11.6 10.4 -8.6 V-5 Z", fill: ON1UI_FILL.car, ...st }),
+                react_1.default.createElement("path", { d: "M-3 -12 L-1.2 -15.4 H0.6 V-12 Z M2 -12 V-15.4 H3.2 L5 -12 Z", fill: "#E8F4FB", stroke: "#2E2E2E", strokeWidth: "0.6" }),
+                [-5.4, 5.6].map(wheel));
+};
+function PushPullGame({ round, onScore = null, demo = false }) {
+    const toys = (0, react_1.useMemo)(() => pushRounds(round), [round]);
+    const g = useGaGame({ items: toys, round, line: pushSay, onScore, demo });
+    const q = g.q;
+    const calm = prefersReducedMotion();
+    const [at, setAt] = (0, react_1.useState)(q.at);
+    const [has, setHas] = (0, react_1.useState)(false);
+    const [acting, setActing] = (0, react_1.useState)(null);
+    const [wrong, setWrong] = (0, react_1.useState)(null);
+    const timers = (0, react_1.useRef)([]);
+    const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+    const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+    (0, react_1.useEffect)(() => { clear(); setAt(q.at); setHas(false); setActing(null); setWrong(null); return clear; }, [q]);
+    const go = (act) => {
+        if (g.off || acting)
+            return;
+        if (typeof playTap === 'function')
+            playTap();
+        const r = pushTry(q, at, has, act);
+        setActing(act);
+        setWrong(null);
+        later(() => { setAt(r.at); setHas(r.has); }, act === 'push' && !calm ? 380 : 40);
+        later(() => setActing(null), act === 'push' && !calm ? 1000 : 640);
+        if (r.sign === 'wrong') {
+            setWrong(act);
+            g.miss(pushSay('wrong', q, act, has));
+            later(() => setWrong(null), 2400);
+        }
+        else if (r.sign === 'home')
+            g.win(pushSay('home', q, act));
+        else
+            g.say(pushSay(r.sign, q, act));
+    };
+    const again = () => speak(pushSay(has ? 'got' : 'start', q));
+    const flip = (x) => (q.side === 'left' ? x : 100 - x);
+    const X = PUSH_X[q.stops].map(flip);
+    const dir = q.side === 'left' ? 1 : -1;
+    const kidX = acting === 'push' ? X[at] - dir * 19 : flip(11);
+    const ease = calm ? 'none' : 'transform 0.4s ease';
+    const right = pushRight(q, at, has);
+    const hand = acting || g.praise ? [kidX + dir * 17.6, 31] : [kidX + dir * 8, 40.6];
+    const pulls = acting === 'push' ? null : `M${hand[0]} ${hand[1]} Q${(hand[0] + X[at]) / 2} ${acting === 'pull' ? 36 : 49} ${X[at] - dir * 9} ${41}`;
+    return (react_1.default.createElement(GaBoard, { g: g, start: pushSay('start', q), end: "Every toy is home!", again: again, askKey: `${at}|${acting}`, label: `A friend at one end of a path, a ${q.toy} on it, and its little house`, dots: "Toy", high: 60, sceneRef: null, hands: {}, texts: [pushSay('start', { load: 1 }), pushSay('wrong', { load: null }, 'pull'), pushSay('home', q, 'pull'), 'Every toy is home! 5 right the first time. Tap the round arrow for more.'], attrs: { 'data-push-answer': g.off || acting ? '' : right, 'data-push-at': at }, below: react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 10, maxWidth: 380, marginLeft: 'auto', marginRight: 'auto' } }, (q.side === 'left' ? ['pull', 'push'] : ['push', 'pull']).map((act) => react_1.default.createElement("button", { key: act, type: "button", className: `edu-press${wrong === act && !calm ? ' edu-wobble' : ''}`, "aria-label": act === 'push' ? 'Push' : 'Pull', "data-push-act": act, "data-demo-tap": demo && !g.off && !acting && act === right ? '' : undefined, onClick: () => go(act), style: { fontFamily: FONT, padding: 5, borderRadius: 12, border: wrong === act ? `3px dashed ${B.clay}` : `3px solid ${acting === act ? B.green : B.line}`, background: '#FFFFFF', cursor: 'pointer', minWidth: 0, overflow: 'hidden' } },
+            react_1.default.createElement("span", { className: q.arrows ? undefined : 'edu-no-arrow', style: { display: 'block' } },
+                react_1.default.createElement(ON1Move, { show: `${act}.${q.toy}.${q.side}`, size: 150, paper: true }))))) },
+        react_1.default.createElement("rect", { width: "100", height: "60", rx: "5", fill: "#DCEEF9" }),
+        react_1.default.createElement("path", { d: "M0 40 H100 V55 Q100 60 95 60 H5 Q0 60 0 55 Z", fill: "#A9D18E" }),
+        react_1.default.createElement("path", { d: "M0 49 H100 V57 H0 Z", fill: "#E2CFA6", stroke: "#B99B62", strokeWidth: "0.8" }),
+        react_1.default.createElement("g", { "data-push-home": "", transform: `translate(${X[q.home]} 49)` },
+            react_1.default.createElement("path", { d: "M-10.6 0 V-24 L0 -34 L10.6 -24 V0 Z", fill: "#F6C945", stroke: "#2E2E2E", strokeWidth: "1.2", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M-13 -22.4 L0 -35.6 L13 -22.4", fill: "none", stroke: "#2E2E2E", strokeWidth: "4", strokeLinecap: "round", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M-13 -22.4 L0 -35.6 L13 -22.4", fill: "none", stroke: "#C9573E", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M-8 0 V-15 Q0 -23 8 -15 V0 Z", fill: "#7A4E24", stroke: "#2E2E2E", strokeWidth: "0.9" })),
+        X.map((x, i) => react_1.default.createElement("circle", { key: i, cx: x, cy: "55", r: "1.4", fill: "#B99B62" })),
+        q.load !== null && !has && gaPic('teddy', X[q.load], 41, 17),
+        pulls && react_1.default.createElement("path", { d: pulls, fill: "none", stroke: "#7A4E24", strokeWidth: "1.5", strokeLinecap: "round" }),
+        react_1.default.createElement("g", { "data-push-toy": "", style: { transform: `translate(${X[at]}px, 53px)`, transition: ease } },
+            has && react_1.default.createElement("g", { className: calm ? undefined : 'edu-rise' }, gaPic('teddy', 0, -18, 15)),
+            pushToy(q.toy)),
+        react_1.default.createElement("g", { style: { transform: `translate(${kidX - 21}px, 12px)`, transition: ease } },
+            react_1.default.createElement("g", { transform: "scale(0.42)" },
+                react_1.default.createElement(MoveKid, { who: q.who, pose: acting || g.praise ? 'wide' : null })))));
+}
+const GA_BOARDS = { 'sort-my-world': PutBackGame, 'face-feelings': FindFeelingGame, 'drum-moves': CopyMovesGame, 'spot-animals': HideSeekGame };
+function useYoungSteps({ steps, askOf, end, onScore = null, demo = false }) {
+    const [k, setK] = (0, react_1.useState)(0);
+    const [done, setDone] = (0, react_1.useState)(false);
+    const [note, setNote] = (0, react_1.useState)(null);
+    const [first, setFirst] = (0, react_1.useState)(0);
+    const [kept, setKept] = (0, react_1.useState)({});
+    const [tries, setTries] = (0, react_1.useState)(0);
+    const clean = (0, react_1.useRef)(true);
+    const lastTap = (0, react_1.useRef)(null);
+    const { held, holding, hold, ask, free } = useSpokenHold();
+    const timers = (0, react_1.useRef)([]);
+    const still = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+    const q = steps[Math.min(k, steps.length - 1)];
+    const stamp = (0, react_1.useRef)(0);
+    const at = kept.q === q ? kept.v : {};
+    const setAt = (v) => { still(); setKept({ q, v }); };
+    (0, react_1.useEffect)(() => { stamp.current += 1; free(); still(); setK(0); setDone(false); setNote(null); setFirst(0); setKept({}); clean.current = true; ask(askOf(steps[0])); return still; }, [steps]);
+    (0, react_1.useEffect)(() => { if (done && onScore && first > 0)
+        onScore(first, 'high'); }, [done]);
+    const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+    const next = () => { still(); setNote(null); clean.current = true; if (k + 1 >= steps.length) {
+        setDone(true);
+        speak(end);
+        return;
+    } setK(k + 1); ask(askOf(steps[k + 1])); };
+    const right = (line, { scored = true } = {}) => { if (scored && clean.current)
+        setFirst((n) => n + 1); setNote({ text: line, good: true }); hold(line, next); };
+    const wrong = (line) => { clean.current = false; setTries((n) => n + 1); setNote({ text: line }); speak(line); };
+    const tell = (line) => { setTries((n) => n + 1); setNote({ text: line }); speak(line); };
+    const open = () => !held.current && !done;
+    const again = () => { if (!open())
+        return; setNote(null); ask(askOf(q)); };
+    useAskAgain(again, `${k}|${tries}|${JSON.stringify(at)}`, demo || done || holding);
+    const twice = (what) => tappedTwice(lastTap, `${stamp.current}.${k}.${what}`);
+    return { k, q, at, setAt, done, note, first, holding, open, later, right, wrong, tell, again, twice, words: done ? end : note ? note.text : askOf(q) };
+}
+function YoungWords({ g, lines, speaker }) {
+    return (react_1.default.createElement(SpokenRow, { margin: "0 0 6px", minHeight: 44, texts: lines, sizeAs: (t) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 } }, t), speaker: !g.holding && !g.done && canSpeak() && speaker },
+        react_1.default.createElement("p", { "data-demo-look": "", "data-gb-words": "", style: { margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: g.note && g.note.good ? B.green : B.ink } }, g.words)));
+}
+const gbMiss = (x, y, w, h, r = 5) => ['#FFFFFF', B.clay].map((c, n) => react_1.default.createElement("rect", { key: c, x: x, y: y, width: w, height: h, rx: r, fill: "none", stroke: c, strokeWidth: n ? 1.8 : 3.4, strokeDasharray: n ? '5 3' : undefined, pointerEvents: "none" }));
+const thenCone = (x, y, k, down) => react_1.default.createElement("g", { transform: `translate(${x} ${y}) scale(${k}) rotate(${down ? 160 : 0})`, strokeLinejoin: "round" },
+    react_1.default.createElement("path", { d: "M-8 0 L8 0 L0 24 Z", fill: "#D9A25E", stroke: "#6E4517", strokeWidth: "1.6" }),
+    react_1.default.createElement("path", { d: "M-4 1 L3 14 M4 1 L-3 14", stroke: "#9C6A33", strokeWidth: "1" }),
+    react_1.default.createElement("circle", { cx: "0", cy: "-6", r: "10", fill: "#F4A6B8", stroke: "#9C4A61", strokeWidth: "1.6" }),
+    react_1.default.createElement("path", { d: "M-10 -4 Q-7 3 -3 -1 Q0 4 4 -1 Q8 3 10 -4", fill: "#F4A6B8", stroke: "#9C4A61", strokeWidth: "1.4" }));
+const thenIcon = (name, x, y, s) => react_1.default.createElement("g", { key: `${name}${x}`, transform: `translate(${x} ${y})` },
+    react_1.default.createElement(IconPic, { name: name, size: s }));
+const thenKid = (who, feel, x, y, s) => react_1.default.createElement("g", { transform: `translate(${x} ${y}) scale(${s / 100})` },
+    react_1.default.createElement(KidFace, { k: who, feel: feel }));
+const thenPuddle = (x, y, k = 1) => react_1.default.createElement("path", { d: `M${x - 26 * k} ${y} Q${x - 24 * k} ${y - 8 * k} ${x - 6 * k} ${y - 7 * k} Q${x + 10 * k} ${y - 11 * k} ${x + 25 * k} ${y - 4 * k} Q${x + 31 * k} ${y + 4 * k} ${x + 14 * k} ${y + 7 * k} Q${x - 10 * k} ${y + 11 * k} ${x - 26 * k} ${y} Z`, fill: "#6DB9E8", stroke: "#2A5488", strokeWidth: "1.6" });
+function ThenArt({ name }) {
+    const [ava, ben, , dee] = KID_LOOKS;
+    const ground = (c) => react_1.default.createElement("rect", { y: "74", width: "100", height: "26", fill: c });
+    const sky = (c) => react_1.default.createElement("rect", { width: "100", height: "100", fill: c });
+    const art = {
+        clouds: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#9AA7B2'),
+            ground('#7FA865'),
+            thenIcon('cloud', 2, 2, 44),
+            thenIcon('cloud', 50, 0, 48),
+            thenIcon('cloud', 26, 20, 46),
+            thenIcon('dog', 30, 56, 38)),
+        clear: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#BFE3F7'),
+            ground('#8CC56B'),
+            thenIcon('cloud', 74, 2, 36),
+            thenPuddle(34, 88, 0.7),
+            thenIcon('dog', 48, 52, 38)),
+        snowing: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#B9CBDA'),
+            ground('#FFFFFF'),
+            [[8, 12], [26, 30], [44, 8], [64, 24], [84, 10], [90, 40], [10, 50], [76, 54]].map(([x, y], i) => react_1.default.createElement("circle", { key: i, cx: x, cy: y, r: "3", fill: "#FFFFFF", stroke: "#5E7B92", strokeWidth: "0.8" })),
+            thenKid(ava, 'happy', 22, 32, 58),
+            react_1.default.createElement("path", { d: "M0 90 Q24 80 50 90 T100 88 V100 H0 Z", fill: "#FFFFFF", stroke: "#8FB0C6", strokeWidth: "1" })),
+        hot: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#FFE3A3'),
+            ground('#D9C27A'),
+            thenIcon('sun', 50, 0, 50),
+            thenKid(ava, 'calm', 8, 36, 62)),
+        night: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#2F3E63'),
+            [[12, 14], [34, 8], [46, 26], [88, 46], [10, 40]].map(([x, y], i) => react_1.default.createElement("circle", { key: i, cx: x, cy: y, r: "1.6", fill: "#FFF3C4" })),
+            thenIcon('moon', 56, 2, 42),
+            thenKid(ben, 'calm', 14, 38, 62)),
+        morning: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#FFD9B0'),
+            react_1.default.createElement("g", { transform: "translate(46 2)" },
+                react_1.default.createElement(IconPic, { name: "sun", size: 54 })),
+            ground('#8CC56B'),
+            thenKid(ben, 'happy', 8, 36, 62)),
+        dropped: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#CFE8F7'),
+            ground('#8CC56B'),
+            thenKid(dee, 'surprised', 4, 20, 60),
+            thenCone(78, 82, 0.95, true)),
+        newcone: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#CFE8F7'),
+            ground('#8CC56B'),
+            thenKid(dee, 'surprised', 4, 26, 60),
+            react_1.default.createElement("path", { d: "M100 64 L84 60", stroke: "#F0B429", strokeWidth: "13", strokeLinecap: "round" }),
+            react_1.default.createElement("circle", { cx: "80", cy: "58", r: "7", fill: "#C48E50", stroke: "#8A5E2C", strokeWidth: "1.4" }),
+            thenCone(77, 44, 1)),
+        puddle: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#CFE8F7'),
+            ground('#8CC56B'),
+            thenPuddle(66, 86),
+            thenIcon('dog', 2, 42, 44)),
+        rain: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#C9D3DA'),
+            thenIcon('rain', 14, 14, 72)), sun: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#BFE3F7'),
+            thenIcon('sun', 14, 14, 72)),
+        coat: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#F6F1E6'),
+            thenIcon('coat', 14, 14, 72)), fan: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#F6F1E6'),
+            thenIcon('fan', 14, 14, 72)),
+        bed: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#F6F1E6'),
+            thenIcon('bed', 10, 10, 80)), ball: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#DCEFD0'),
+            thenIcon('ball', 16, 16, 68)),
+        sad: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#F6F1E6'),
+            thenKid(dee, 'sad', 8, 10, 84)), happy: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#F6F1E6'),
+            thenKid(dee, 'happy', 8, 10, 84)),
+        jump: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#CFE8F7'),
+            ground('#8CC56B'),
+            thenPuddle(50, 84, 1.3),
+            thenIcon('dog', 26, 30, 50),
+            react_1.default.createElement("path", { d: "M18 74 L10 58 M28 70 L24 54 M82 74 L90 58 M72 70 L78 54", stroke: "#2A5488", strokeWidth: "3.4", strokeLinecap: "round" })),
+        around: () => react_1.default.createElement(react_1.default.Fragment, null,
+            sky('#CFE8F7'),
+            react_1.default.createElement("rect", { y: "52", width: "100", height: "48", fill: "#8CC56B" }),
+            thenPuddle(46, 84, 1.1),
+            react_1.default.createElement("path", { d: "M10 88 Q2 62 30 62 L52 62", fill: "none", stroke: "#5E3A16", strokeWidth: "3", strokeDasharray: "5 4", strokeLinecap: "round" }),
+            thenIcon('dog', 52, 24, 44)),
+    }[name];
+    return react_1.default.createElement("g", null, art ? art() : null);
+}
+function ThenGame({ round, onScore = null, demo = false }) {
+    const steps = (0, react_1.useMemo)(() => thenRounds(round), [round]);
+    const uid = (0, react_1.useId)().replace(/:/g, '');
+    const g = useYoungSteps({ steps, askOf: (q) => thenSay('ask', q), end: thenSay('end'), onScore, demo });
+    const { q, at } = g;
+    const pick = (name) => {
+        if (!g.open() || g.twice(name))
+            return;
+        const r = thenTry(q, name);
+        if (r === 'none')
+            return;
+        if (typeof playTap === 'function')
+            playTap();
+        if (r === 'wrong') {
+            g.setAt({ miss: name });
+            g.wrong(thenSay('wrong', q));
+            g.later(() => g.setAt({}), 1400);
+            return;
+        }
+        g.setAt({ got: q.next, pick: name });
+        g.right(thenSay(r, q), { scored: !q.surprise });
+    };
+    const frame = (x, name, blank) => react_1.default.createElement("g", { transform: `translate(${x} 6)` },
+        react_1.default.createElement("clipPath", { id: `${uid}${x}` },
+            react_1.default.createElement("rect", { width: "92", height: "92", rx: "4" })),
+        react_1.default.createElement("rect", { width: "92", height: "92", rx: "4", fill: "#FFFFFF" }),
+        blank ? react_1.default.createElement("text", { x: "46", y: "48", fontSize: "44", fontWeight: "700", fontFamily: FONT, textAnchor: "middle", dominantBaseline: "central", fill: "#8A7A58" }, "?") : react_1.default.createElement("g", { clipPath: `url(#${uid}${x})`, className: x > 50 && !prefersReducedMotion() ? 'edu-rise' : undefined },
+            react_1.default.createElement("g", { transform: "scale(0.92)" },
+                react_1.default.createElement(ThenArt, { name: name }))),
+        react_1.default.createElement("rect", { width: "92", height: "92", rx: "4", fill: "none", stroke: "#6E5A34", strokeWidth: "1.4" }));
+    const size = q.choices.length > 2 ? 30 : 38;
+    return (react_1.default.createElement("div", { className: "edu-game-box", "data-then-next": g.done ? '' : q.next, "data-then-page": g.done ? 'done' : g.k, "data-right-hold": g.holding ? '' : undefined, style: { ...GAME_BOX, aspectRatio: 'auto', padding: 10 } },
+        react_1.default.createElement(YoungWords, { g: g, speaker: react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: g.again }), lines: steps.flatMap((s) => [thenSay('ask', s), ...(s.surprise ? [thenSay('match', s), thenSay('surprise', s)] : [thenSay('right', s), thenSay('wrong', s)])]) }),
+        react_1.default.createElement("svg", { viewBox: "0 0 208 110", role: "img", "aria-label": g.done ? 'The book is closed.' : `An open book. ${q.say}`, style: { display: 'block', width: 'min(100%, max(236px, calc((100vh - 330px) * 1.9)))', margin: '0 auto' } },
+            react_1.default.createElement("path", { d: "M2 4 Q52 -2 104 4 Q156 -2 206 4 V106 Q156 101 104 107 Q52 101 2 106 Z", fill: "#B5523B", stroke: "#5E2418", strokeWidth: "2", strokeLinejoin: "round" }),
+            g.done ? react_1.default.createElement("g", null,
+                react_1.default.createElement("path", { d: "M104 4 V107", stroke: "#5E2418", strokeWidth: "2" }),
+                [['sun', 12], ['happy', 62], ['ball', 112], ['coat', 162]].map(([n, x]) => react_1.default.createElement("g", { key: n, transform: `translate(${x - 2} 34) scale(0.38)` },
+                    react_1.default.createElement("rect", { width: "100", height: "100", rx: "8", fill: "#FFFFFF" }),
+                    react_1.default.createElement(ThenArt, { name: n }),
+                    react_1.default.createElement("rect", { width: "100", height: "100", rx: "8", fill: "none", stroke: "#5E2418", strokeWidth: "4" }))))
+                : react_1.default.createElement("g", null,
+                    react_1.default.createElement("path", { d: "M104 4 V107", stroke: "#5E2418", strokeWidth: "2" }),
+                    frame(8, q.clue),
+                    frame(108, at.got, !at.got))),
+        !g.done && react_1.default.createElement("div", { style: { display: 'flex', justifyContent: 'center', gap: 10, marginTop: 10 } }, q.choices.map((name) => {
+            const miss = at.miss === name;
+            const got = at.pick === name;
+            return (react_1.default.createElement("button", { key: `${g.k}-${name}`, type: "button", className: `edu-press${miss ? ' edu-wobble' : ''}`, "data-then-pick": name, "data-demo-tap": demo && !g.holding && name === q.next ? '' : undefined, "aria-label": `Picture: ${describeChoice(['sad', 'happy'].includes(name) ? `face:${name}` : name === 'jump' ? 'The dog jumps in' : name === 'around' ? 'The dog walks around it' : `icon:${name}`)}`, onClick: () => pick(name), style: { width: `${size}%`, maxWidth: 'min(150px, 26vh)', padding: 0, borderRadius: 12, overflow: 'hidden', border: 'none', background: '#FFFFFF', cursor: g.holding ? 'default' : 'pointer', lineHeight: 0 } },
+                react_1.default.createElement("svg", { viewBox: "0 0 100 100", width: "100%", "aria-hidden": "true", style: { display: 'block' } },
+                    react_1.default.createElement(ThenArt, { name: name }),
+                    react_1.default.createElement("rect", { x: "1.5", y: "1.5", width: "97", height: "97", rx: "9", fill: "none", stroke: got ? B.green : '#6E5A34', strokeWidth: got ? 5 : 2.4 }),
+                    miss && gbMiss(3, 3, 94, 94, 8))));
+        })),
+        gameDots(steps.length, g.k, g.done, 'Page'),
+        react_1.default.createElement(Done, { show: g.done })));
+}
+const loadPlace = (i) => [8 + (i % 5) * 25, 20 + Math.floor(i / 5) * 25];
+function LoadGame({ round, onScore = null, demo = false }) {
+    const steps = (0, react_1.useMemo)(() => loadRounds(round), [round]);
+    const calm = prefersReducedMotion();
+    const g = useYoungSteps({ steps, askOf: (q) => loadSay('ask', q), end: loadSay('end'), onScore, demo });
+    const { q } = g;
+    const on = g.at.on === undefined ? q.start : g.at.on;
+    const gone = g.holding;
+    const sign = g.at.sign || null;
+    const scene = (0, react_1.useRef)(null);
+    const from = (0, react_1.useRef)([0, 0]);
+    const [drag, setDrag] = (0, react_1.useState)(null);
+    (0, react_1.useEffect)(() => { setDrag(null); }, [q]);
+    const move = (what) => {
+        if (!g.open())
+            return;
+        const r = loadTry(q, on, what);
+        if (r.sign === 'none')
+            return;
+        if (typeof playTap === 'function')
+            playTap();
+        const bad = ['few', 'many', 'full'].includes(r.sign);
+        g.setAt({ on: r.on, sign: bad ? r.sign : null });
+        const line = loadSay(r.sign, q, r.on);
+        if (r.sign === 'right')
+            g.right(line);
+        else if (r.sign === 'few' || r.sign === 'many')
+            g.wrong(line);
+        else
+            g.tell(line);
+    };
+    const lift = (e) => { if (!g.open())
+        return; grabPointer(scene.current, e); const p = scenePoint(scene.current, e); from.current = p; setDrag(p); };
+    const carry = (e) => { if (drag)
+        setDrag(scenePoint(scene.current, e)); };
+    const letGo = () => { if (!drag)
+        return; const [x, y] = drag; const tapped = onlyTapped(from.current[0], from.current[1], x, y); setDrag(null); if (tapped ? !g.twice(`put${on}`) : y < 46)
+        move('put'); };
+    return (react_1.default.createElement("div", { className: "edu-game-box", "data-load-want": g.done ? '' : q.want, "data-load-on": on, "data-load-truck": g.done ? 'done' : g.k, "data-right-hold": g.holding ? '' : undefined, style: { ...GAME_BOX, ...GB_BOX, padding: 10 } },
+        react_1.default.createElement(YoungWords, { g: g, speaker: react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: g.again }), lines: [...steps.map((s) => loadSay('ask', s)), ...['few', 'many'].map((w) => loadSay(w, { start: 0, want: 7 }, 8)), loadSay('right', { want: 7 }), loadSay('end')] }),
+        react_1.default.createElement("svg", { ref: scene, viewBox: "0 0 200 168", role: "group", "aria-label": "A truck with ten places, and a crate of blocks", onPointerMove: carry, onPointerUp: letGo, onPointerCancel: () => setDrag(null), style: { display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.19)))', margin: '0 auto', touchAction: 'none' } },
+            react_1.default.createElement("rect", { width: "200", height: "168", rx: "8", fill: "#DDEBF2" }),
+            react_1.default.createElement("rect", { y: "88", width: "200", height: "80", fill: "#C7D9A8" }),
+            react_1.default.createElement("rect", { y: "84", width: "200", height: "15", fill: "#B9B4AA" }),
+            react_1.default.createElement("g", { key: g.k, className: calm ? undefined : 'edu-rise', style: { transform: gone && !calm ? 'translateX(230px)' : 'none', transition: gone && !calm ? 'transform 1.6s ease-in 0.9s' : 'none' } },
+                react_1.default.createElement("g", { "data-load-bed": "", "data-demo-drop": demo && on < q.want ? '' : undefined },
+                    react_1.default.createElement("path", { d: "M4 14 H136 V76 H4 Z", fill: "#F4E7C8", stroke: "#6B4A1E", strokeWidth: "2.4", strokeLinejoin: "round" }),
+                    Array.from({ length: LOAD_PLACES }, (_, i) => { const [x, y] = loadPlace(i); return react_1.default.createElement("rect", { key: i, x: x, y: y, width: "23", height: "23", rx: "3", fill: "#FFFFFF", stroke: "#8A7A58", strokeWidth: "1", strokeDasharray: "3 2.4" }); })),
+                Array.from({ length: on }, (_, i) => { const [x, y] = loadPlace(i); return react_1.default.createElement("g", { key: i, role: "button", tabIndex: 0, "aria-label": `Block ${i + 1}. Tap it to take one out.`, "data-load-block": i, onClick: () => { if (!g.twice('take'))
+                        move('take'); }, onKeyDown: pressKeys(() => move('take')), style: { cursor: 'pointer' } },
+                    react_1.default.createElement("rect", { x: x, y: y, width: "24.6", height: "24.6", fill: "transparent" }),
+                    react_1.default.createElement("g", { transform: `translate(${x + 0.5} ${y + 0.5})` },
+                        react_1.default.createElement(IconPic, { name: "block", size: 22 }))); }),
+                (sign === 'few' || sign === 'many' || sign === 'full') && gbMiss(4, 14, 132, 62),
+                react_1.default.createElement("g", { role: "button", tabIndex: 0, "aria-label": "The driver. Tap when the number is right.", "data-load-go": "", "data-demo-tap": demo && !g.holding && on === q.want ? '' : undefined, onClick: () => { if (!g.twice(`go${on}`))
+                        move('go'); }, onKeyDown: pressKeys(() => move('go')), style: { cursor: 'pointer' } },
+                    react_1.default.createElement("path", { d: "M138 76 V16 Q138 10 144 10 H170 Q177 10 180 18 L186 40 Q194 42 194 50 V76 Z", fill: "#3D7DD8", stroke: "#1F3F70", strokeWidth: "2.4", strokeLinejoin: "round" }),
+                    react_1.default.createElement("path", { d: "M144 42 V18 H168 Q172 18 174 24 L179 42 Z", fill: "#EAF6FA", stroke: "#1F3F70", strokeWidth: "1.6", strokeLinejoin: "round" }),
+                    react_1.default.createElement("g", { transform: "translate(147 17)" },
+                        react_1.default.createElement(StudentPicture, { name: "bear", size: 25 })),
+                    react_1.default.createElement("rect", { x: "149", y: "47", width: "29", height: "25", rx: "5", fill: "#FFFFFF", stroke: "#1F3F70", strokeWidth: "1.6" }),
+                    react_1.default.createElement("text", { x: "163.5", y: "60.5", fontSize: "20", fontWeight: "700", fontFamily: FONT, textAnchor: "middle", dominantBaseline: "central", fill: "#2E2E2E" }, g.done ? 10 : q.want)),
+                [30, 104, 166].map((x) => react_1.default.createElement("g", { key: x },
+                    react_1.default.createElement("circle", { cx: x, cy: "82", r: "10", fill: "#33424A", stroke: "#1B252B", strokeWidth: "1.6" }),
+                    react_1.default.createElement("circle", { cx: x, cy: "82", r: "4", fill: "#C9CED3" })))),
+            react_1.default.createElement("g", { role: "button", tabIndex: 0, "aria-label": "A crate of blocks. Tap it to put one block in the truck.", "data-load-pile": "", "data-demo-drag": demo && !g.holding && on < q.want ? '' : undefined, onPointerDown: lift, onKeyDown: pressKeys(() => move('put')), style: { cursor: 'grab', touchAction: 'none' } },
+                react_1.default.createElement("rect", { x: "34", y: "102", width: "132", height: "64", fill: "transparent" }),
+                [[52, 110], [76, 108], [100, 110], [124, 108], [64, 122], [88, 120], [112, 122]].map(([x, y], i) => react_1.default.createElement("g", { key: i, transform: `translate(${x} ${y})` },
+                    react_1.default.createElement(IconPic, { name: "block", size: 24 }))),
+                react_1.default.createElement("path", { d: "M40 134 H160 L154 163 H46 Z", fill: "#D9A25E", stroke: "#7A4E24", strokeWidth: "2.2", strokeLinejoin: "round" }),
+                react_1.default.createElement("path", { d: "M43 144 H157 M45 153 H155", stroke: "#9C6A33", strokeWidth: "1.6" })),
+            drag && react_1.default.createElement("g", { transform: `translate(${drag[0] * 2 - 14} ${drag[1] * 2 - 14})`, style: { pointerEvents: 'none' } },
+                react_1.default.createElement(IconPic, { name: "block", size: 28 }))),
+        gameDots(steps.length, g.k, g.done, 'Truck'),
+        react_1.default.createElement(Done, { show: g.done })));
+}
+const teddyZones = (q, map) => {
+    const [wall, floor] = [q.room.split('.').slice(0, 3), q.room.split('.').slice(3)];
+    const top = map ? [2, 48] : [8, 56];
+    const low = map ? [51, 51] : [65, 37];
+    const a = q.spot === 'between' ? 58 : 65;
+    return [...wall.map((t, i) => ({ t, box: [7.5 + i * 45, top[0], 45, top[1]] })), { t: floor[0], box: [2, low[0], a - 2, low[1]] }, { t: 'between', box: [a, low[0], 149 - 2 * a, low[1]] }, { t: floor[1], box: [149 - a, low[0], a - 1, low[1]] }];
+};
+const teddySeat = (q) => { const parts = q.room.split('.'); const i = parts.indexOf(q.spot); return q.spot === 'between' ? [74.5, 86] : i < 3 ? [30 + i * 45, 56] : [i === 3 ? 38 : 112, q.spot === 'table' ? 66 : 82]; };
+function TeddyGame({ round, onScore = null, demo = false }) {
+    const steps = (0, react_1.useMemo)(() => teddyRounds(round), [round]);
+    const calm = prefersReducedMotion();
+    const g = useYoungSteps({ steps, askOf: (q) => teddySay('ask', q), end: teddySay('end'), onScore, demo });
+    const { q, at } = g;
+    const found = !!at.got || g.done;
+    const pick = (t) => { if (!g.open() || g.twice(t))
+        return; if (typeof playTap === 'function')
+        playTap(); if (t === q.spot) {
+        g.setAt({ got: t });
+        g.right(teddySay('right', q));
+        return;
+    } g.setAt({ miss: t }); g.wrong(teddySay('wrong', q, t)); g.later(() => g.setAt({}), 1600); };
+    const side = (map) => {
+        const mine = (q.way === 'map') === map;
+        const show = map ? `map.${q.room}${q.way === 'room' || found ? `.at.${q.spot}` : ''}` : `photo.${q.room}`;
+        const [tx, ty] = teddySeat(q);
+        return (react_1.default.createElement("div", { key: map ? 'm' : 'r', style: { position: 'relative', width: 'min(100%, max(184px, calc((100vh - 290px) * 0.7)))', lineHeight: 0, borderRadius: 8, boxShadow: mine && !g.done ? `0 0 0 4px ${B.gold}` : 'none' } },
+            react_1.default.createElement(OP3Place, { show: show, size: 260, paper: true }),
+            react_1.default.createElement("svg", { viewBox: "0 0 150 104", width: "100%", height: "100%", role: "group", "aria-label": map ? 'The map' : 'The room', style: { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 } },
+                !map && (q.way === 'map' || found) && react_1.default.createElement("g", { className: calm ? undefined : 'edu-rise', "data-teddy-sits": q.spot },
+                    react_1.default.createElement("g", { transform: `translate(${tx - 11} ${ty - 11})`, style: { pointerEvents: 'none' } },
+                        react_1.default.createElement("circle", { cx: "11", cy: "11", r: "12.5", fill: "#FFF6D6", stroke: "#8A6A1E", strokeWidth: "1.2" }),
+                        react_1.default.createElement(IconPic, { name: "teddy", size: 22 }))),
+                mine && !g.done && teddyZones(q, map).map(({ t, box: [x, y, w, h] }) => react_1.default.createElement("g", { key: t, role: "button", tabIndex: 0, "aria-label": OP3_SPOTS[t], "data-teddy-zone": t, "data-demo-tap": demo && !g.holding && t === q.spot ? '' : undefined, onClick: () => pick(t), onKeyDown: pressKeys(() => pick(t)), style: { cursor: g.holding ? 'default' : 'pointer' } },
+                    react_1.default.createElement("rect", { x: x, y: y, width: w, height: h, fill: "transparent" }),
+                    at.miss === t && gbMiss(x + 2, y + 2, w - 4, h - 4))))));
+    };
+    return (react_1.default.createElement("div", { className: "edu-game-box", "data-teddy-spot": g.done ? '' : q.spot, "data-teddy-way": q.way, "data-teddy-room": g.done ? 'done' : g.k, "data-right-hold": g.holding ? '' : undefined, style: { ...GAME_BOX, ...GB_BOX, padding: 10 } },
+        react_1.default.createElement(YoungWords, { g: g, speaker: react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: g.again }), lines: [...['room', 'map'].flatMap((way) => [teddySay('ask', { way }), teddySay('right', { way, spot: 'between' }), teddySay('wrong', { way }, 'between')]), teddySay('end')] }),
+        react_1.default.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12, padding: '4px 0' } },
+            side(true),
+            side(false)),
+        gameDots(steps.length, g.k, g.done, 'Room'),
+        react_1.default.createElement(Done, { show: g.done })));
+}
+function TubGame({ round, onScore = null, demo = false }) {
+    const steps = (0, react_1.useMemo)(() => tubRounds(round), [round]);
+    const calm = prefersReducedMotion();
+    const uid = (0, react_1.useId)().replace(/:/g, '');
+    const g = useYoungSteps({ steps, askOf: (q) => tubSay('ask', q), end: tubSay('end'), onScore, demo });
+    const { q, at } = g;
+    const found = at.found || [];
+    const click = () => { if (typeof playTap === 'function')
+        playTap(); };
+    const guess = (w) => { if (!g.open() || at.tried || g.twice(w))
+        return; click(); g.setAt({ guess: w }); g.tell(tubSay('guessed', q, w)); };
+    const drop = () => { if (!g.open() || g.twice('drop'))
+        return; click(); if (!at.guess) {
+        g.tell(tubSay('first', q));
+        return;
+    } g.setAt({ ...at, tried: true }); g.right(tubSay('tried', q, at.guess), { scored: false }); };
+    const pick = (t) => {
+        if (!g.open() || found.includes(t) || g.twice(t))
+            return;
+        click();
+        if (!q.want.includes(t)) {
+            g.setAt({ found, miss: t });
+            g.wrong(tubSay('miss', q, t));
+            g.later(() => g.setAt({ found }), 2200);
+            return;
+        }
+        const now = [...found, t];
+        g.setAt({ found: now });
+        const last = now.length === q.want.length;
+        const line = tubSay('hit', q, t, last);
+        if (last)
+            g.right(line);
+        else
+            g.tell(line);
+    };
+    const tub = q.thing ? oo3Scene(`${q.thing}.hold`).pieces.filter((p) => p.what !== 'fist') : [];
+    const thing = tub.find((p) => p.what === 'thing');
+    const goal = q.thing ? oo3Scene(`${q.thing}.${tubDoes(q.thing) === 'float' ? 'float' : 'sunk'}`).pieces.find((p) => p.what === 'thing').y : 0;
+    const spot = { float: [34, 54], sink: [34, 84] };
+    return (react_1.default.createElement("div", { className: "edu-game-box", "data-tub-step": g.done ? 'done' : g.k, "data-tub-thing": q.thing || '', "data-tub-want": q.want ? q.want.join(' ') : '', "data-right-hold": g.holding ? '' : undefined, style: { ...GAME_BOX, ...GB_BOX, padding: 10 } },
+        react_1.default.createElement(YoungWords, { g: g, speaker: react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: g.again }), lines: [tubSay('ask', { thing: 'mug' }), tubSay('guessed', { thing: 'mug' }, 'float'), tubSay('tried', { thing: 'mug' }, 'float'), tubSay('end')] }),
+        q.thing ? react_1.default.createElement("svg", { viewBox: "0 0 150 104", role: "group", "aria-label": "A tub of water", style: { display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.44)))', margin: '0 auto' } },
+            react_1.default.createElement("clipPath", { id: `${uid}t` },
+                react_1.default.createElement("rect", { width: "150", height: "104", rx: "5" })),
+            react_1.default.createElement("g", { clipPath: `url(#${uid}t)` },
+                oo3uiPieces(tub.filter((p) => p.what === 'room' || p.what === 'water'), OH1_INK, 1.2, `${uid}a`),
+                react_1.default.createElement("g", { style: { transform: at.tried || g.done ? `translateY(${goal - thing.y}px)` : 'none', transition: calm ? 'none' : 'transform 1.1s ease-in' } }, oo3uiPieces([thing], OH1_INK, 1.2, `${uid}b`)),
+                oo3uiPieces(tub.filter((p) => p.what === 'tub'), OH1_INK, 1.2, `${uid}c`),
+                ['float', 'sink'].map((w) => {
+                    const [x, y] = spot[w];
+                    const on = at.guess === w;
+                    return (react_1.default.createElement("g", { key: w, role: "button", tabIndex: 0, "aria-label": w === 'float' ? 'Top of the water' : 'Bottom of the tub', "data-tub-guess": w, "data-demo-tap": demo && !g.holding && !at.guess && w === tubDoes(q.thing) ? '' : undefined, onClick: () => guess(w), onKeyDown: pressKeys(() => guess(w)), style: { cursor: 'pointer' } },
+                        react_1.default.createElement("rect", { x: "12", y: w === 'float' ? 43 : 69, width: "126", height: w === 'float' ? 26 : 30, fill: "transparent" }),
+                        react_1.default.createElement("circle", { cx: x, cy: y, r: "10", fill: on ? '#FFFFFF' : 'rgba(255,255,255,0.6)', stroke: on ? '#2E2E2E' : '#1F4A6E', strokeWidth: on ? 1.4 : 1.2, strokeDasharray: on ? undefined : '3 2.2' }),
+                        on ? react_1.default.createElement("path", { className: calm ? undefined : 'edu-rise', d: `M${x} ${y - 7} l2 4.4 4.8 .5 -3.5 3.3 1 4.7 -4.3 -2.4 -4.3 2.4 1 -4.7 -3.5 -3.3 4.8 -.5 Z`, fill: "#F2B233", stroke: "#6B4E00", strokeWidth: "0.9", strokeLinejoin: "round" }) : react_1.default.createElement("path", { d: w === 'float' ? `M${x} ${y + 4} V${y - 4} M${x - 3.4} ${y - 1} L${x} ${y - 4.6} L${x + 3.4} ${y - 1}` : `M${x} ${y - 4} V${y + 4} M${x - 3.4} ${y + 1} L${x} ${y + 4.6} L${x + 3.4} ${y + 1}`, fill: "none", stroke: "#1F4A6E", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" })));
+                }),
+                !at.tried && react_1.default.createElement("g", { role: "button", tabIndex: 0, "aria-label": `The ${describeChoice(`tryit:${q.thing}.alone`)}`, "data-tub-drop": "", "data-demo-tap": demo && !g.holding && at.guess ? '' : undefined, onClick: drop, onKeyDown: pressKeys(drop), style: { cursor: 'pointer' } },
+                    react_1.default.createElement("rect", { x: "40", y: "0", width: "70", height: "42", fill: "transparent" }),
+                    at.guess && react_1.default.createElement("rect", { x: "42", y: "1.5", width: "66", height: "39", rx: "6", fill: "none", stroke: "#A87B12", strokeWidth: "2.2" }))),
+            react_1.default.createElement("rect", { x: "1", y: "1", width: "148", height: "102", rx: "5", fill: "none", stroke: OH1_INK, strokeWidth: "1.6" })) : react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: q.things.length > 4 && !g.done ? 'repeat(auto-fit, minmax(94px, 1fr))' : 'repeat(2, 1fr)', gap: 8, maxWidth: 'min(100%, max(236px, calc((100vh - 250px) * 1.2)))', margin: '0 auto' } }, q.things.map((t) => {
+            const wet = found.includes(t) || at.miss === t || g.done;
+            const miss = at.miss === t;
+            return (react_1.default.createElement("button", { key: t, type: "button", className: "edu-press", "data-tub-pick": t, "aria-label": `The ${describeChoice(`tryit:${t}.alone`)}`, onClick: () => pick(t), style: { position: 'relative', padding: wet ? 0 : '8% 6%', aspectRatio: '150 / 104', borderRadius: 10, border: `2.5px solid ${found.includes(t) ? B.green : '#8A7A58'}`, background: '#FFFFFF', overflow: 'hidden', lineHeight: 0, cursor: 'pointer' } },
+                react_1.default.createElement(OO3Try, { show: wet ? `${t}.${tubDoes(t) === 'float' ? 'float' : 'sunk'}` : `${t}.alone`, size: 150, paper: true }),
+                miss && react_1.default.createElement("svg", { viewBox: "0 0 150 104", width: "100%", height: "100%", "aria-hidden": "true", style: { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 } }, gbMiss(4, 4, 142, 96))));
+        })),
+        gameDots(steps.length, g.k, g.done, 'Step'),
+        react_1.default.createElement(Done, { show: g.done })));
+}
+const planArt = (job, parts, on) => {
+    if (job === 'house')
+        return react_1.default.createElement("g", { strokeLinejoin: "round" },
+            on.includes('walls') ? react_1.default.createElement("g", null,
+                react_1.default.createElement("rect", { x: "66", y: "44", width: "68", height: "42", fill: "#F0B429", stroke: "#6B4A1E", strokeWidth: "2" }),
+                react_1.default.createElement("path", { d: "M66 58 H134 M66 72 H134 M89 44 V58 M112 44 V58 M78 58 V72 M122 58 V72 M89 72 V86 M112 72 V86", stroke: "#6B4A1E", strokeWidth: "1.2" }),
+                react_1.default.createElement("rect", { x: "92", y: "62", width: "16", height: "24", fill: "#3D7DD8", stroke: "#1F3F70", strokeWidth: "1.6" })) : react_1.default.createElement("rect", { x: "66", y: "44", width: "68", height: "42", fill: "none", stroke: "#8A7A58", strokeWidth: "1.6", strokeDasharray: "4 3" }),
+            react_1.default.createElement("path", { d: "M56 44 L100 8 L144 44 Z", fill: on.includes('roof') ? '#D94F43' : 'none', stroke: on.includes('roof') ? '#6B1E16' : '#8A7A58', strokeWidth: on.includes('roof') ? 2.2 : 1.6, strokeDasharray: on.includes('roof') ? undefined : '4 3' }));
+    return parts.map((p, i) => { const w = 200 / parts.length; const x = w * i + w / 2; return on.includes(p) ? react_1.default.createElement("g", { key: p, className: prefersReducedMotion() ? undefined : 'edu-rise' },
+        react_1.default.createElement("g", { transform: `translate(${x - 31} 14)` },
+            react_1.default.createElement(IconPic, { name: p, size: 62 }))) : react_1.default.createElement("rect", { key: p, x: x - 27, y: "18", width: "54", height: "54", rx: "8", fill: "none", stroke: "#8A7A58", strokeWidth: "1.6", strokeDasharray: "4 3" }); });
+};
+function PlanPart({ part, size }) { return part === 'walls' || part === 'roof' ? react_1.default.createElement("svg", { viewBox: "52 4 96 86", width: size, height: size, "aria-hidden": "true" }, planArt('house', [], [part])) : react_1.default.createElement("svg", { viewBox: "0 0 100 100", width: size, height: size, "aria-hidden": "true" },
+    react_1.default.createElement(IconPic, { name: part, size: 100 })); }
+function PlanGame({ round, onScore = null, demo = false }) {
+    const steps = (0, react_1.useMemo)(() => planRounds(round), [round]);
+    const calm = prefersReducedMotion();
+    const g = useYoungSteps({ steps, askOf: (q) => planSay('ask', q), end: planSay('end'), onScore, demo });
+    const { q, at } = g;
+    const phase = at.phase || 'plan';
+    const did = at.did || [];
+    const part = q.asks[Math.min(did.length, q.asks.length - 1)];
+    const shown = g.holding || phase !== 'who' || at.peek;
+    const plan = phase === 'plan' ? q.first : q.plan;
+    const click = () => { if (typeof playTap === 'function')
+        playTap(); };
+    const ready = () => { if (!g.open() || g.twice('ready'))
+        return; click(); if (phase === 'plan' && q.change) {
+        g.setAt({ phase: 'change' });
+        g.tell(planSay('change', q));
+        return;
+    } g.setAt({ phase: 'who', did: [] }); g.tell(planSay('who', q, q.asks[0])); };
+    const pick = (i) => {
+        if (!g.open() || phase !== 'who' || g.twice(`${i}${did.length}`))
+            return;
+        click();
+        if (planTry(q, part, i) === 'wrong') {
+            g.setAt({ phase, did, peek: true, miss: i });
+            g.wrong(planSay('wrong', q, part, i));
+            g.later(() => g.setAt({ phase, did }), 3400);
+            return;
+        }
+        const now = [...did, part];
+        g.setAt({ phase, did: now });
+        if (now.length === q.asks.length) {
+            g.right(planSay('over', q, part, i));
+            return;
+        }
+        g.tell(`${planSay('right', q, part, i)} ${planSay('who', q, q.asks[now.length])}`);
+    };
+    const again = () => { if (!g.open())
+        return; if (phase === 'who') {
+        g.setAt({ phase, did, peek: true });
+        g.tell(`Look at the plan. ${planSay('who', q, part)}`);
+        g.later(() => g.setAt({ phase, did }), 3400);
+    }
+    else if (phase === 'change')
+        g.tell(planSay('change', q));
+    else
+        g.again(); };
+    const long = steps.find((s) => s.change && s.friends.length === 3);
+    return (react_1.default.createElement("div", { className: "edu-game-box", "data-plan-step": g.done ? 'done' : g.k, "data-plan-phase": phase, "data-plan-answer": phase === 'who' && !g.holding ? q.plan.indexOf(part) : '', "data-right-hold": g.holding ? '' : undefined, style: { ...GAME_BOX, ...GB_BOX, padding: 10 } },
+        react_1.default.createElement(YoungWords, { g: g, speaker: react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: again }), lines: [...steps.map((s) => planSay('ask', s)), planSay('change', long), ...steps.flatMap((s) => s.asks.flatMap((p) => [planSay('over', s, p, s.plan.indexOf(p)), planSay('wrong', s, p, 1)]))] }),
+        react_1.default.createElement("svg", { viewBox: "0 0 200 90", role: "img", "aria-label": "What the friends are making", style: { display: 'block', width: 'min(100%, max(200px, calc((100vh - 400px) * 2.2)))', margin: '0 auto' } },
+            react_1.default.createElement("rect", { width: "200", height: "90", rx: "8", fill: "#F6F1E6", stroke: "#8A7A58", strokeWidth: "1.2" }),
+            planArt(q.job, PLAN_JOBS[q.job].parts.map((p) => p[0]), g.done ? q.asks : did)),
+        !g.done && react_1.default.createElement("div", { style: { display: 'flex', justifyContent: 'center', gap: 8, marginTop: 8 } }, q.friends.map((f, i) => {
+            const miss = at.miss === i;
+            const mine = !shown ? null : plan[i];
+            return (react_1.default.createElement("button", { key: f, type: "button", className: `edu-press${miss ? ' edu-wobble' : ''}`, "data-plan-friend": i, "data-demo-tap": demo && !g.holding && phase === 'who' && planTry(q, part, i) === 'right' ? '' : undefined, "aria-label": `${f}${mine ? `, whose card shows ${describeChoice(['walls', 'roof'].includes(mine) ? `the ${mine}` : `icon:${mine}`)}` : ''}`, onClick: () => pick(i), style: { flex: '1 1 0', maxWidth: 110, padding: '6px 2px', borderRadius: 12, border: miss ? `2.5px dashed ${B.clay}` : `2px solid ${phase === 'who' ? B.green : '#8A7A58'}`, background: '#FFFFFF', color: '#2E2E2E', cursor: phase === 'who' ? 'pointer' : 'default', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 } },
+                react_1.default.createElement("span", { key: `${mine}`, className: calm ? undefined : 'edu-rise', "data-plan-card": mine || '', style: { width: 50, height: 50, borderRadius: 8, border: '1.5px solid #6B4A1E', background: mine ? '#FFF3CF' : '#C98F4E', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, mine && react_1.default.createElement(PlanPart, { part: mine, size: 42 })),
+                react_1.default.createElement(StudentPicture, { name: f, size: 52 })));
+        })),
+        !g.done && react_1.default.createElement("div", { style: { display: 'flex', justifyContent: 'center', marginTop: 8, minHeight: 48 } }, phase !== 'who' && react_1.default.createElement("button", { type: "button", className: "edu-press", "data-plan-ready": "", "data-demo-tap": demo && !g.holding ? '' : undefined, "aria-label": "I am ready. Turn the cards over.", onClick: ready, style: { width: 92, height: 48, borderRadius: 24, border: 'none', background: B.green, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' } },
+            react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "30", height: "30", "aria-hidden": "true" },
+                react_1.default.createElement("path", { d: "M3 12h16M13 6l6 6-6 6", fill: "none", stroke: "#FFFFFF", strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round" })))),
+        gameDots(steps.length, g.k, g.done, 'Plan'),
+        react_1.default.createElement(Done, { show: g.done })));
+}
+const HERD_SPOTS = { 2: [[24, 38], [76, 38]], 3: [[24, 20], [76, 20], [50, 56]], 4: [[24, 20], [76, 20], [24, 56], [76, 56]] };
+const HERD_LAND = { tall: '#B9CF77', eaten: '#D2B47E', forest: '#8FBF7A', sand: '#F0DDAE', water: '#7FB8E0' };
+const HERD_NAMES = { tall: 'Tall grass', eaten: 'Grass that is all eaten', forest: 'A forest', sand: 'Dry sand', water: 'A lake' };
+function HerdPlace({ land }) {
+    const tall = (x, y) => react_1.default.createElement("path", { key: `${x}.${y}`, d: `M${x} ${y} Q${x - 1} ${y - 6} ${x - 3.4} ${y - 8} M${x} ${y} V${y - 10} M${x} ${y} Q${x + 1} ${y - 6} ${x + 3.4} ${y - 8}`, fill: "none", stroke: "#4E7F2C", strokeWidth: "1.2", strokeLinecap: "round" });
+    return react_1.default.createElement("g", null,
+        react_1.default.createElement("rect", { x: "-21.5", y: "-16.5", width: "43", height: "33", rx: "4", fill: HERD_LAND[land], stroke: "#2E2E2E", strokeWidth: "0.8" }),
+        land === 'tall' ? [[-15, -3], [-5, -5], [5, -3], [15, -5], [-10, 7], [0, 6], [10, 7], [-16, 15], [-5, 15], [6, 15], [16, 15]].map(([x, y]) => tall(x, y))
+            : land === 'eaten' ? [[-15, -7], [-4, -9], [8, -6], [16, -9], [-10, 3], [2, 1], [13, 4], [-16, 12], [-3, 11], [8, 12]].map(([x, y]) => react_1.default.createElement("path", { key: x, d: `M${x - 1.6} ${y} v-1.8 M${x} ${y} v-2.4 M${x + 1.6} ${y} v-1.6`, stroke: "#8A6F33", strokeWidth: "0.9", strokeLinecap: "round" }))
+                : land === 'forest' ? [[-14, -2], [-1, -4], [12, -2], [-8, 10], [6, 11]].map(([x, y]) => react_1.default.createElement("g", { key: x },
+                    react_1.default.createElement("rect", { x: x - 1, y: y - 1, width: "2", height: "5", fill: "#7A5328" }),
+                    react_1.default.createElement("path", { d: `M${x - 6} ${y} L${x} ${y - 12} L${x + 6} ${y} Z`, fill: "#2F7A47", stroke: "#2E2E2E", strokeWidth: "0.6", strokeLinejoin: "round" })))
+                    : land === 'sand' ? react_1.default.createElement("path", { d: "M-17 -7 Q-9 -12 -1 -7 M3 -3 Q10 -8 17 -3 M-16 5 Q-8 0 0 5 M2 11 Q9 6 17 11", fill: "none", stroke: "#C39B55", strokeWidth: "1.1", strokeLinecap: "round" })
+                        : react_1.default.createElement("path", { d: "M-17 -7 q3.5 -3 7 0 t7 0 M2 -3 q3.5 -3 7 0 t7 0 M-15 5 q3.5 -3 7 0 t7 0 M2 10 q3.5 -3 7 0 t7 0", fill: "none", stroke: "#FFFFFF", strokeWidth: "1.2", strokeLinecap: "round" }));
+}
+function HerdHorse() { return react_1.default.createElement("g", null,
+    qwmuiDrag(-4, -1, 15, 9, 0.5, 0.7),
+    react_1.default.createElement("g", { transform: "translate(-16 -12)" },
+        react_1.default.createElement(IconPic, { name: "horse", size: 21 }))); }
+function HerdTracks({ to }) {
+    const [x, y] = to;
+    const side = x < 50 ? -1 : 1;
+    const line = [];
+    for (let at = 76; at > y + 1; at -= 4.4)
+        line.push([50, at, 0]);
+    for (let d = 2.2; d < 17; d += 4.4)
+        line.push([50 + side * d, y, 90]);
+    return react_1.default.createElement("g", { "data-herd-tracks": "", "aria-hidden": "true" }, line.map(([a, b, turn], i) => react_1.default.createElement("g", { key: i, transform: `translate(${a} ${b}) rotate(${turn}) translate(${i % 2 ? 1.5 : -1.5} 0)` },
+        react_1.default.createElement("path", { d: "M-1.5 1.3 Q-1.9 -1.5 -0.25 -1.7 V1.3 Z M1.5 1.3 Q1.9 -1.5 0.25 -1.7 V1.3 Z", fill: "#4A3420" }))));
+}
+function HerdGame({ round, onScore = null, demo = false }) {
+    const moves = (0, react_1.useMemo)(() => herdRounds(round), [round]);
+    const [k, setK] = (0, react_1.useState)(0);
+    const [camp, setCamp] = (0, react_1.useState)(false);
+    const [up, setUp] = (0, react_1.useState)(null);
+    const [note, setNote] = (0, react_1.useState)(null);
+    const [wrong, setWrong] = (0, react_1.useState)(null);
+    const [went, setWent] = (0, react_1.useState)(null);
+    const [drag, setDrag] = (0, react_1.useState)(null);
+    const [done, setDone] = (0, react_1.useState)(false);
+    const clean = (0, react_1.useRef)(true);
+    const first = (0, react_1.useRef)(0);
+    const scene = (0, react_1.useRef)(null);
+    const downAt = (0, react_1.useRef)(null);
+    const lastTap = (0, react_1.useRef)(null);
+    const { held, holding, hold, ask, free } = useSpokenHold();
+    const q = moves[Math.min(k, moves.length - 1)];
+    const spots = HERD_SPOTS[q.lands.length];
+    const calm = prefersReducedMotion();
+    const start = (n) => { clean.current = true; setK(n); setCamp(false); setUp(null); setNote(null); setWrong(null); setWent(null); setDrag(null); ask(herdSay('ask', moves[n])); };
+    (0, react_1.useEffect)(() => { first.current = 0; setDone(false); start(0); return free; }, [moves]);
+    (0, react_1.useEffect)(() => { if (done && onScore && first.current > 0)
+        onScore(first.current, 'high'); }, [done]);
+    const miss = (sign, what) => { clean.current = false; setWrong(what); setNote({ text: herdSay(sign) }); speak(herdSay(sign)); };
+    const go = (i) => {
+        if (held.current || done || camp || went !== null || tappedTwice(lastTap, `${k}.${i}`))
+            return;
+        if (typeof playTap === 'function')
+            playTap();
+        const sign = herdGo(q, i);
+        if (sign !== 'right') {
+            miss(sign, i);
+            return;
+        }
+        setWrong(null);
+        setWent(i);
+        setNote({ text: herdSay('right'), right: true });
+        hold(herdSay('right'), () => { setCamp(true); setNote(null); setWrong(null); ask(herdSay('build')); }, { hold: 2600 });
+    };
+    const build = (piece) => {
+        if (held.current || done || !camp || up === 'up' || tappedTwice(lastTap, `${k}.${piece}`))
+            return;
+        if (typeof playTap === 'function')
+            playTap();
+        const sign = herdBuild(up, piece);
+        if (sign === 'none')
+            return;
+        if (sign === 'early') {
+            miss(sign, 'cover');
+            return;
+        }
+        setWrong(null);
+        setUp(sign);
+        setNote({ text: herdSay(sign), right: sign === 'up' });
+        if (sign === 'poles') {
+            speak(herdSay(sign));
+            return;
+        }
+        if (clean.current)
+            first.current += 1;
+        hold(herdSay(sign), () => { if (k + 1 >= moves.length) {
+            setDone(true);
+            setNote(null);
+            speak(herdSay('end'));
+        }
+        else
+            start(k + 1); }, { hold: 2600 });
+    };
+    const down = (what, e) => { if (held.current || done || went !== null && !camp)
+        return; grabPointer(scene.current, e); const [x, y] = scenePoint(scene.current, e); downAt.current = [x, y]; setDrag({ what, x, y }); };
+    const carry = (e) => { if (!drag)
+        return; const [x, y] = scenePoint(scene.current, e); setDrag({ ...drag, x, y }); };
+    const near = (x, y) => { const i = spots.findIndex(([a, b]) => Math.abs(a - x) < 24 && Math.abs(b - y) < 18); return i < 0 ? null : i; };
+    const drop = (e) => { if (!drag)
+        return; const { what, x, y } = drag; const [x0, y0] = downAt.current; setDrag(null); if (e.type === 'pointercancel')
+        return; if (what === 'horse') {
+        const i = near(x, y);
+        if (i !== null)
+            go(i);
+    }
+    else if (onlyTapped(x0, y0, x, y) || y < 74)
+        build(what); };
+    const words = done ? `${herdSay('end')}${first.current ? ` ${first.current} right the first time.` : ''}` : note ? note.text : herdSay(camp ? 'build' : 'ask', q);
+    const again = () => { if (held.current && holding)
+        return; setNote(null); ask(herdSay(camp ? (up === 'poles' ? 'poles' : 'build') : 'ask', q)); };
+    useAskAgain(again, `${k}|${camp}|${up}|${wrong}`, demo || done || holding || !!drag);
+    const over = drag && drag.what === 'horse' ? near(drag.x, drag.y) : null;
+    const horse = drag && drag.what === 'horse' ? [drag.x, drag.y] : went !== null ? [spots[went][0] + 8, spots[went][1] + 7] : [q.tracks ? 50 : 30, 89];
+    const herd = went !== null ? [[spots[went][0] - 13, spots[went][1] + 1], [spots[went][0] - 4, spots[went][1] - 3]] : q.tracks ? null : [[68, 96], [85, 99]];
+    const slide = { transition: calm || drag ? 'none' : 'transform 1.3s ease-in-out' };
+    const piece = (what) => {
+        const on = drag && drag.what === what;
+        const [x, y] = on ? [drag.x, drag.y] : what === 'poles' ? [27, 90] : [73, 90];
+        return react_1.default.createElement("g", { key: what, role: "button", tabIndex: 0, "data-herd-piece": what, "data-demo-tap": demo && (up === 'poles' ? 'cover' : 'poles') === what ? '' : undefined, "aria-label": what === 'poles' ? 'The tall poles' : 'The cover', onPointerDown: (e) => down(what, e), onKeyDown: pressKeys(() => build(what)), onClick: (e) => { if (e.detail === 0)
+                build(what); }, style: { cursor: 'grab', touchAction: 'none' } },
+            react_1.default.createElement("rect", { x: x - 19, y: y - 11, width: "38", height: "22", rx: "4", fill: "#FFFFFF", stroke: wrong === what ? B.clay : '#4A4F55', strokeWidth: wrong === what ? 1.8 : 0.9, strokeDasharray: wrong === what ? '3 2' : undefined }),
+            what === 'poles' ? [-5, -1.7, 1.7, 5].map((d) => react_1.default.createElement("g", { key: d },
+                react_1.default.createElement("path", { d: `M${x - 15} ${y + d + 1.5} L${x + 15} ${y + d - 1.5}`, stroke: "#2E2E2E", strokeWidth: "2.5", strokeLinecap: "round" }),
+                react_1.default.createElement("path", { d: `M${x - 15} ${y + d + 1.5} L${x + 15} ${y + d - 1.5}`, stroke: QWMUI.pole, strokeWidth: "1.5", strokeLinecap: "round" }))) : react_1.default.createElement("g", null,
+                react_1.default.createElement("path", { d: `M${x - 15} ${y + 7} Q${x} ${y - 20} ${x + 15} ${y + 7} Q${x} ${y + 11} ${x - 15} ${y + 7} Z`, fill: QWMUI.hide, stroke: "#2E2E2E", strokeWidth: "0.9", strokeLinejoin: "round" }),
+                react_1.default.createElement("path", { d: `M${x - 9} ${y + 3} Q${x} ${y} ${x + 9} ${y + 3}`, fill: "none", stroke: QWMUI.hideDark, strokeWidth: "1.2", strokeLinecap: "round" })));
+    };
+    return (react_1.default.createElement("div", { className: "edu-game-box", style: { ...GAME_BOX, ...GB_BOX, padding: 12 }, "data-herd-want": done ? 'done' : camp ? (up === 'poles' ? 'cover' : 'poles') : String(q.go), "data-herd-move": k, "data-right-hold": holding ? '' : undefined },
+        react_1.default.createElement(SpokenRow, { margin: "0 0 6px", minHeight: 44, texts: [...[false, true].map((tracks) => herdSay('ask', { tracks })), ...[...HERD_LANDS, 'tracks', 'right', 'early'].map((w) => herdSay(w))], sizeAs: (t) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center', lineHeight: 1.3 } }, t), speaker: !done && canSpeak() && react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: again }) },
+            react_1.default.createElement("p", { "data-herd-words": "", role: "status", style: { margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center', lineHeight: 1.3, color: note && note.right ? B.green : B.ink } }, words)),
+        react_1.default.createElement("svg", { ref: scene, "data-demo-look": "", viewBox: "0 0 100 104", style: GB_SCENE, role: "group", "aria-label": done ? 'The plains with five camps' : camp ? 'The new camp' : 'A map of the plains', onPointerMove: carry, onPointerUp: drop, onPointerCancel: drop },
+            done || camp ? react_1.default.createElement("g", null,
+                react_1.default.createElement("rect", { width: "100", height: "104", rx: "5", fill: "#CFE8F5" }),
+                react_1.default.createElement("path", { d: "M0 40 Q28 34 54 39 T100 37 V99 Q100 104 95 104 H5 Q0 104 0 99 Z", fill: HERD_LAND.tall, stroke: "#2E2E2E", strokeWidth: "0.7" }),
+                [[6, 50], [20, 47], [88, 48], [74, 46], [95, 62], [5, 70], [94, 76]].map(([x, y]) => qwmuiTuft(x, y, 1, '#4E7F2C')))
+                : react_1.default.createElement("g", null,
+                    react_1.default.createElement("rect", { width: "100", height: "104", rx: "5", fill: "#E9DDB0" }),
+                    react_1.default.createElement("path", { d: "M0 77 H100 V99 Q100 104 95 104 H5 Q0 104 0 99 Z", fill: HERD_LAND.eaten }),
+                    [6, 18, 46, 58, 92].map((x, i) => react_1.default.createElement("path", { key: x, d: `M${x} ${84 + (i % 2) * 14} v-2.2 m2 2.2 v-1.6`, stroke: "#8A6F33", strokeWidth: "0.9", strokeLinecap: "round" }))),
+            done ? react_1.default.createElement("g", { className: calm ? undefined : 'edu-rise' },
+                [[18, 62, 0.3], [40, 56, 0.26], [62, 58, 0.28], [84, 62, 0.3], [30, 92, 0.42]].map(([x, y, s], i) => qwmuiTipi(`d${i}`, x, y, s, 0.9)),
+                [[58, 80, 0.24], [78, 84, 0.28], [62, 98, 0.3]].map(([x, y, s], i) => qwmuiBison(`d${i}`, x, y, s, 0.9)))
+                : camp ? react_1.default.createElement("g", null,
+                    [[16, 62, 0.24], [86, 66, 0.28]].map(([x, y, s], i) => qwmuiBison(`c${i}`, x, y, s, 0.9)),
+                    up ? qwmuiTipi('poles', 50, 72, 0.78, 1, true) : react_1.default.createElement("ellipse", { cx: "50", cy: "70", rx: "24", ry: "5", fill: "none", stroke: "#4A4F55", strokeWidth: "0.9", strokeDasharray: "3 2" }),
+                    up === 'up' && react_1.default.createElement("g", { className: calm ? undefined : 'edu-rise' }, qwmuiTipi('tipi', 50, 72, 0.78, 1)),
+                    up === 'up' ? null : up === 'poles' ? piece('cover') : ['poles', 'cover'].sort((a) => (drag && drag.what === a ? 1 : -1)).map(piece))
+                    : react_1.default.createElement("g", null,
+                        q.lands.map((land, i) => react_1.default.createElement("g", { key: `${k}.${i}`, role: "button", tabIndex: 0, "aria-label": HERD_NAMES[land], "data-herd-place": i, "data-demo-drop": demo && i === q.go ? '' : undefined, transform: `translate(${spots[i][0]} ${spots[i][1]})`, onClick: () => go(i), onKeyDown: pressKeys(() => go(i)), style: { cursor: 'pointer' } },
+                            react_1.default.createElement(HerdPlace, { land: land }),
+                            (over === i || wrong === i || went === i) && react_1.default.createElement("rect", { x: "-21.5", y: "-16.5", width: "43", height: "33", rx: "4", fill: "none", stroke: over === i ? '#8A6100' : wrong === i ? B.clay : B.green, strokeWidth: "2.2", strokeDasharray: wrong === i && over !== i ? '4 3' : undefined }))),
+                        q.tracks && react_1.default.createElement("g", { style: { pointerEvents: 'none' } },
+                            react_1.default.createElement(HerdTracks, { to: spots[q.go] })),
+                        herd && react_1.default.createElement("g", { style: { pointerEvents: 'none' } }, herd.map(([x, y], i) => react_1.default.createElement("g", { key: i, style: { transform: `translate(${x}px, ${y}px)`, ...slide } }, qwmuiBison(`h${i}`, 0, 0, 0.17, 0.8)))),
+                        react_1.default.createElement("g", { "data-herd-horse": "", "data-demo-drag": demo && went === null && !drag ? '' : undefined, role: "img", "aria-label": "The horse, with the tipi on its poles", onPointerDown: (e) => down('horse', e), style: { transform: `translate(${horse[0]}px, ${horse[1]}px) scale(${went !== null ? 0.62 : 1})`, ...slide, cursor: 'grab', touchAction: 'none', pointerEvents: went !== null ? 'none' : undefined } },
+                            react_1.default.createElement("rect", { x: "-18", y: "-13", width: "37", height: "26", fill: "transparent" }),
+                            react_1.default.createElement(HerdHorse, null)))),
+        gameDots(moves.length, k, done, 'Move'),
+        react_1.default.createElement(Done, { show: done })));
+}
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
     set: SetGame, steps: StepsGame,
-    hitch: HitchGame, drum: DrumGame,
+    hitch: HitchGame, drum: DrumGame, herd: HerdGame,
     swap: SwapGame, stall: StallGame,
     ten: TenGame,
     shade: ShadeGame,
-    ramp: RampGame, parade: ParadeGame };
+    book: ThenGame, load: LoadGame, teddy: TeddyGame, tub: TubGame, plan: PlanGame,
+    ramp: RampGame, parade: ParadeGame,
+    push: PushPullGame };
 function gameInstructions(game, { keys = true } = {}) {
     const text = gameInstructionsAll(game);
     return keys ? text : text.replace(/, ([^,.]+), or press (?:its number|an arrow key)\./g, ', or $1.').replace(/ On a keyboard, [^.]*\./g, '');
 }
 function gameInstructionsAll(game) {
+    if (game.kind === 'tub')
+        return 'A thing waits over a tub of water. Guess first: tap the top of the water if you think it will float, or the bottom if you think it will sink. Then tap the thing, and see. A guess is never wrong, because now you know. After every two things, use what you found out, and tap the ones that float or the ones that sink. There is no clock, and the finds with no miss are the better score.';
+    if (game.kind === 'plan')
+        return 'Friends make a plan, and each one has a card that shows her part. Look at the cards, then tap the green arrow, and the cards turn over. Tap the friend whose part the voice asks for. If you miss, the cards turn back for a look. Sometimes a friend has a new idea, and the plan changes. Five plans, no clock, and plans done with no miss are the better score.';
+    if (game.kind === 'load')
+        return 'The voice says a number, and the truck shows it. Tap the crate to put in one block, or drag a block to the truck. The voice counts each one. Stop at the number, and tap the driver. Tap a block in the truck to take one out. Some trucks come with blocks in them already, so count on from there. Six trucks, no clock, and trucks loaded the first time are the better score.';
+    if (game.kind === 'teddy')
+        return 'A map shows a classroom from above, and under it is the room. The star on the map shows where the class teddy is. Find the same place in the room, and tap it. In the last two rooms you see the teddy, and you tap its place on the map. The gold frame shows which picture to tap. Six rooms, no clock, and places found the first time are the better score.';
+    if (game.kind === 'book')
+        return 'A book is open. Listen to the page, and look at its picture for the clue. Then tap the picture that fits the clue, and the story goes on. If it does not fit, you hear the clue again and try once more. The last page is a surprise, so any guess is a good one. There is no clock, and pages guessed the first time are the better score.';
+    if (game.hitch === 'small')
+        return 'The engine carries a word in big letters, and six cars carry small letters. Find the small letter for the first big letter, then the next one, until the whole word is on. Tap a car to hear its letter, then drag it up to the train, or tap the train. A letter that looks a little like it rolls back. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
+    if (game.hitch === 'two')
+        return 'The engine carries a picture, and its name is two words in one. Six cars carry words to read. Hook on the word it starts with, and then the word it ends with. Tap a car to hear its word, then drag it up to the train, or tap the train. A wrong word rolls back. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
+    if (game.kind === 'herd')
+        return 'The bison have eaten the grass, so they move on, and the camp moves with them. Drag the horse to the place with tall grass, or tap that place. Then put up the tipi, the tall poles first and then the cover. Drag each one up, or tap it. On the last two moves the bison have gone on ahead, so follow their tracks. Five moves, and there is no clock. The best counts the moves that were right the first time.';
     if (game.kind === 'hitch')
         return 'The engine carries a picture, and six cars wait. Two of them rhyme with it. Tap a car to hear its word, then drag it up to the train, or tap the train. A car that rhymes hooks on, and a car that does not rolls back. When two cars are on, the train leaves. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
+    if (game.kind === 'drum' && game.drum === 'moves')
+        return 'Watch your friend do the moves. Then tap the same moves in the same order, and the other friend does them with you. Your friend adds one more move each time. After a mix-up your friend does the moves again, and you start from the first one. After two mix-ups the pictures of the moves stay up to help. Two dances, no clock, and six dots show how far along you are.';
     if (game.kind === 'drum' && game.drum === 'band')
         return 'A card shows four signs. A quarter note is one tap, two eighth notes are two quick taps, and a quarter rest is quiet. Largo is a slow beat, and allegro is a fast one. The sticks tick four times, and then you play the card on the drum. Your own first tap starts it. If a sign gets a red-brown edge, listen to the card and try again. Four cards, and then the band plays them all as one song. The best counts the cards that came right the first time.';
     if (game.kind === 'drum')
@@ -208380,6 +209974,8 @@ function gameInstructionsAll(game) {
         return 'A line somebody said and four rooms: friends, class, a job interview, a text to a grandparent. Tap the room the line fits. Six lines a round, and the clock counts up. Drag the card onto its box, tap the box, or press its number.';
     if (game.kind === 'filler')
         return 'A line from a talk with filler words dropped into it: um, like, you know and their cousins. Tap every filler to strike it out; a real word gets a red-brown edge. When the line is clean, it shows without its fillers, and the next comes. Five lines, and the clock counts up.';
+    if (game.kind === 'face' && game.face === 'put')
+        return 'Something happens to a friend whose face is still empty. Listen for the sign, a tear, a big smile, eyebrows that squeeze down or eyes open wide, and drag the face that fits up to your friend, or tap it. Sometimes the sign is in the body: tight fists, or a heart that beats fast. Five friends, no clock, and the last friend feels one way and then another. Every feeling is okay to have.';
     if (game.kind === 'face')
         return 'A face and four feeling words. Read the eyebrows, the eyes and the mouth, and tap the word for what the face is feeling. Six faces a round, every feeling once, and the clock counts up. Drag the face onto its feeling, tap the word, or press its number.';
     if (game.kind === 'recall')
@@ -208394,12 +209990,20 @@ function gameInstructionsAll(game) {
         return 'A lemonade stand with twelve customers, each with a top price in mind you cannot see, a cost for the day and a cost per cup. Tap a price to try it: the people who will pay it light up, each holding a cup, and the profit shows as money in minus money out. Three tries a stand, then the best price is revealed. Four stands; more profit found is the better score.';
     if (game.kind === 'pay')
         return 'A thing to buy shows its price in dots; a small coin fills one dot and a big coin fills five. Tap coins from the table into the tray until the total matches the price exactly; tap a tray coin to put it back. Too many and the tray empties for another try. Four things, and the clock counts up.';
+    if (game.kind === 'spot' && game.spot === 'animals')
+        return 'Watch where the animals hide. Then listen for a sound, and tap the bush where that animal is: the cat says meow, the duck says quack, the bee says buzz, the frog says ribbit, the owl says hoot and the bear says growl. Later two sounds come, one after the other, so find them in that order. A different animal peeks out and tells you its own sound. Five meadows, no clock, and the dots show how far along you are.';
     if (game.kind === 'spot' && game.spot === 'letters')
         return 'Listen for the name of a letter, then find that letter and tap it. The right letter gets a green ring, and you hear about its shape. If you tap a different letter, a dashed ring shows around it and it tells you its name, so listen and try again. Find three, and new letters come.';
     if (game.kind === 'spot')
         return 'A picture made of lines and shapes in six colors, and a voice that asks for one piece at a time: the circle, the zigzag line, the blue shape. Tap the piece it asks for and it lights up; a wrong one gets a red-brown ring. Three to find in every picture, four pictures, and the clock counts up.';
     if (game.kind === 'set')
         return 'Friends sit down for a picnic, and each one needs one cup. Drag a cup from the basket to a friend, or tap a friend to hand one over. The voice counts each cup as it lands, and the last number tells how many. When everyone has a cup, tap the jug, and everybody drinks. A second cup for one friend goes back to the basket. If you tap the jug too soon, a friend with no cup holds up two empty hands. Four blankets.';
+    if (game.kind === 'push')
+        return 'A friend stands at one end of a path with a toy. A push moves the toy away from your friend, and a pull brings it toward your friend. Look at where the little house is, and tap the picture of the push or the pull until the toy is home. Some wagons pick up a teddy first. If the toy goes the wrong way, the other move brings it back. Five toys, no clock, and the dots show how far along you are.';
+    if (game.steps === 'wagon')
+        return 'Listen to all three steps before you start. Then put the three things in the wagon in order, first, next and last. Drag each one, or tap it. Tap a thing in the wagon to take it back before the third one is in. If the three are not right, they go back to the shelf and you can try again. Tap the speaker to hear the steps again. On a device with no voice, three small pictures show the steps. Four loads, and then a picnic in the park.';
+    if (game.steps === 'book')
+        return 'Three pages fell out of a book. Put them back in order, what happened first, next and last. Drag each page, or tap it, and it says what it shows. Tap a page in the book to take it out again before the third one is in. If the order is not right, the pages come back out and you can try again. In the last two books, one loose page is from some other book. Four books, and there is no clock.';
     if (game.kind === 'steps')
         return 'Listen to both steps before you start. Then bring the two things to the table in order, first one and then the other. Drag each one, or tap it. Tap a thing on the table to take it back before the second one is down. If the two are not right, they go back to the shelf and you can try again. Tap the speaker to hear the steps again. On a device with no voice, two small pictures show the steps. Five pairs, and then a party.';
     if (game.kind === 'share')
@@ -209376,7 +210980,9 @@ const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search
     swap: ['first try', 'first tries'], stall: ['first try', 'first tries'],
     ten: ['first try', 'first tries'],
     shade: ['shade', 'shades'], sort: ['sort', 'sorts'],
-    ramp: ['near flag', 'near flags'], parade: ['first try', 'first tries'] };
+    book: ['page', 'pages'], load: ['truck', 'trucks'], teddy: ['room', 'rooms'], tub: ['find', 'finds'], plan: ['plan', 'plans'],
+    ramp: ['near flag', 'near flags'], parade: ['first try', 'first tries'],
+    push: ['first try', 'first tries'] };
 const BEST_NONE = new Set(['loan', 'cpr', 'fund', 'price']);
 function bestLine(game, kept) {
     if (game.kind === 'path' && game.young)
@@ -209385,6 +210991,8 @@ function bestLine(game, kept) {
         return null;
     if (game.kind === 'catch' && game.young)
         return kept.run > 0 ? `${kept.run} in a row` : null;
+    if (GA_BOARDS[game.id])
+        return `${kept.best} ${kept.best === 1 ? 'first try' : 'first tries'}`;
     if (BEST_SECONDS.has(game.kind))
         return `${kept.best}s`;
     if (BEST_WORDS[game.kind]) {
@@ -209398,6 +211006,59 @@ function bestLine(game, kept) {
 }
 function GameThumb({ kind, game = null }) {
     const k = '#2E2E2E';
+    if (game && game.kind === 'tub')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            react_1.default.createElement("path", { d: "M4 15 H36 V31 Q36 35 32 35 H8 Q4 35 4 31 Z", fill: "#6DB9E8", stroke: k, strokeWidth: "1.4", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M12 15 H28 L25 20 H15 Z", fill: "#E4473B", stroke: k, strokeWidth: "1.1", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M20 15 V4 L27 12 H20", fill: "#FFFFFF", stroke: k, strokeWidth: "1.1", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M14 34 Q13 27 19 27 Q27 26 27 34 Z", fill: "#8C8F94", stroke: k, strokeWidth: "1.1" }));
+    if (game && game.kind === 'plan')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            react_1.default.createElement("path", { d: "M9 18 L20 4 L31 18 Z", fill: "#D94F43", stroke: k, strokeWidth: "1.2", strokeLinejoin: "round" }),
+            react_1.default.createElement("rect", { x: "11.5", y: "18", width: "17", height: "12", fill: "#F0B429", stroke: k, strokeWidth: "1.2" }),
+            react_1.default.createElement("rect", { x: "17.5", y: "22", width: "5", height: "8", fill: "#3D7DD8", stroke: k, strokeWidth: "0.9" }),
+            [7, 33].map((x) => react_1.default.createElement("g", { key: x },
+                react_1.default.createElement("circle", { cx: x, cy: "33", r: "4.6", fill: "#B07A45", stroke: k, strokeWidth: "1.1" }),
+                react_1.default.createElement("circle", { cx: x - 3.4, cy: "29", r: "1.8", fill: "#B07A45", stroke: k, strokeWidth: "0.9" }),
+                react_1.default.createElement("circle", { cx: x + 3.4, cy: "29", r: "1.8", fill: "#B07A45", stroke: k, strokeWidth: "0.9" }))));
+    if (game && game.kind === 'load')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            react_1.default.createElement("path", { d: "M2 12 H25 V29 H2 Z", fill: "#F4E7C8", stroke: k, strokeWidth: "1.2", strokeLinejoin: "round" }),
+            [4, 11, 18].map((x, i) => react_1.default.createElement("rect", { key: x, x: x, y: "20", width: "6", height: "6.5", rx: "1", fill: ['#D94F43', '#F0B429', '#4CA36B'][i], stroke: k, strokeWidth: "0.8" })),
+            react_1.default.createElement("path", { d: "M25 29 V13 H32 L35 20 L38 22 V29 Z", fill: "#3D7DD8", stroke: k, strokeWidth: "1.2", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M27.5 20 V15.5 H31 L33 20 Z", fill: "#EAF6FA", stroke: k, strokeWidth: "0.7" }),
+            [9, 31].map((x) => react_1.default.createElement("circle", { key: x, cx: x, cy: "30.5", r: "3.6", fill: "#33424A", stroke: k, strokeWidth: "1" })));
+    if (game && game.kind === 'teddy')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            react_1.default.createElement("path", { d: "M3 6 L14 3 L26 6 L37 3 V33 L26 36 L14 33 L3 36 Z", fill: "#F6F1E6", stroke: k, strokeWidth: "1.3", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M14 3 V33 M26 6 V36", stroke: k, strokeWidth: "0.8", opacity: "0.6" }),
+            react_1.default.createElement("path", { d: "M20 10 l2.6 5.6 6.1 .7 -4.5 4.2 1.2 6 -5.4 -3 -5.4 3 1.2 -6 -4.5 -4.2 6.1 -.7 Z", fill: "#F2B233", stroke: k, strokeWidth: "1.1", strokeLinejoin: "round" }));
+    if (game && game.kind === 'book')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            react_1.default.createElement("path", { d: "M2 8 Q11 5 20 9 Q29 5 38 8 V33 Q29 30 20 34 Q11 30 2 33 Z", fill: "#FFFFFF", stroke: k, strokeWidth: "1.3", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M20 9 V34", stroke: k, strokeWidth: "1.2" }),
+            react_1.default.createElement("circle", { cx: "11", cy: "19", r: "4.6", fill: "#F6C945", stroke: k, strokeWidth: "0.9" }),
+            react_1.default.createElement("text", { x: "29", y: "20", fontSize: "15", fontWeight: "700", textAnchor: "middle", dominantBaseline: "central", fill: k, fontFamily: "sans-serif" }, "?"));
+    if (game && game.kind === 'hitch' && game.hitch !== 'rhymes')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            react_1.default.createElement("path", { d: "M2 34h36", stroke: k, strokeWidth: "1.4" }),
+            react_1.default.createElement("g", { stroke: k, strokeWidth: "1.1", strokeLinejoin: "round" },
+                react_1.default.createElement("path", { d: "M5 17l-1-6h6l-1 6z", fill: "#4A4F55" }),
+                react_1.default.createElement("rect", { x: "3", y: "17", width: "9", height: "12", rx: "3", fill: "#4FB3A5" }),
+                react_1.default.createElement("rect", { x: "11", y: "10", width: "12", height: "19", rx: "1.5", fill: "#4FB3A5" }),
+                react_1.default.createElement("rect", { x: "13.2", y: "13", width: "7.6", height: "8", rx: "1", fill: "#fff" }),
+                react_1.default.createElement("rect", { x: "26", y: "14", width: "12", height: "15", rx: "2", fill: "#F2C230" }),
+                react_1.default.createElement("path", { d: "M23 26h3" }),
+                react_1.default.createElement("rect", { x: "27.6", y: "16", width: "8.8", height: "9", rx: "1", fill: "#fff" }),
+                [7, 17, 29, 35].map((x) => react_1.default.createElement("circle", { key: x, cx: x, cy: "30.4", r: "3", fill: "#4A4F55" }))),
+            game.hitch === 'small' ? react_1.default.createElement("g", { fontFamily: "sans-serif", fontWeight: "700", textAnchor: "middle", fill: k },
+                react_1.default.createElement("text", { x: "17", y: "19.8", fontSize: "8" }, "B"),
+                react_1.default.createElement("text", { x: "32", y: "23.4", fontSize: "8" }, "b")) : react_1.default.createElement("g", null,
+                react_1.default.createElement("g", { transform: "translate(13.4 13.2)" },
+                    react_1.default.createElement(IconPic, { name: "cupcake", size: 7.4 })),
+                react_1.default.createElement("text", { x: "32", y: "22.6", fontSize: "5", fontFamily: "sans-serif", fontWeight: "700", textAnchor: "middle", fill: k }, "cup")),
+            react_1.default.createElement("circle", { cx: "12", cy: "6", r: "2.4", fill: "#DDE7EE", stroke: k, strokeWidth: "0.8" }),
+            react_1.default.createElement("circle", { cx: "18", cy: "4.4", r: "1.8", fill: "#DDE7EE", stroke: k, strokeWidth: "0.8" }));
     if (kind === 'hitch')
         return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
             react_1.default.createElement("path", { d: "M2 34h36", stroke: k, strokeWidth: "1.4" }),
@@ -209412,6 +211073,12 @@ function GameThumb({ kind, game = null }) {
                 [7, 17, 29, 35].map((x) => react_1.default.createElement("circle", { key: x, cx: x, cy: "30.4", r: "3", fill: "#4A4F55" }))),
             react_1.default.createElement("circle", { cx: "12", cy: "6", r: "2.4", fill: "#DDE7EE", stroke: k, strokeWidth: "0.8" }),
             react_1.default.createElement("circle", { cx: "18", cy: "4.4", r: "1.8", fill: "#DDE7EE", stroke: k, strokeWidth: "0.8" }));
+    if (kind === 'drum' && game && game.drum === 'moves')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            react_1.default.createElement("g", { transform: "translate(-3 5) scale(0.27)" },
+                react_1.default.createElement(MoveKid, { who: 2, pose: "up" })),
+            react_1.default.createElement("g", { transform: "translate(16 9) scale(0.27)" },
+                react_1.default.createElement(MoveKid, { who: 3, pose: "wide" })));
     if (kind === 'drum' && game && game.drum === 'band')
         return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
             react_1.default.createElement("g", { transform: "translate(12 10) scale(0.5)" }, qwsuiSign('q', 0, 0)),
@@ -209470,6 +211137,13 @@ function GameThumb({ kind, game = null }) {
             react_1.default.createElement("g", { transform: "translate(11 24.6) rotate(43) scale(0.56) translate(0 -10.4)" }, qwbTruck(false)),
             react_1.default.createElement("path", { d: "M31 33 V12", stroke: k, strokeWidth: "1.8", strokeLinecap: "round" }),
             react_1.default.createElement("path", { d: "M31.6 12 L39 15.4 L31.6 19 Z", fill: "#4E9A62", stroke: k, strokeWidth: "1", strokeLinejoin: "round" }));
+    if (game && game.kind === 'herd')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            react_1.default.createElement("rect", { x: "1", y: "1", width: "38", height: "38", rx: "5", fill: "#CFE8F5" }),
+            react_1.default.createElement("path", { d: "M1 21Q14 17 26 20T39 19V34Q39 39 34 39H6Q1 39 1 34Z", fill: "#B9CF77", stroke: k, strokeWidth: "0.8" }),
+            qwmuiTipi('t', 12, 32, 0.34, 1),
+            qwmuiBison('b', 28, 35, 0.2, 0.9),
+            react_1.default.createElement("rect", { x: "1", y: "1", width: "38", height: "38", rx: "5", fill: "none", stroke: k, strokeWidth: "1.2" }));
     if (game && game.kind === 'parade')
         return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
             react_1.default.createElement("rect", { x: "1", y: "1", width: "38", height: "38", rx: "5", fill: "#CFE8F5", stroke: k, strokeWidth: "1" }),
@@ -209518,6 +211192,10 @@ function GameThumb({ kind, game = null }) {
             react_1.default.createElement("rect", { x: "9", y: "18", width: "11", height: "5", rx: "1.5", fill: k, opacity: "0.7" }),
             react_1.default.createElement("rect", { x: "9", y: "26", width: "22", height: "5", rx: "1.5", fill: "none", stroke: B.green, strokeWidth: "1.2", strokeDasharray: "2 1.5" }),
             react_1.default.createElement("text", { x: "25", y: "22.5", fontSize: "7", fontWeight: "700", fill: B.green }, "?"));
+    if (game && game.kind === 'face' && game.face === 'put')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            feelHead(3, 'happy', 11, 15, 19),
+            feelHead(1, 'sad', 28, 25, 20));
     if (game && game.kind === 'face')
         return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
             react_1.default.createElement("circle", { cx: "20", cy: "21", r: "15", fill: "#F5CBA7", stroke: k, strokeWidth: "1" }),
@@ -209733,6 +211411,30 @@ function GameThumb({ kind, game = null }) {
             react_1.default.createElement("g", { transform: "translate(3 1) scale(0.29)" },
                 react_1.default.createElement(KidFace, { k: KID_LOOKS[2] })),
             react_1.default.createElement("g", { transform: "translate(30 27) scale(0.62)" }, picnicCup('#3E7FD1', true)));
+    if (game && game.kind === 'push')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            react_1.default.createElement("g", { transform: "translate(-7 7) scale(0.32)" },
+                react_1.default.createElement(MoveKid, { who: 1, pose: "wide" })),
+            react_1.default.createElement("g", { transform: "translate(30 37) scale(0.9)" }, pushToy('wagon')),
+            react_1.default.createElement("path", { d: "M21 10 H33 M29 6 L33.6 10 L29 14", fill: "none", stroke: k, strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }));
+    if (game && game.steps === 'wagon')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            react_1.default.createElement("path", { d: "M36 24Q39 19 38 13", fill: "none", stroke: "#4A4F55", strokeWidth: "1.6", strokeLinecap: "round" }),
+            react_1.default.createElement("g", { transform: "translate(3 6)" },
+                react_1.default.createElement(IconPic, { name: "teddy", size: 17 })),
+            react_1.default.createElement("g", { transform: "translate(19 6)" },
+                react_1.default.createElement(IconPic, { name: "ball", size: 16 })),
+            react_1.default.createElement("rect", { x: "2", y: "21", width: "35", height: "11", rx: "2", fill: "#D94A3D", stroke: k, strokeWidth: "1.1" }),
+            [10, 29].map((x) => react_1.default.createElement("circle", { key: x, cx: x, cy: "33.4", r: "3.6", fill: "#4A4F55", stroke: k, strokeWidth: "0.8" })));
+    if (game && game.steps === 'book')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            react_1.default.createElement("rect", { x: "2", y: "17", width: "36", height: "20", rx: "2", fill: "#3F78B4", stroke: k, strokeWidth: "1" }),
+            react_1.default.createElement("path", { d: "M4 19.5Q12 16.5 20 19.5V35Q12 32 4 35ZM20 19.5Q28 16.5 36 19.5V35Q28 32 20 35Z", fill: "#FFFDF5", stroke: k, strokeWidth: "0.9", strokeLinejoin: "round" }),
+            react_1.default.createElement("text", { x: "12", y: "29.4", fontSize: "8", fontWeight: "700", textAnchor: "middle", fill: k, fontFamily: "sans-serif" }, "1"),
+            react_1.default.createElement("g", { transform: "rotate(12 28 10)" },
+                react_1.default.createElement(LoosePage, { id: "flower", s: 17 })),
+            react_1.default.createElement("g", { transform: "translate(20 1) rotate(10)" },
+                react_1.default.createElement(LoosePage, { id: "snowman", s: 15 })));
     if (game && game.kind === 'steps')
         return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
             react_1.default.createElement("rect", { x: "1", y: "27", width: "38", height: "4", rx: "1.4", fill: "#C98F4E", stroke: "#8A5A26", strokeWidth: "0.8" }),
@@ -209752,6 +211454,10 @@ function GameThumb({ kind, game = null }) {
             react_1.default.createElement("circle", { cx: "25", cy: "24", r: "3", fill: "#D9A441", stroke: k, strokeWidth: "0.7" }),
             react_1.default.createElement("circle", { cx: "31", cy: "24", r: "3", fill: "#D9A441", stroke: k, strokeWidth: "0.7" }),
             react_1.default.createElement("circle", { cx: "20", cy: "10", r: "3", fill: "#D9A441", stroke: k, strokeWidth: "0.7" }));
+    if (game && game.kind === 'spot' && game.spot === 'animals')
+        return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
+            gaPic('pic:owl', 20, 15, 25),
+            react_1.default.createElement("g", { transform: "translate(0 9) scale(0.4)" }, hideBush(50, 50, '#7DBB58')));
     if (game && game.kind === 'spot' && game.spot === 'letters')
         return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "44", height: "44", "aria-hidden": "true" },
             react_1.default.createElement("rect", { x: "3", y: "3", width: "34", height: "34", rx: "4", fill: C.paperBoard, stroke: k, strokeWidth: "1" }),

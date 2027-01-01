@@ -21311,6 +21311,10 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   ok('the summary opens with the readable name', text.startsWith('Sam R. has mastered'));
   ok('it counts every assigned course, not one grade at a time', text.includes('1 of 25 in Kindergarten math') && text.includes('in third grade math') && text.includes(`0 of 137 in ten pre-K 4 courses`) && text.includes('first grade math'));
   ok('grades are spoken the way a person would say them', text.includes('Kindergarten') && text.includes('third grade') && !text.includes('Grade 3'));
+  // One strong course is named, and no practice says so; only three or more, and every practiced one strong, are said at once (pass RC: the first wording said all of them were strong of a child with none begun).
+  { const day = (d) => `2026-09-${String(d).padStart(2, '0')}T10:00:00.000Z`; const said = (ids) => L.summaryParagraph(L.buildReport('Sam R.', ids.flatMap((id) => [1, 2, 3, 4, 8, 15].map((d) => att(id, day(d), 5))))); const all = /strong in everything practiced so far/;
+    const one = said(['count-to-5']); const none = said([]); const two = said(['count-to-5', 'big-and-small']); const three = said(['count-to-5', 'big-and-small', 'taking-turns']);
+    ok('the summary says everything practiced is strong only when three or more courses are practiced and every one is strong', /Confidence is strongest in/.test(one) && !all.test(one) && !all.test(none) && /not been enough practice/.test(none) && !all.test(two) && all.test(three), [one, none, two, three].join(' | ')); }
   ok('confidence is described in words, never as a raw score', /Confidence is strongest|ground to make up|steady across the board|not been enough practice/.test(text) && !/score of \d|\d out of 5/.test(text));
   ok('reflections are reported in a plain sentence', text.includes('No reflection questions have been answered yet'));
   const noneOn = L.buildReport('Sam', [L.makeCoursesEnabledEvent([], '2026-09-01T09:00:00.000Z')]);

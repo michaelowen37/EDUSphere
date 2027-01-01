@@ -113571,8 +113571,8 @@ export function summaryParagraph(report) {
   // How sure we are, described the way a teacher would say it rather than as a number.
   const strong = groups.filter((g) => g.confidences.length && g.confidences.reduce((a, b) => a + b, 0) / g.confidences.length >= 4);
   const building = groups.filter((g) => g.confidences.length && g.confidences.reduce((a, b) => a + b, 0) / g.confidences.length < 3);
-  const evenly = groups.length > 2 && strong.length === groups.filter((g) => g.confidences.length).length;   // every one of them strong names nothing (pass RC, the screen read: six long titles in a row)
-  if (evenly) text += ' Confidence is strong in all of them so far.';
+  const evenly = strong.length > 2 && strong.length === groups.filter((g) => g.confidences.length).length;   // every one of them strong names nothing (pass RC, the screen read: six long titles in a row)
+  if (evenly) text += ' Confidence is strong in everything practiced so far.';
   else if (strong.length) text += ` Confidence is strongest in ${joined(strong.map(called))}.`;
   if (building.length) text += ` There is still ground to make up in ${joined(building.map(called))}.`;
   if (!strong.length && !building.length && groups.some((g) => g.confidences.length)) text += ' Confidence is steady across the board so far.';

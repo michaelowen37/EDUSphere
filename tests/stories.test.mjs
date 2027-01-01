@@ -7,6 +7,9 @@ import { COURSE_STORIES, MASTERY_STORIES, STORIES, STORY_WORD_LIMIT, COLOR_PAGES
 const LONG_ENTRIES = [...Object.entries(COURSE_STORIES).map(([id, s]) => [id, s, id]), ...Object.entries(MASTERY_STORIES).map(([id, s]) => [id, s, `mastery:${id}`])];
 let pass = 0; let fail = 0;
 const ok = (label, cond, detail = '') => { console.log((cond ? 'PASS' : 'FAIL') + ' - ' + label + (cond ? '' : '  ' + detail)); cond ? pass++ : fail++; };
+// Every pre-K course, by name: all four are reviewed, and pass RC cut them into nineteen (Mikey's answer to Q172). A course joins by being written here.
+const PREK_COURSES = ['very-first-steps-pk3', 'counting-pk3', 'feelings-pk3', 'science-pk3', 'my-world-pk3', 'arts-pk3', 'listen-and-point-pk3', 'sounds-pk3', 'stories-pk3',
+  'first-steps-pk', 'counting-pk4', 'feelings-pk4', 'science-pk4', 'my-world-pk4', 'arts-pk4', 'first-sounds-pk', 'talking-pk4', 'letters-pk4', 'stories-pk4'];
 const CORE = ['Mike', 'Chloe', 'Frederick', 'Georgette', 'Savanah', 'Jaxon', 'Harlow'];
 const early = new Set(['PK3', 'PK4', 'K', '1', '2']);
 const serials = Object.values(STORIES).flatMap((s) => [s.art, ...(s.more || []).map((m) => m.serial)]);
@@ -338,7 +341,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
 // Since pass ML First Steps is held the same way (the alignment read).
 { const UNTAGGED_LIMIT = 52; const MORALS_LIMIT = 13; const EARLY = new Set(['PK3', 'PK4', 'K', '1', '2']);
   const gradeOf = (id) => { const c = L.COURSES.find((x) => x.id === id || x.modules.some((m) => m.id === id)); return c ? c.grade : null; };
-  const vfs = new Set(['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk'].flatMap((cid) => [`course:${cid}`, `mastery:${cid}`, ...((L.COURSES.find((c) => c.id === cid) || { modules: [] }).modules.map((m) => m.id))]));
+  const vfs = new Set(PREK_COURSES.flatMap((cid) => [`course:${cid}`, `mastery:${cid}`, ...((L.COURSES.find((c) => c.id === cid) || { modules: [] }).modules.map((m) => m.id))]));
   const all = [...Object.entries(STORIES).map(([id, s]) => [id, s, gradeOf(id)]), ...Object.entries(COURSE_STORIES).map(([id, s]) => [`course:${id}`, s, gradeOf(id)]), ...Object.entries(MASTERY_STORIES).map(([id, s]) => [`mastery:${id}`, s, gradeOf(id)])];
   const over = []; const untagged = []; const morals = []; const vfsBad = [];
   for (const [id, s, g] of all) {
@@ -369,7 +372,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
 // paragraphs of the reviewed pre-K courses carried two tags. In those courses a paragraph of one sentence, the moral aside,
 // carries one tag at most; an action and the line it leads to is the story brief's to read.
 { const { sentencesOf } = await import('../tools/story-flow.mjs');
-  const held = new Set(['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk'].flatMap((cid) => [`course:${cid}`, `mastery:${cid}`, ...((L.COURSES.find((c) => c.id === cid) || { modules: [] }).modules.map((m) => m.id))]));
+  const held = new Set(PREK_COURSES.flatMap((cid) => [`course:${cid}`, `mastery:${cid}`, ...((L.COURSES.find((c) => c.id === cid) || { modules: [] }).modules.map((m) => m.id))]));
   const all = [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES).map(([id, s]) => [`course:${id}`, s]), ...Object.entries(MASTERY_STORIES).map(([id, s]) => [`mastery:${id}`, s])];
   const twoTags = []; let read = 0;
   for (const [id, s] of all) { if (!held.has(id) || !s.audio) continue; const a = [].concat(s.audio);
@@ -396,7 +399,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
 // flow rules across a break, and crossBreakEven (tools/story-flow.mjs) is the tool for the other two. A course reviewed at the
 // refined standard joins REVIEWED_FLOW and holds none; the rest of the early years stay under EVEN_LIMIT, which only falls (53 since pass QV's join, from 65).
 { const { crossBreakEven, sentencesOf } = await import('../tools/story-flow.mjs'); const EVEN_LIMIT = 53; const EARLY = new Set(['PK3', 'PK4', 'K', '1', '2']);
-  const REVIEWED_FLOW = new Set(['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk']);
+  const REVIEWED_FLOW = new Set(PREK_COURSES);
   const courseOf = (id) => L.COURSES.find((x) => x.id === id || x.modules.some((m) => m.id === id));
   const all = [...Object.entries(STORIES).map(([id, s]) => [id, s]), ...Object.entries(COURSE_STORIES).map(([id, s]) => [id, s, `course:${id}`]), ...Object.entries(MASTERY_STORIES).map(([id, s]) => [id, s, `mastery:${id}`])];
   const even = []; const held = [];
@@ -461,7 +464,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
   };
   // tell-and-show (kindergarten technology) joined in round two, when a sentence of two words stopped counting as an echo.
   const MORAL_WAITING = ['then-and-now', 'producers-and-consumers', 'maps-of-our-town', 'saving-for-a-goal', 'first-then-do', 'hard-or-soft', 'magnets', 'habitats'];
-  const REVIEWED = new Set(['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk', 'counting-k']);
+  const REVIEWED = new Set([...PREK_COURSES, 'counting-k', 'shapes-k']);
   const missed = []; let read = 0;
   for (const c of L.COURSES) { if (!c.readAloud) continue;
     for (const m0 of c.modules) { const m = L.MODULES.find((x) => x.id === m0.id); const s = STORIES[m.id]; if (!s) continue; read += 1;

@@ -122,7 +122,8 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 // A code only mentioned ("heights and lengths (V.D.1) are taught in Bigger and smaller") is not a citation. First Sounds and
 // Letters joined the list in its review (pass MM), so every pre-K course is on it.
 {
-  const REVIEWED_PREK = ['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk'];   // First Sounds and Letters since pass MM
+  const REVIEWED_PREK = ['very-first-steps-pk3', 'counting-pk3', 'feelings-pk3', 'science-pk3', 'my-world-pk3', 'arts-pk3', 'listen-and-point-pk3', 'sounds-pk3', 'stories-pk3',
+    'first-steps-pk', 'counting-pk4', 'feelings-pk4', 'science-pk4', 'my-world-pk4', 'arts-pk4', 'first-sounds-pk', 'talking-pk4', 'letters-pk4', 'stories-pk4'];   // First Sounds and Letters since pass MM; the fifteen courses cut from the four, in pass RC
   const cited = (mod) => { const txt = (mod.sources || []).join(' '); const out = new Set();
     for (const m of txt.matchAll(/\b((?:IX|IV|V?I{0,3}|X)\.[A-F]\.\d+(?:\.[a-c])?) \(/g)) if (/^[IVX]+\./.test(m[1])) out.add(m[1]);
     for (const m of txt.matchAll(/\bP-([A-Z]+) (\d+) \(/g)) out.add(`P-${m[1]}.${m[2]}`);
@@ -993,7 +994,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   // tests/e2e/guide-print.mjs; here, that it grows with the guide, never falls under a page, and is said in good grammar.
   const giving = L.COURSES.filter((x) => L.courseHasGuide(x.id)); const offered = (has) => L.COURSES.filter((x) => has(x.id) !== (L.guideForCourse(x.id, TX) !== null)).map((x) => x.id);
   ok(`a course offers its Guide just when it has one to print, ${giving.length} courses, each with a lesson in it; a rule that offers one to every course is caught`, giving.length >= 34 && offered(L.courseHasGuide).length === 0 && giving.every((x) => L.guideForCourse(x.id, TX).lessons.length > 0) && offered(() => true).length > 0 && !L.courseHasGuide('no-such-course'), offered(L.courseHasGuide));
-  const longGuide = L.guideForCourse('first-steps-pk', TX); const cut = (n) => L.guidePages({ ...longGuide, lessons: longGuide.lessons.slice(0, n) }); const says = (n) => L.courseGuideWords({ ...longGuide, lessons: longGuide.lessons.slice(0, n) }).join(' ');
+  const longGuide = { ...L.guideForCourse('first-steps-pk', TX), lessons: ['first-steps-pk', 'counting-pk4', 'feelings-pk4', 'science-pk4', 'my-world-pk4', 'arts-pk4'].flatMap((id) => L.guideForCourse(id, TX).lessons) }; /* First Steps as it stood until pass RC, the longest guide there was */ const cut = (n) => L.guidePages({ ...longGuide, lessons: longGuide.lessons.slice(0, n) }); const says = (n) => L.courseGuideWords({ ...longGuide, lessons: longGuide.lessons.slice(0, n) }).join(' ');
   ok('the pages said grow with the guide, four lessons on one page, ten on two and eighty-three on thirteen to fifteen, and one lesson and one page are said as one', cut(1) === 1 && cut(4) === 1 && cut(10) === 2 && [20, 40, 60, 83].every((n, k, a) => !k || cut(n) > cut(a[k - 1])) && cut(83) >= 13 && cut(83) <= 15
     && says(1).startsWith('1 lesson in this course has a part') && says(1).endsWith('on about one page.') && says(83).startsWith('83 lessons in this course have a part') && /on about 1[345] pages\.$/.test(says(83)), [cut(1), cut(4), cut(10), cut(83), says(1)]);
 })(); }

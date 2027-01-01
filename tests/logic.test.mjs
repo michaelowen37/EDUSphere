@@ -92,9 +92,6 @@ const whenAnswers = new Map(); // event story -> the years it has been answered 
 // of every part of the picture (a pair's halves, a row's items, anything nested), so only what is drawn is left.
 const LAYOUT_KEYS = ['frame', 'snap', 'gap', 'stack'];
 const layoutFree = (v) => (Array.isArray(v) ? v.map(layoutFree) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k, x]) => !LAYOUT_KEYS.includes(k) && !(k === 'size' && typeof x === 'number')).map(([k, x]) => [k, layoutFree(x)])) : v);
-// The pre-K 3 kinds whose questions say why each wrong choice does not fit (pass MH): every kind the two pre-K 3 courses use,
-// read from their own module lists, so a kind added to either course is held to it at once (the checks are near the other
-// pre-K 3 checks below; a tracing kind has no choices and is passed over there).
 // The eight long courses pass RC cut (Mikey's answer to Q172), typed from the plan he approved and read from nothing else: each new course, the one old course every lesson of it
 // came from, and how many it holds. cutWhole(id) is an old course as it stood, every lesson of its parts in the old order, for the checks that were written of the whole.
 const LONG_CUT = { 'counting-pk3': ['very-first-steps-pk3', 14], 'feelings-pk3': ['very-first-steps-pk3', 16], 'science-pk3': ['very-first-steps-pk3', 13], 'my-world-pk3': ['very-first-steps-pk3', 8], 'arts-pk3': ['very-first-steps-pk3', 8],
@@ -105,6 +102,9 @@ const LONG_KEPT = { 'very-first-steps-pk3': 12, 'listen-and-point-pk3': 14, 'fir
 const LONG_GAMES = { 'set-cups': ['very-first-steps-pk3', 'counting-pk3'], 'drum-first-steps': ['first-steps-pk', 'arts-pk4'], 'pairs-first-steps': ['first-steps-pk', 'counting-pk4'], 'spot-first-sounds': ['first-sounds-pk', 'letters-pk4'], 'catch-circles': ['counting-k', 'shapes-k'], 'swap-letters-k': ['letters-k', 'words-k'], 'pairs-history-1': ['history-1', 'texas-1'] };
 const cutParts = (...old) => old.flatMap((id) => [id, ...Object.keys(LONG_CUT).filter((to) => LONG_CUT[to][0] === id)]);
 const cutWhole = (id) => ({ ...L.getCourse(id), modules: cutParts(id).flatMap((c) => L.getCourse(c).modules).sort((a, b) => a.order - b.order) });
+// The pre-K 3 kinds whose questions say why each wrong choice does not fit (pass MH): every kind the two pre-K 3 courses use,
+// read from their own module lists, so a kind added to either course is held to it at once (the checks are near the other
+// pre-K 3 checks below; a tracing kind has no choices and is passed over there).
 const P3_NOTED = new Set(L.COURSES.filter((c) => cutParts('very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk').includes(c.id)).flatMap((c) => c.modules.flatMap((m) => m.generators)));   // First Steps since pass ML, First Sounds and Letters since pass MM (EARMARKS L10)
 const WN_BAD = []; const WN_KINDS = new Set(); let YOYO_NAME_PLANT = null; let PLURAL_NAME_PLANT = null;   // what those checks found, and the kinds they read, for their own line after the loop
 // The pre-K banks (pass MM): every generator a pre-K 3 or pre-K 4 lesson deals from. Each is read on mutants too, and on more seeds.

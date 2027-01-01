@@ -19911,7 +19911,7 @@ const RULE_DECKS = {
 };
 function ruleDeck(id) { return RULE_DECKS[id] || null; }
 function pathSize(deck) { const longest = Math.max(...deck.a.items.concat(deck.b.items).map((t) => (/^shape:/.test(t) ? 1 : t.length))); return longest > 6 ? 4 : 5; }
-const GAME_INTRO_ACTS = ['look', 'tap', 'taps', 'drag', 'key', 'follow', 'replay', 'speaker', 'wait'];
+const GAME_INTRO_ACTS = ['look', 'tap', 'taps', 'drag', 'key', 'follow', 'replay', 'speaker', 'wait', 'beat'];
 const GAME_INTRO_CLOSING = 'If you wish to hear these instructions again, simply tap the speaker near the bottom of the page. But most importantly, HAVE FUN!!!';
 const GAME_INTRO_CLOSING_YOUNG = 'To hear this again, tap the speaker at the bottom. But most importantly, HAVE FUN!!!';
 function gameBand(game) {
@@ -20309,13 +20309,13 @@ const INTROS = {
     ],
     drum: (g) => (g.drum === 'band' ? [
         { say: `Welcome to ${spokenTitle(g.title)}! In this game, you read the signs on a card and play them on a drum.`, act: 'look' },
-        { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'look' },
-        { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3 },
+        { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'beat', heard: true },
+        { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3, heard: true },
         { say: 'Some cards go slowly, and some go fast. After four cards, the band plays them all as one song.', act: 'look' },
     ] : [
         { say: `Welcome to ${spokenTitle(g.title)}! In this game, you listen to a beat and copy it.`, quiet: `Welcome to ${spokenTitle(g.title)}! In this game, you watch a beat and copy it.`, act: 'look' },
-        { say: 'First, the pictures play a beat for you. The two open hands are a wait, and a wait is quiet.', act: 'look' },
-        { say: 'Then tap the same pictures, in the same order.', act: 'taps', times: 3 },
+        { say: 'First, the pictures play a beat for you. The two open hands are a wait, and a wait is quiet.', act: 'beat', heard: true },
+        { say: 'Then tap the same pictures, in the same order.', act: 'taps', times: 3, heard: true },
         { say: 'After six beats, they all play together as one song.', act: 'look' },
         { say: 'Need the beat again? Tap the speaker next to the words.', act: 'replay' },
     ]),
@@ -158685,7 +158685,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-31 06:38 PM CST';
+const BUILD_STAMP = '2026-12-31 10:17 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -195185,10 +195185,118 @@ function SkillIcon({ skill, size = 40 }) {
             react_1.default.createElement("circle", { cx: "68", cy: "50", r: "20", fill: SWATCH.yellow }),
             [[24, 45], [34, 45], [60, 45], [70, 45]].map(([x, y]) => react_1.default.createElement("circle", { key: `${x}${y}`, cx: x, cy: y, r: "2.6", fill: B.ink })),
             react_1.default.createElement("path", { d: "M23 56q9 8 18 0M59 56q9 8 18 0", fill: "none", stroke: B.ink, strokeWidth: "2.6", strokeLinecap: "round" })),
+        Time: react_1.default.createElement("g", null,
+            react_1.default.createElement("circle", { cx: "50", cy: "50", r: "36", fill: "#FFFFFF", stroke: g, strokeWidth: "8" }),
+            react_1.default.createElement("path", { d: "M50 28V50L65 60", fill: "none", stroke: B.ink, strokeWidth: "7", strokeLinecap: "round", strokeLinejoin: "round" })),
+        Light: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M50 4V13M16 18L23 25M84 18L77 25M5 50H14M95 50H86", stroke: C.gold, strokeWidth: "6", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M36 70C36 60 27 57 27 44a23 23 0 0146 0C73 57 64 60 64 70Z", fill: SWATCH.yellow }),
+            react_1.default.createElement("rect", { x: "37", y: "74", width: "26", height: "8", rx: "3", fill: "#8A9399" }),
+            react_1.default.createElement("rect", { x: "41", y: "85", width: "18", height: "7", rx: "3", fill: "#8A9399" })),
+        Sky: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M64 6V13M37 14L42 20M91 14L86 20M95 41H88", stroke: C.gold, strokeWidth: "6", strokeLinecap: "round" }),
+            react_1.default.createElement("circle", { cx: "64", cy: "40", r: "20", fill: SWATCH.yellow }),
+            react_1.default.createElement("path", { d: "M24 84a17 17 0 01-1-34 23 23 0 0143-4 19 19 0 0112 38Z", fill: "#7FB2DD" })),
+        Moving: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M8 88V44L94 88Z", fill: g }),
+            react_1.default.createElement("circle", { cx: "48", cy: "45", r: "16", fill: SWATCH.red }),
+            react_1.default.createElement("path", { d: "M12 24L28 32M22 10L40 19", stroke: C.gold, strokeWidth: "6", strokeLinecap: "round" })),
+        'Finding out': react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M62 62L86 86", stroke: C.gold, strokeWidth: "13", strokeLinecap: "round" }),
+            react_1.default.createElement("circle", { cx: "42", cy: "42", r: "28", fill: "#D5E9F6", stroke: g, strokeWidth: "8" }),
+            react_1.default.createElement("path", { d: "M28 40a15 15 0 0112-12", fill: "none", stroke: "#FFFFFF", strokeWidth: "6", strokeLinecap: "round" })),
+        'Living things': react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M50 80V40", stroke: "#4E8B52", strokeWidth: "7", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M50 52C26 54 14 42 12 24 36 22 50 32 50 52Z", fill: SWATCH.green }),
+            react_1.default.createElement("path", { d: "M50 42C50 22 64 12 88 12 88 32 74 44 50 42Z", fill: "#79B36F" }),
+            react_1.default.createElement("path", { d: "M14 92a36 18 0 0172 0Z", fill: "#9A6B45" })),
+        'Our Earth': react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M4 84L36 24 60 68 70 52 96 84Z", fill: "#8A9399" }),
+            react_1.default.createElement("path", { d: "M36 24L23 48 32 44 38 51 49 48Z", fill: "#FFFFFF", stroke: "#8A9399", strokeWidth: "3", strokeLinejoin: "round" }),
+            react_1.default.createElement("rect", { x: "4", y: "82", width: "92", height: "12", rx: "5", fill: "#9A6B45" })),
+        Building: react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "12", y: "54", width: "36", height: "36", rx: "5", fill: SWATCH.blue }),
+            react_1.default.createElement("rect", { x: "52", y: "54", width: "36", height: "36", rx: "5", fill: SWATCH.red }),
+            react_1.default.createElement("rect", { x: "32", y: "14", width: "36", height: "36", rx: "5", fill: SWATCH.yellow })),
+        'My world': react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "18", y: "46", width: "64", height: "44", rx: "4", fill: SWATCH.yellow }),
+            react_1.default.createElement("path", { d: "M6 50L50 10 94 50Z", fill: SWATCH.red }),
+            react_1.default.createElement("path", { d: "M41 90V72a9 9 0 0118 0V90Z", fill: "#7A4E2D" })),
+        Art: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M50 10C24 10 6 28 6 50s18 40 42 40c8 0 10-6 7-12-4-8 1-16 11-16h12c10 0 16-6 16-16C94 26 76 10 50 10Z", fill: "#D9A877" }),
+            react_1.default.createElement("circle", { cx: "28", cy: "46", r: "8", fill: SWATCH.red }),
+            react_1.default.createElement("circle", { cx: "44", cy: "28", r: "8", fill: SWATCH.yellow }),
+            react_1.default.createElement("circle", { cx: "67", cy: "31", r: "8", fill: SWATCH.blue }),
+            react_1.default.createElement("circle", { cx: "30", cy: "67", r: "8", fill: SWATCH.green })),
+        Music: react_1.default.createElement("g", { fill: C.gold },
+            react_1.default.createElement("path", { d: "M36 22L84 12V26L36 36Z" }),
+            react_1.default.createElement("path", { d: "M36 24V74M81 16V66", stroke: C.gold, strokeWidth: "6" }),
+            react_1.default.createElement("ellipse", { cx: "26", cy: "76", rx: "14", ry: "11" }),
+            react_1.default.createElement("ellipse", { cx: "71", cy: "68", rx: "14", ry: "11" })),
+        Pretending: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M12 76L8 28 32 48 50 16 68 48 92 28 88 76Z", fill: SWATCH.yellow }),
+            react_1.default.createElement("rect", { x: "12", y: "76", width: "76", height: "12", rx: "4", fill: C.gold }),
+            react_1.default.createElement("circle", { cx: "50", cy: "62", r: "7", fill: SWATCH.red }),
+            react_1.default.createElement("circle", { cx: "28", cy: "64", r: "5", fill: SWATCH.blue }),
+            react_1.default.createElement("circle", { cx: "72", cy: "64", r: "5", fill: SWATCH.blue })),
+        'My body': react_1.default.createElement("g", null,
+            react_1.default.createElement("circle", { cx: "50", cy: "20", r: "14", fill: g }),
+            react_1.default.createElement("path", { d: "M50 40V62M50 46L20 28M50 46L80 28M50 62L30 92M50 62L70 92", fill: "none", stroke: g, strokeWidth: "11", strokeLinecap: "round", strokeLinejoin: "round" })),
+        Writing: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M24 62L66 20 80 34 38 76Z", fill: SWATCH.yellow }),
+            react_1.default.createElement("path", { d: "M66 20L74 12a5 5 0 017 0L88 19a5 5 0 010 7L80 34Z", fill: "#E58C8C" }),
+            react_1.default.createElement("path", { d: "M24 62L38 76 14 86Z", fill: "#E9C9A0" }),
+            react_1.default.createElement("path", { d: "M19 74L26 81 14 86Z", fill: B.ink }),
+            react_1.default.createElement("path", { d: "M44 90H88", stroke: g, strokeWidth: "6", strokeLinecap: "round" })),
+        Math: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M27 12V42M12 27H42M58 27H88M15 61L39 85M39 61L15 85M58 65H88M58 82H88", stroke: g, strokeWidth: "9", strokeLinecap: "round" })),
+        Reading: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M50 26C38 16 22 14 6 18V80C22 76 38 78 50 88Z", fill: SWATCH.blue }),
+            react_1.default.createElement("path", { d: "M50 26C62 16 78 14 94 18V80C78 76 62 78 50 88Z", fill: "#7FB2DD" }),
+            react_1.default.createElement("path", { d: "M16 34Q28 32 40 39M16 48Q28 46 40 53M60 39Q72 32 84 34M60 53Q72 46 84 48", fill: "none", stroke: "#FFFFFF", strokeWidth: "4.5", strokeLinecap: "round" })),
+        Science: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M40 12V40L16 80a8 8 0 007 12H77a8 8 0 007-12L60 40V12Z", fill: "#D5E9F6" }),
+            react_1.default.createElement("path", { d: "M31 56H69L84 80a8 8 0 01-7 12H23a8 8 0 01-7-12Z", fill: SWATCH.green }),
+            react_1.default.createElement("path", { d: "M33 12H67", stroke: C.gold, strokeWidth: "8", strokeLinecap: "round" }),
+            react_1.default.createElement("circle", { cx: "42", cy: "74", r: "6", fill: "#FFFFFF" }),
+            react_1.default.createElement("circle", { cx: "59", cy: "67", r: "4", fill: "#FFFFFF" })),
+        History: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M8 36L50 10 92 36Z", fill: C.gold }),
+            react_1.default.createElement("path", { d: "M22 42V76M41 42V76M59 42V76M78 42V76", stroke: "#B9A27C", strokeWidth: "10" }),
+            react_1.default.createElement("rect", { x: "8", y: "78", width: "84", height: "12", rx: "3", fill: C.gold })),
+        Technology: react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "16", y: "18", width: "68", height: "48", rx: "7", fill: "#8A9399" }),
+            react_1.default.createElement("rect", { x: "23", y: "25", width: "54", height: "34", rx: "3", fill: "#D5E9F6" }),
+            react_1.default.createElement("path", { d: "M43 33L58 42 43 51Z", fill: SWATCH.blue }),
+            react_1.default.createElement("path", { d: "M6 72H94L88 84H12Z", fill: "#6D767C" })),
+        Health: react_1.default.createElement("path", { d: "M50 88C18 64 8 48 8 34a21 21 0 0142-6 21 21 0 0142 6C92 48 82 64 50 88Z", fill: SWATCH.red }),
+        Economics: react_1.default.createElement("g", null,
+            react_1.default.createElement("ellipse", { cx: "38", cy: "76", rx: "28", ry: "12", fill: "#B98A1E" }),
+            react_1.default.createElement("ellipse", { cx: "38", cy: "66", rx: "28", ry: "12", fill: SWATCH.yellow }),
+            react_1.default.createElement("ellipse", { cx: "38", cy: "54", rx: "28", ry: "12", fill: "#B98A1E" }),
+            react_1.default.createElement("ellipse", { cx: "38", cy: "44", rx: "28", ry: "12", fill: SWATCH.yellow }),
+            react_1.default.createElement("circle", { cx: "74", cy: "34", r: "20", fill: SWATCH.yellow, stroke: "#B98A1E", strokeWidth: "5" })),
+        Philosophy: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M30 34a20 20 0 1131 17C52 57 50 61 50 68", fill: "none", stroke: C.gold, strokeWidth: "11", strokeLinecap: "round" }),
+            react_1.default.createElement("circle", { cx: "50", cy: "86", r: "7.5", fill: C.gold })),
+        Psychology: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M46 10C24 10 12 26 12 44c0 14 6 22 14 28V92H62V80h8c6 0 9-4 9-10V60l9-4-9-17C77 20 64 10 46 10Z", fill: g }),
+            react_1.default.createElement("path", { d: "M45 62C32 52 28 46 28 40a9 9 0 0117-4 9 9 0 0117 4C62 46 58 52 45 62Z", fill: "#FFFFFF" })),
+        Speech: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M18 14H82a10 10 0 0110 10V58a10 10 0 01-10 10H46L26 88V68H18A10 10 0 018 58V24A10 10 0 0118 14Z", fill: g }),
+            [30, 50, 70].map((x) => react_1.default.createElement("circle", { key: x, cx: x, cy: "41", r: "6", fill: "#FFFFFF" }))),
+        Agriculture: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M12 48L50 14 88 48V90H12Z", fill: SWATCH.red }),
+            react_1.default.createElement("path", { d: "M34 90V60H66V90M34 60L66 90M66 60L34 90", fill: "none", stroke: "#FFFFFF", strokeWidth: "5", strokeLinejoin: "round" })),
+        Business: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M36 30V20a6 6 0 016-6H58a6 6 0 016 6V30", fill: "none", stroke: "#7A4E2D", strokeWidth: "7" }),
+            react_1.default.createElement("rect", { x: "8", y: "30", width: "84", height: "56", rx: "8", fill: "#9A6B45" }),
+            react_1.default.createElement("path", { d: "M8 56H92", stroke: "#7A4E2D", strokeWidth: "5" }),
+            react_1.default.createElement("rect", { x: "42", y: "49", width: "16", height: "14", rx: "3", fill: SWATCH.yellow })),
     }[skill];
     if (!body)
         return null;
-    return react_1.default.createElement("svg", { viewBox: "0 0 100 100", width: size, height: size, "aria-hidden": "true", style: { display: 'block', flexShrink: 0 } }, body);
+    return react_1.default.createElement("svg", { viewBox: "0 0 100 100", width: size, height: size, "data-skill-icon": skill, "aria-hidden": "true", style: { display: 'block', flexShrink: 0 } }, body);
 }
 const REPLACE_NOTE = "To be replaced with Mikey's provided image.";
 function thingStandIn(picture) {
@@ -205856,8 +205964,8 @@ function gcSource(key, samples, at) {
     return gcStart(gcBuffers[key], at);
 }
 function gcStart(buffer, at) { const n = tapAudio.createBufferSource(); n.buffer = buffer; n.connect(tapAudio.destination); n.start(tapAudio.currentTime + 0.01 + at / 1000); gcPlaying.push(n); n.onended = () => { gcPlaying = gcPlaying.filter((x) => x !== n); }; }
-function playBeats(list) {
-    if (demoMute !== 0)
+function playBeats(list, own = false) {
+    if (demoMute !== 0 && !own)
         return;
     try {
         (window.__eduBeats = window.__eduBeats || []).push(list.map((x) => x.s).join(''));
@@ -205885,6 +205993,12 @@ function useGcLater() {
     const after = (line, fn, opts) => { list.current.push(afterSaid(line, fn, opts)); };
     (0, react_1.useEffect)(() => clear, []);
     return { later, after, clear };
+}
+function useDemoBeat(boxRef, demo, play) {
+    const now = (0, react_1.useRef)(play);
+    now.current = play;
+    (0, react_1.useEffect)(() => { const el = boxRef.current; if (!demo || !el)
+        return undefined; const on = (e) => { e.detail.ms = now.current(); }; el.addEventListener('edu-demo-beat', on); return () => el.removeEventListener('edu-demo-beat', on); }, [demo]);
 }
 function useGcWidth(start = 300) {
     const ref = (0, react_1.useRef)(null);
@@ -206115,6 +206229,7 @@ function DrumGame({ round, onScore = null, demo = false }) {
         return;
     } hear(beats[j], voice ? 'Listen!' : 'Watch!'); };
     (0, react_1.useEffect)(() => { slips.current = []; open(0); return clear; }, [beats]);
+    useDemoBeat(boxRef, demo, () => { const list = drumTimes(row); const ms = row.length * DRUM_STEP_MS; to('hear'); setLine(voice ? 'Listen!' : 'Watch!'); playBeats(list, true); list.forEach((x) => { later(() => setLit(x), x.at); later(() => setLit(null), x.at + DRUM_STEP_MS - 130); }); later(() => { to('copy'); setLine('Your turn! Copy the beat.'); }, ms); return ms + 250; });
     const song = () => {
         clear();
         to('song');
@@ -206131,7 +206246,7 @@ function DrumGame({ round, onScore = null, demo = false }) {
     const tap = (s) => {
         if (turnNow.current !== 'copy')
             return;
-        playBeats([{ s, at: 0 }]);
+        playBeats([{ s, at: 0 }], demo);
         setLit({ s, i: -1 });
         later(() => setLit((x) => (x && x.i === -1 && x.s === s ? null : x)), 220);
         if (row[nNow.current] !== s) {
@@ -206247,6 +206362,7 @@ function BandGame({ round, onScore = null, demo = false }) {
     else
         song(); };
     const show = (c, then) => { to('show'); setMarks(null); setTaps([]); playBeats([...[0, 1, 2, 3].map((i) => ({ s: 'k', at: i * c.beat })), ...bandOnsets(c.signs).map((o) => ({ s: 'd', at: o.at * c.beat }))]); lights(c.beat); later(then, 4.4 * c.beat); };
+    useDemoBeat(boxRef, demo, () => { to('show'); playBeats([...[0, 1, 2, 3].map((i) => ({ s: 'k', at: i * q.beat })), ...bandOnsets(q.signs).map((o) => ({ s: 'd', at: o.at * q.beat }))], true); lights(q.beat); later(() => to('play'), 4 * q.beat); return 4 * q.beat + 250; });
     const judge = () => {
         const r = bandJudge(q.signs, q.beat, tapped.current);
         setMarks(r.marks);
@@ -206272,7 +206388,7 @@ function BandGame({ round, onScore = null, demo = false }) {
         const now = performance.now();
         setHit(true);
         later(() => setHit(false), 110);
-        playBeats([{ s: 'd', at: 0 }]);
+        playBeats([{ s: 'd', at: 0 }], demo);
         tapped.current = [...tapped.current, now];
         const first = tapped.current[0];
         if (demo) {
@@ -208322,6 +208438,14 @@ function makeDemoHands(stage, pointer, ring, keycap, alive, note, hush) {
                 ok = await point(await waitFor('[data-demo-replay]'));
             else if (act === 'speaker')
                 ok = await point(outside('[data-intro-speaker]'));
+            else if (act === 'beat') {
+                const box = stage.querySelector('.edu-game-box');
+                const ask = { ms: 0 };
+                if (box)
+                    box.dispatchEvent(new CustomEvent('edu-demo-beat', { detail: ask }));
+                ok = ask.ms > 0;
+                await wait(ask.ms);
+            }
             else if (act === 'wait') {
                 await wait(line.ms || 1000);
                 ok = true;
@@ -208451,7 +208575,14 @@ function GameIntro({ game, Game, gameProps, onEnd, onSize = null }) {
                     over = true;
                     done();
                 } }; stopVoice = speakSequence([line.say], () => { }, end, [line.key], { intro: true, pause: restBefore(INTRO_PAUSE_MS) }); setTimeout(end, introReadMs(line.say) * 3); });
-                await Promise.all([said, hands(line, outside)]);
+                if (line.heard) {
+                    await said;
+                    if (!live)
+                        return;
+                    await hands(line, outside);
+                }
+                else
+                    await Promise.all([said, hands(line, outside)]);
                 const floor = introReadMs(line.say) * 0.6 * introPace() - (Date.now() - started);
                 if (floor > 0)
                     await new Promise((r) => setTimeout(r, floor));
@@ -211198,6 +211329,10 @@ function EduSphereScreens() {
     const leaveColoring = () => {
         if (record && coloring && endVisit(colorLeft))
             pendingScroll.current = { screen: 'overview', place: overviewScroll.current };
+        else {
+            setColoring(null);
+            setScreen('overview');
+        }
     };
     const overviewScroll = (0, react_1.useRef)(0);
     const fromShelf = (0, react_1.useRef)(false);
@@ -212976,7 +213111,7 @@ function EduSphereScreens() {
                         react_1.default.createElement("button", { type: "button", onClick: () => setOpenSubject(isOpen ? null : sub), "aria-expanded": isOpen, className: "edu-breathe", style: { fontFamily: FONT, width: '100%', textAlign: 'left', background: 'transparent', border: 'none', padding: 16, cursor: 'pointer', color: C.ink, '--beat': youngLearner && !isOpen && subModules.some((m) => ['available', 'passed'].includes(statusOf(m.id))) ? 1 : 0, ...inBeat(2.2) } },
                             react_1.default.createElement("div", { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 } },
                                 react_1.default.createElement("span", { style: { display: 'flex', alignItems: 'center', gap: 12 } },
-                                    react_1.default.createElement(SkillIcon, { skill: sub }),
+                                    youngLearner && react_1.default.createElement(SkillIcon, { skill: sub }),
                                     react_1.default.createElement("span", { style: { fontSize: 21, fontWeight: 600 } }, sub)),
                                 react_1.default.createElement("span", { style: { fontSize: 14, color: C.muted, whiteSpace: 'nowrap' } },
                                     done,

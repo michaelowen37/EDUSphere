@@ -23793,6 +23793,266 @@ function PushPullGame({ round, onScore = null, demo = false }) {
 // GA:end
 // The boards a game has to itself while its kind has others (GA, pass RC), by the game's id.
 const GA_BOARDS = { 'sort-my-world': PutBackGame, 'face-feelings': FindFeelingGame, 'drum-moves': CopyMovesGame, 'spot-animals': HideSeekGame };
+
+// ---------- GB (pass RC): five games for pre-K's new courses ----------
+// What the five boards share. In plain terms: a game is a row of steps, one after another. A step's words are asked once as it opens, a right
+// move's praise is said to its end and the next step comes, a miss says why and costs nothing, and after the last step the end line is said.
+// at is the board's own picture of the step in play (what was tapped, what lies where), empty again as each step opens. Taps wait
+// while a praise is said (held). first counts the steps that were right the first time, which is the game's best, and is never shown when it is none.
+function useYoungSteps({ steps, askOf, end, onScore = null, demo = false }) {
+  const [k, setK] = useState(0); const [done, setDone] = useState(false); const [note, setNote] = useState(null); const [first, setFirst] = useState(0);
+  const [kept, setKept] = useState({}); const [tries, setTries] = useState(0); const clean = useRef(true); const lastTap = useRef(null);
+  const { held, holding, hold, ask, free } = useSpokenHold(); const timers = useRef([]);
+  const still = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  const q = steps[Math.min(k, steps.length - 1)]; const stamp = useRef(0);
+  const at = kept.q === q ? kept.v : {}; const setAt = (v) => { still(); setKept({ q, v }); };   // a new move calls off what the last one had set to happen, so a miss's sign never comes back over it
+  useEffect(() => { stamp.current += 1; free(); still(); setK(0); setDone(false); setNote(null); setFirst(0); setKept({}); clean.current = true; ask(askOf(steps[0])); return still; }, [steps]);
+  useEffect(() => { if (done && onScore && first > 0) onScore(first, 'high'); }, [done]);
+  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+  const next = () => { still(); setNote(null); clean.current = true; if (k + 1 >= steps.length) { setDone(true); speak(end); return; } setK(k + 1); ask(askOf(steps[k + 1])); };
+  const right = (line, { scored = true } = {}) => { if (scored && clean.current) setFirst((n) => n + 1); setNote({ text: line, good: true }); hold(line, next); };
+  const wrong = (line) => { clean.current = false; setTries((n) => n + 1); setNote({ text: line }); speak(line); };
+  const tell = (line) => { setTries((n) => n + 1); setNote({ text: line }); speak(line); };
+  const open = () => !held.current && !done;
+  const again = () => { if (!open()) return; setNote(null); ask(askOf(q)); };
+  useAskAgain(again, `${k}|${tries}|${JSON.stringify(at)}`, demo || done || holding);
+  const twice = (what) => tappedTwice(lastTap, `${stamp.current}.${k}.${what}`);
+  return { k, q, at, setAt, done, note, first, holding, open, later, right, wrong, tell, again, twice, words: done ? end : note ? note.text : askOf(q) };
+}
+// The words at the top of the five boards, with the speaker beside them. lines: every line the board can say, so the row keeps one height.
+function YoungWords({ g, lines, speaker }) {
+  return (
+    <SpokenRow margin="0 0 6px" minHeight={44} texts={lines} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{t}</p>} speaker={!g.holding && !g.done && canSpeak() && speaker}>
+      <p data-demo-look="" data-gb-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: g.note && g.note.good ? B.green : B.ink }}>{g.words}</p>
+    </SpokenRow>
+  );
+}
+// The red-brown dashes of a miss, over white so that they show on any color.
+const gbMiss = (x, y, w, h, r = 5) => ['#FFFFFF', B.clay].map((c, n) => <rect key={c} x={x} y={y} width={w} height={h} rx={r} fill="none" stroke={c} strokeWidth={n ? 1.8 : 3.4} strokeDasharray={n ? '5 3' : undefined} pointerEvents="none" />);
+// ---------- Then What? (Story time and first writing) ----------
+// Mia's ice cream: a cone with one scoop, held up, or upside down on the ground with the scoop under it.
+const thenCone = (x, y, k, down) => <g transform={`translate(${x} ${y}) scale(${k}) rotate(${down ? 160 : 0})`} strokeLinejoin="round"><path d="M-8 0 L8 0 L0 24 Z" fill="#D9A25E" stroke="#6E4517" strokeWidth="1.6" /><path d="M-4 1 L3 14 M4 1 L-3 14" stroke="#9C6A33" strokeWidth="1" /><circle cx="0" cy="-6" r="10" fill="#F4A6B8" stroke="#9C4A61" strokeWidth="1.6" /><path d="M-10 -4 Q-7 3 -3 -1 Q0 4 4 -1 Q8 3 10 -4" fill="#F4A6B8" stroke="#9C4A61" strokeWidth="1.4" /></g>;
+const thenIcon = (name, x, y, s) => <g key={`${name}${x}`} transform={`translate(${x} ${y})`}><IconPic name={name} size={s} /></g>;
+const thenKid = (who, feel, x, y, s) => <g transform={`translate(${x} ${y}) scale(${s / 100})`}><KidFace k={who} feel={feel} /></g>;
+const thenPuddle = (x, y, k = 1) => <path d={`M${x - 26 * k} ${y} Q${x - 24 * k} ${y - 8 * k} ${x - 6 * k} ${y - 7 * k} Q${x + 10 * k} ${y - 11 * k} ${x + 25 * k} ${y - 4 * k} Q${x + 31 * k} ${y + 4 * k} ${x + 14 * k} ${y + 7 * k} Q${x - 10 * k} ${y + 11 * k} ${x - 26 * k} ${y} Z`} fill="#6DB9E8" stroke="#2A5488" strokeWidth="1.6" />;
+// Every picture of the book by its name: the clue on the left page, or what comes next on a card and on the right page. 100 by 100.
+function ThenArt({ name }) {
+  const [ava, ben, , dee] = KID_LOOKS; const ground = (c) => <rect y="74" width="100" height="26" fill={c} />; const sky = (c) => <rect width="100" height="100" fill={c} />;
+  const art = {
+    clouds: () => <>{sky('#9AA7B2')}{ground('#7FA865')}{thenIcon('cloud', 2, 2, 44)}{thenIcon('cloud', 50, 0, 48)}{thenIcon('cloud', 26, 20, 46)}{thenIcon('dog', 30, 56, 38)}</>,
+    clear: () => <>{sky('#BFE3F7')}{ground('#8CC56B')}{thenIcon('cloud', 74, 2, 36)}{thenPuddle(34, 88, 0.7)}{thenIcon('dog', 48, 52, 38)}</>,
+    snowing: () => <>{sky('#B9CBDA')}{ground('#FFFFFF')}{[[8, 12], [26, 30], [44, 8], [64, 24], [84, 10], [90, 40], [10, 50], [76, 54]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3" fill="#FFFFFF" stroke="#5E7B92" strokeWidth="0.8" />)}{thenKid(ava, 'happy', 22, 32, 58)}<path d="M0 90 Q24 80 50 90 T100 88 V100 H0 Z" fill="#FFFFFF" stroke="#8FB0C6" strokeWidth="1" /></>,
+    hot: () => <>{sky('#FFE3A3')}{ground('#D9C27A')}{thenIcon('sun', 50, 0, 50)}{thenKid(ava, 'calm', 8, 36, 62)}</>,
+    night: () => <>{sky('#2F3E63')}{[[12, 14], [34, 8], [46, 26], [88, 46], [10, 40]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.6" fill="#FFF3C4" />)}{thenIcon('moon', 56, 2, 42)}{thenKid(ben, 'calm', 14, 38, 62)}</>,
+    morning: () => <>{sky('#FFD9B0')}<g transform="translate(46 2)"><IconPic name="sun" size={54} /></g>{ground('#8CC56B')}{thenKid(ben, 'happy', 8, 36, 62)}</>,
+    dropped: () => <>{sky('#CFE8F7')}{ground('#8CC56B')}{thenKid(dee, 'surprised', 4, 20, 60)}{thenCone(78, 82, 0.95, true)}</>,
+    newcone: () => <>{sky('#CFE8F7')}{ground('#8CC56B')}{thenKid(dee, 'surprised', 4, 26, 60)}<path d="M100 64 L84 60" stroke="#F0B429" strokeWidth="13" strokeLinecap="round" /><circle cx="80" cy="58" r="7" fill="#C48E50" stroke="#8A5E2C" strokeWidth="1.4" />{thenCone(77, 44, 1)}</>,
+    puddle: () => <>{sky('#CFE8F7')}{ground('#8CC56B')}{thenPuddle(66, 86)}{thenIcon('dog', 2, 42, 44)}</>,
+    rain: () => <>{sky('#C9D3DA')}{thenIcon('rain', 14, 14, 72)}</>, sun: () => <>{sky('#BFE3F7')}{thenIcon('sun', 14, 14, 72)}</>,
+    coat: () => <>{sky('#F6F1E6')}{thenIcon('coat', 14, 14, 72)}</>, fan: () => <>{sky('#F6F1E6')}{thenIcon('fan', 14, 14, 72)}</>,
+    bed: () => <>{sky('#F6F1E6')}{thenIcon('bed', 10, 10, 80)}</>, ball: () => <>{sky('#DCEFD0')}{thenIcon('ball', 16, 16, 68)}</>,
+    sad: () => <>{sky('#F6F1E6')}{thenKid(dee, 'sad', 8, 10, 84)}</>, happy: () => <>{sky('#F6F1E6')}{thenKid(dee, 'happy', 8, 10, 84)}</>,
+    jump: () => <>{sky('#CFE8F7')}{ground('#8CC56B')}{thenPuddle(50, 84, 1.3)}{thenIcon('dog', 26, 30, 50)}<path d="M18 74 L10 58 M28 70 L24 54 M82 74 L90 58 M72 70 L78 54" stroke="#2A5488" strokeWidth="3.4" strokeLinecap="round" /></>,
+    around: () => <>{sky('#CFE8F7')}<rect y="52" width="100" height="48" fill="#8CC56B" />{thenPuddle(46, 84, 1.1)}<path d="M10 88 Q2 62 30 62 L52 62" fill="none" stroke="#5E3A16" strokeWidth="3" strokeDasharray="5 4" strokeLinecap="round" />{thenIcon('dog', 52, 24, 44)}</>,
+  }[name];
+  return <g>{art ? art() : null}</g>;
+}
+// Then What?: the open book on top, its left page the clue and its right page empty until a picture is picked, and the pictures under it.
+function ThenGame({ round, onScore = null, demo = false }) {
+  const steps = useMemo(() => thenRounds(round), [round]); const uid = useId().replace(/:/g, '');
+  const g = useYoungSteps({ steps, askOf: (q) => thenSay('ask', q), end: thenSay('end'), onScore, demo }); const { q, at } = g;
+  const pick = (name) => {
+    if (!g.open() || g.twice(name)) return; const r = thenTry(q, name); if (r === 'none') return; if (typeof playTap === 'function') playTap();
+    if (r === 'wrong') { g.setAt({ miss: name }); g.wrong(thenSay('wrong', q)); g.later(() => g.setAt({}), 1400); return; }
+    g.setAt({ got: q.next, pick: name }); g.right(thenSay(r, q), { scored: !q.surprise });
+  };
+  const frame = (x, name, blank) => <g transform={`translate(${x} 6)`}><clipPath id={`${uid}${x}`}><rect width="92" height="92" rx="4" /></clipPath><rect width="92" height="92" rx="4" fill="#FFFFFF" />{blank ? <text x="46" y="48" fontSize="44" fontWeight="700" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill="#8A7A58">?</text> : <g clipPath={`url(#${uid}${x})`} className={x > 50 && !prefersReducedMotion() ? 'edu-rise' : undefined}><g transform="scale(0.92)"><ThenArt name={name} /></g></g>}<rect width="92" height="92" rx="4" fill="none" stroke="#6E5A34" strokeWidth="1.4" /></g>;
+  const size = q.choices.length > 2 ? 30 : 38;
+  return (
+    <div className="edu-game-box" data-then-next={g.done ? '' : q.next} data-then-page={g.done ? 'done' : g.k} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 10 }}>
+      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={g.again} />} lines={steps.flatMap((s) => [thenSay('ask', s), ...(s.surprise ? [thenSay('match', s), thenSay('surprise', s)] : [thenSay('right', s), thenSay('wrong', s)])])} />
+      <svg viewBox="0 0 208 110" role="img" aria-label={g.done ? 'The book is closed.' : `An open book. ${q.say}`} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 330px) * 1.9)))', margin: '0 auto' }}>
+        <path d="M2 4 Q52 -2 104 4 Q156 -2 206 4 V106 Q156 101 104 107 Q52 101 2 106 Z" fill="#B5523B" stroke="#5E2418" strokeWidth="2" strokeLinejoin="round" />
+        {g.done ? <g><path d="M104 4 V107" stroke="#5E2418" strokeWidth="2" />{[['sun', 12], ['happy', 62], ['ball', 112], ['coat', 162]].map(([n, x]) => <g key={n} transform={`translate(${x - 2} 34) scale(0.38)`}><rect width="100" height="100" rx="8" fill="#FFFFFF" /><ThenArt name={n} /><rect width="100" height="100" rx="8" fill="none" stroke="#5E2418" strokeWidth="4" /></g>)}</g>
+          : <g><path d="M104 4 V107" stroke="#5E2418" strokeWidth="2" />{frame(8, q.clue)}{frame(108, at.got, !at.got)}</g>}
+      </svg>
+      {!g.done && <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginTop: 10 }}>
+        {q.choices.map((name) => { const miss = at.miss === name; const got = at.pick === name; return (
+          <button key={`${g.k}-${name}`} type="button" className={`edu-press${miss ? ' edu-wobble' : ''}`} data-then-pick={name} data-demo-tap={demo && !g.holding && name === q.next ? '' : undefined} aria-label={`Picture: ${describeChoice(['sad', 'happy'].includes(name) ? `face:${name}` : name === 'jump' ? 'The dog jumps in' : name === 'around' ? 'The dog walks around it' : `icon:${name}`)}`} onClick={() => pick(name)} style={{ width: `${size}%`, maxWidth: 'min(150px, 26vh)', padding: 0, borderRadius: 12, overflow: 'hidden', border: 'none', background: '#FFFFFF', cursor: g.holding ? 'default' : 'pointer', lineHeight: 0 }}>
+            <svg viewBox="0 0 100 100" width="100%" aria-hidden="true" style={{ display: 'block' }}><ThenArt name={name} /><rect x="1.5" y="1.5" width="97" height="97" rx="9" fill="none" stroke={got ? B.green : '#6E5A34'} strokeWidth={got ? 5 : 2.4} />{miss && gbMiss(3, 3, 94, 94, 8)}</svg>
+          </button>); })}
+      </div>}
+      {gameDots(steps.length, g.k, g.done, 'Page')}
+      <Done show={g.done} />
+    </div>
+  );
+}
+// ---------- Load the Truck (Numbers, sizes and time) ----------
+// The truck's ten places, two rows of five, filled from the back row's left; and the whole board, 200 wide and 168 tall.
+const loadPlace = (i) => [8 + (i % 5) * 25, 20 + Math.floor(i / 5) * 25];
+// Load the Truck: the truck with its number and its driver, a bear, and the crate of blocks under it. Drag a block up to the truck or tap the
+// crate, and the voice counts it; tap a block in the truck and it comes out; tap the driver when the number is there.
+function LoadGame({ round, onScore = null, demo = false }) {
+  const steps = useMemo(() => loadRounds(round), [round]); const calm = prefersReducedMotion();
+  const g = useYoungSteps({ steps, askOf: (q) => loadSay('ask', q), end: loadSay('end'), onScore, demo }); const { q } = g;
+  const on = g.at.on === undefined ? q.start : g.at.on; const gone = g.holding; const sign = g.at.sign || null;
+  const scene = useRef(null); const from = useRef([0, 0]); const [drag, setDrag] = useState(null);
+  useEffect(() => { setDrag(null); }, [q]);
+  const move = (what) => {
+    if (!g.open()) return; const r = loadTry(q, on, what); if (r.sign === 'none') return; if (typeof playTap === 'function') playTap();
+    const bad = ['few', 'many', 'full'].includes(r.sign); g.setAt({ on: r.on, sign: bad ? r.sign : null }); const line = loadSay(r.sign, q, r.on);
+    if (r.sign === 'right') g.right(line); else if (r.sign === 'few' || r.sign === 'many') g.wrong(line); else g.tell(line);
+  };
+  const lift = (e) => { if (!g.open()) return; grabPointer(scene.current, e); const p = scenePoint(scene.current, e); from.current = p; setDrag(p); };
+  const carry = (e) => { if (drag) setDrag(scenePoint(scene.current, e)); };
+  const letGo = () => { if (!drag) return; const [x, y] = drag; const tapped = onlyTapped(from.current[0], from.current[1], x, y); setDrag(null); if (tapped ? !g.twice(`put${on}`) : y < 46) move('put'); };
+  return (
+    <div className="edu-game-box" data-load-want={g.done ? '' : q.want} data-load-on={on} data-load-truck={g.done ? 'done' : g.k} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
+      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={g.again} />} lines={[...steps.map((s) => loadSay('ask', s)), ...['few', 'many'].map((w) => loadSay(w, { start: 0, want: 7 }, 8)), loadSay('right', { want: 7 }), loadSay('end')]} />
+      <svg ref={scene} viewBox="0 0 200 168" role="group" aria-label="A truck with ten places, and a crate of blocks" onPointerMove={carry} onPointerUp={letGo} onPointerCancel={() => setDrag(null)} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.19)))', margin: '0 auto', touchAction: 'none' }}>
+        <rect width="200" height="168" rx="8" fill="#DDEBF2" /><rect y="88" width="200" height="80" fill="#C7D9A8" /><rect y="84" width="200" height="15" fill="#B9B4AA" />
+        <g key={g.k} className={calm ? undefined : 'edu-rise'} style={{ transform: gone && !calm ? 'translateX(230px)' : 'none', transition: gone && !calm ? 'transform 1.6s ease-in 0.9s' : 'none' }}>
+          <g data-load-bed="" data-demo-drop={demo && on < q.want ? '' : undefined}><path d="M4 14 H136 V76 H4 Z" fill="#F4E7C8" stroke="#6B4A1E" strokeWidth="2.4" strokeLinejoin="round" />
+            {Array.from({ length: LOAD_PLACES }, (_, i) => { const [x, y] = loadPlace(i); return <rect key={i} x={x} y={y} width="23" height="23" rx="3" fill="#FFFFFF" stroke="#8A7A58" strokeWidth="1" strokeDasharray="3 2.4" />; })}</g>
+          {Array.from({ length: on }, (_, i) => { const [x, y] = loadPlace(i); return <g key={i} role="button" tabIndex={0} aria-label={`Block ${i + 1}. Tap it to take one out.`} data-load-block={i} onClick={() => { if (!g.twice('take')) move('take'); }} onKeyDown={pressKeys(() => move('take'))} style={{ cursor: 'pointer' }}><rect x={x} y={y} width="24.6" height="24.6" fill="transparent" /><g transform={`translate(${x + 0.5} ${y + 0.5})`}><IconPic name="block" size={22} /></g></g>; })}
+          {(sign === 'few' || sign === 'many' || sign === 'full') && gbMiss(4, 14, 132, 62)}
+          {/* The cab: one big button, with the number on its door. */}
+          <g role="button" tabIndex={0} aria-label="The driver. Tap when the number is right." data-load-go="" data-demo-tap={demo && !g.holding && on === q.want ? '' : undefined} onClick={() => { if (!g.twice(`go${on}`)) move('go'); }} onKeyDown={pressKeys(() => move('go'))} style={{ cursor: 'pointer' }}>
+            <path d="M138 76 V16 Q138 10 144 10 H170 Q177 10 180 18 L186 40 Q194 42 194 50 V76 Z" fill="#3D7DD8" stroke="#1F3F70" strokeWidth="2.4" strokeLinejoin="round" /><path d="M144 42 V18 H168 Q172 18 174 24 L179 42 Z" fill="#EAF6FA" stroke="#1F3F70" strokeWidth="1.6" strokeLinejoin="round" />
+            <g transform="translate(147 17)"><StudentPicture name="bear" size={25} /></g><rect x="149" y="47" width="29" height="25" rx="5" fill="#FFFFFF" stroke="#1F3F70" strokeWidth="1.6" /><text x="163.5" y="60.5" fontSize="20" fontWeight="700" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill="#2E2E2E">{g.done ? 10 : q.want}</text></g>
+          {[30, 104, 166].map((x) => <g key={x}><circle cx={x} cy="82" r="10" fill="#33424A" stroke="#1B252B" strokeWidth="1.6" /><circle cx={x} cy="82" r="4" fill="#C9CED3" /></g>)}
+        </g>
+        {/* The crate of blocks: all of it can be pressed. */}
+        <g role="button" tabIndex={0} aria-label="A crate of blocks. Tap it to put one block in the truck." data-load-pile="" data-demo-drag={demo && !g.holding && on < q.want ? '' : undefined} onPointerDown={lift} onKeyDown={pressKeys(() => move('put'))} style={{ cursor: 'grab', touchAction: 'none' }}>
+          <rect x="34" y="102" width="132" height="64" fill="transparent" />{[[52, 110], [76, 108], [100, 110], [124, 108], [64, 122], [88, 120], [112, 122]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y})`}><IconPic name="block" size={24} /></g>)}
+          <path d="M40 134 H160 L154 163 H46 Z" fill="#D9A25E" stroke="#7A4E24" strokeWidth="2.2" strokeLinejoin="round" /><path d="M43 144 H157 M45 153 H155" stroke="#9C6A33" strokeWidth="1.6" />
+        </g>
+        {drag && <g transform={`translate(${drag[0] * 2 - 14} ${drag[1] * 2 - 14})`} style={{ pointerEvents: 'none' }}><IconPic name="block" size={28} /></g>}
+      </svg>
+      {gameDots(steps.length, g.k, g.done, 'Truck')}
+      <Done show={g.done} />
+    </div>
+  );
+}
+// ---------- Find Teddy (My school, my town, my country) ----------
+// The six places to tap, in the room and on its map (op3Scene's numbers: three things along the wall, two on the floor and the space between),
+// each as [x, y, width, height]; and where the teddy sits in the room, in front of a thing by the wall, on the rug, or up on the table.
+const teddyZones = (q, map) => { const [wall, floor] = [q.room.split('.').slice(0, 3), q.room.split('.').slice(3)]; const top = map ? [2, 48] : [8, 56]; const low = map ? [51, 51] : [65, 37];
+  const a = q.spot === 'between' ? 58 : 65;   // the rug and the table reach to here, so a tap on their edge is theirs; the space between them is made wider when it is the one asked for, for a small finger
+ 
+  return [...wall.map((t, i) => ({ t, box: [7.5 + i * 45, top[0], 45, top[1]] })), { t: floor[0], box: [2, low[0], a - 2, low[1]] }, { t: 'between', box: [a, low[0], 149 - 2 * a, low[1]] }, { t: floor[1], box: [149 - a, low[0], a - 1, low[1]] }]; };
+const teddySeat = (q) => { const parts = q.room.split('.'); const i = parts.indexOf(q.spot); return q.spot === 'between' ? [74.5, 86] : i < 3 ? [30 + i * 45, 56] : [i === 3 ? 38 : 112, q.spot === 'table' ? 66 : 82]; };
+// Find Teddy: the map on top and the room under it (side by side on a phone held sideways). One of the two is tapped, the one with the gold
+// frame; the other shows where the teddy is.
+function TeddyGame({ round, onScore = null, demo = false }) {
+  const steps = useMemo(() => teddyRounds(round), [round]); const calm = prefersReducedMotion();
+  const g = useYoungSteps({ steps, askOf: (q) => teddySay('ask', q), end: teddySay('end'), onScore, demo }); const { q, at } = g; const found = !!at.got || g.done;
+  const pick = (t) => { if (!g.open() || g.twice(t)) return; if (typeof playTap === 'function') playTap(); if (t === q.spot) { g.setAt({ got: t }); g.right(teddySay('right', q)); return; } g.setAt({ miss: t }); g.wrong(teddySay('wrong', q, t)); g.later(() => g.setAt({}), 1600); };
+  const side = (map) => { const mine = (q.way === 'map') === map; const show = map ? `map.${q.room}${q.way === 'room' || found ? `.at.${q.spot}` : ''}` : `photo.${q.room}`; const [tx, ty] = teddySeat(q); return (
+    <div key={map ? 'm' : 'r'} style={{ position: 'relative', width: 'min(100%, max(184px, calc((100vh - 290px) * 0.7)))', lineHeight: 0, borderRadius: 8, boxShadow: mine && !g.done ? `0 0 0 4px ${B.gold}` : 'none' }}>
+      <OP3Place show={show} size={260} paper />
+      <svg viewBox="0 0 150 104" width="100%" height="100%" role="group" aria-label={map ? 'The map' : 'The room'} style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 }}>
+        {!map && (q.way === 'map' || found) && <g className={calm ? undefined : 'edu-rise'} data-teddy-sits={q.spot}><g transform={`translate(${tx - 11} ${ty - 11})`} style={{ pointerEvents: 'none' }}><circle cx="11" cy="11" r="12.5" fill="#FFF6D6" stroke="#8A6A1E" strokeWidth="1.2" /><IconPic name="teddy" size={22} /></g></g>}
+        {mine && !g.done && teddyZones(q, map).map(({ t, box: [x, y, w, h] }) => <g key={t} role="button" tabIndex={0} aria-label={OP3_SPOTS[t]} data-teddy-zone={t} data-demo-tap={demo && !g.holding && t === q.spot ? '' : undefined} onClick={() => pick(t)} onKeyDown={pressKeys(() => pick(t))} style={{ cursor: g.holding ? 'default' : 'pointer' }}><rect x={x} y={y} width={w} height={h} fill="transparent" />{at.miss === t && gbMiss(x + 2, y + 2, w - 4, h - 4)}</g>)}
+      </svg>
+    </div>); };
+  return (
+    <div className="edu-game-box" data-teddy-spot={g.done ? '' : q.spot} data-teddy-way={q.way} data-teddy-room={g.done ? 'done' : g.k} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
+      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={g.again} />} lines={[...['room', 'map'].flatMap((way) => [teddySay('ask', { way }), teddySay('right', { way, spot: 'between' }), teddySay('wrong', { way }, 'between')]), teddySay('end')]} />
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12, padding: '4px 0' }}>{side(true)}{side(false)}</div>
+      {gameDots(steps.length, g.k, g.done, 'Room')}
+      <Done show={g.done} />
+    </div>
+  );
+}
+// ---------- In the Tub (Ask, test and find out) ----------
+// In the Tub: the lesson's own tub and things (oo3Scene). A step with one thing takes a guess, the star put on top of the water or at the bottom, and then a tap on the
+// thing, which goes in and floats or sinks. A step with a shelf of things asks for the ones that float, or sink: a tapped one goes into the
+// water, so a wrong one shows what it does, and comes back.
+function TubGame({ round, onScore = null, demo = false }) {
+  const steps = useMemo(() => tubRounds(round), [round]); const calm = prefersReducedMotion(); const uid = useId().replace(/:/g, '');
+  const g = useYoungSteps({ steps, askOf: (q) => tubSay('ask', q), end: tubSay('end'), onScore, demo }); const { q, at } = g; const found = at.found || [];
+  const click = () => { if (typeof playTap === 'function') playTap(); };
+  const guess = (w) => { if (!g.open() || at.tried || g.twice(w)) return; click(); g.setAt({ guess: w }); g.tell(tubSay('guessed', q, w)); };
+  const drop = () => { if (!g.open() || g.twice('drop')) return; click(); if (!at.guess) { g.tell(tubSay('first', q)); return; } g.setAt({ ...at, tried: true }); g.right(tubSay('tried', q, at.guess), { scored: false }); };
+  const pick = (t) => {
+    if (!g.open() || found.includes(t) || g.twice(t)) return; click();
+    if (!q.want.includes(t)) { g.setAt({ found, miss: t }); g.wrong(tubSay('miss', q, t)); g.later(() => g.setAt({ found }), 2200); return; }
+    const now = [...found, t]; g.setAt({ found: now }); const last = now.length === q.want.length; const line = tubSay('hit', q, t, last); if (last) g.right(line); else g.tell(line);
+  };
+  const tub = q.thing ? oo3Scene(`${q.thing}.hold`).pieces.filter((p) => p.what !== 'fist') : []; const thing = tub.find((p) => p.what === 'thing');
+  const goal = q.thing ? oo3Scene(`${q.thing}.${tubDoes(q.thing) === 'float' ? 'float' : 'sunk'}`).pieces.find((p) => p.what === 'thing').y : 0;
+  const spot = { float: [34, 54], sink: [34, 84] };
+  return (
+    <div className="edu-game-box" data-tub-step={g.done ? 'done' : g.k} data-tub-thing={q.thing || ''} data-tub-want={q.want ? q.want.join(' ') : ''} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
+      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={g.again} />} lines={[tubSay('ask', { thing: 'mug' }), tubSay('guessed', { thing: 'mug' }, 'float'), tubSay('tried', { thing: 'mug' }, 'float'), tubSay('end')]} />
+      {q.thing ? <svg viewBox="0 0 150 104" role="group" aria-label="A tub of water" style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.44)))', margin: '0 auto' }}>
+        <clipPath id={`${uid}t`}><rect width="150" height="104" rx="5" /></clipPath><g clipPath={`url(#${uid}t)`}>
+          {oo3uiPieces(tub.filter((p) => p.what === 'room' || p.what === 'water'), OH1_INK, 1.2, `${uid}a`)}
+          <g style={{ transform: at.tried || g.done ? `translateY(${goal - thing.y}px)` : 'none', transition: calm ? 'none' : 'transform 1.1s ease-in' }}>{oo3uiPieces([thing], OH1_INK, 1.2, `${uid}b`)}</g>
+          {oo3uiPieces(tub.filter((p) => p.what === 'tub'), OH1_INK, 1.2, `${uid}c`)}
+          {/* The two places for the star: each half of the water can be pressed. */}
+          {['float', 'sink'].map((w) => { const [x, y] = spot[w]; const on = at.guess === w; return (
+            <g key={w} role="button" tabIndex={0} aria-label={w === 'float' ? 'Top of the water' : 'Bottom of the tub'} data-tub-guess={w} data-demo-tap={demo && !g.holding && !at.guess && w === tubDoes(q.thing) ? '' : undefined} onClick={() => guess(w)} onKeyDown={pressKeys(() => guess(w))} style={{ cursor: 'pointer' }}>
+              <rect x="12" y={w === 'float' ? 43 : 69} width="126" height={w === 'float' ? 26 : 30} fill="transparent" /><circle cx={x} cy={y} r="10" fill={on ? '#FFFFFF' : 'rgba(255,255,255,0.6)'} stroke={on ? '#2E2E2E' : '#1F4A6E'} strokeWidth={on ? 1.4 : 1.2} strokeDasharray={on ? undefined : '3 2.2'} />
+              {on ? <path className={calm ? undefined : 'edu-rise'} d={`M${x} ${y - 7} l2 4.4 4.8 .5 -3.5 3.3 1 4.7 -4.3 -2.4 -4.3 2.4 1 -4.7 -3.5 -3.3 4.8 -.5 Z`} fill="#F2B233" stroke="#6B4E00" strokeWidth="0.9" strokeLinejoin="round" /> : <path d={w === 'float' ? `M${x} ${y + 4} V${y - 4} M${x - 3.4} ${y - 1} L${x} ${y - 4.6} L${x + 3.4} ${y - 1}` : `M${x} ${y - 4} V${y + 4} M${x - 3.4} ${y + 1} L${x} ${y + 4.6} L${x + 3.4} ${y + 1}`} fill="none" stroke="#1F4A6E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />}
+            </g>); })}
+          {/* The thing over the tub: one big button, which waits for the star. */}
+          {!at.tried && <g role="button" tabIndex={0} aria-label={`The ${describeChoice(`tryit:${q.thing}.alone`)}`} data-tub-drop="" data-demo-tap={demo && !g.holding && at.guess ? '' : undefined} onClick={drop} onKeyDown={pressKeys(drop)} style={{ cursor: 'pointer' }}><rect x="40" y="0" width="70" height="42" fill="transparent" />{at.guess && <rect x="42" y="1.5" width="66" height="39" rx="6" fill="none" stroke="#A87B12" strokeWidth="2.2" />}</g>}
+        </g><rect x="1" y="1" width="148" height="102" rx="5" fill="none" stroke={OH1_INK} strokeWidth="1.6" />
+      </svg> : <div style={{ display: 'grid', gridTemplateColumns: q.things.length > 4 && !g.done ? 'repeat(auto-fit, minmax(94px, 1fr))' : 'repeat(2, 1fr)', gap: 8, maxWidth: 'min(100%, max(236px, calc((100vh - 250px) * 1.2)))', margin: '0 auto' }}>
+        {q.things.map((t) => { const wet = found.includes(t) || at.miss === t || g.done; const miss = at.miss === t; return (
+          <button key={t} type="button" className="edu-press" data-tub-pick={t} aria-label={`The ${describeChoice(`tryit:${t}.alone`)}`} onClick={() => pick(t)} style={{ position: 'relative', padding: wet ? 0 : '8% 6%', aspectRatio: '150 / 104', borderRadius: 10, border: `2.5px solid ${found.includes(t) ? B.green : '#8A7A58'}`, background: '#FFFFFF', overflow: 'hidden', lineHeight: 0, cursor: 'pointer' }}>
+            <OO3Try show={wet ? `${t}.${tubDoes(t) === 'float' ? 'float' : 'sunk'}` : `${t}.alone`} size={150} paper />{miss && <svg viewBox="0 0 150 104" width="100%" height="100%" aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 }}>{gbMiss(4, 4, 142, 96)}</svg>}
+          </button>); })}
+      </div>}
+      {gameDots(steps.length, g.k, g.done, 'Step')}
+      <Done show={g.done} />
+    </div>
+  );
+}
+// ---------- Build It Together (Good friends and good health) ----------
+// What the friends make, part by part, in a scene 200 wide and 90 tall: a part is a faint dashed shape until its friend does it. The house
+// is drawn here, its walls of blocks and its roof; every other part is the app's own picture.
+const planArt = (job, parts, on) => {
+  if (job === 'house') return <g strokeLinejoin="round">{on.includes('walls') ? <g><rect x="66" y="44" width="68" height="42" fill="#F0B429" stroke="#6B4A1E" strokeWidth="2" /><path d="M66 58 H134 M66 72 H134 M89 44 V58 M112 44 V58 M78 58 V72 M122 58 V72 M89 72 V86 M112 72 V86" stroke="#6B4A1E" strokeWidth="1.2" /><rect x="92" y="62" width="16" height="24" fill="#3D7DD8" stroke="#1F3F70" strokeWidth="1.6" /></g> : <rect x="66" y="44" width="68" height="42" fill="none" stroke="#8A7A58" strokeWidth="1.6" strokeDasharray="4 3" />}<path d="M56 44 L100 8 L144 44 Z" fill={on.includes('roof') ? '#D94F43' : 'none'} stroke={on.includes('roof') ? '#6B1E16' : '#8A7A58'} strokeWidth={on.includes('roof') ? 2.2 : 1.6} strokeDasharray={on.includes('roof') ? undefined : '4 3'} /></g>;
+  return parts.map((p, i) => { const w = 200 / parts.length; const x = w * i + w / 2; return on.includes(p) ? <g key={p} className={prefersReducedMotion() ? undefined : 'edu-rise'}><g transform={`translate(${x - 31} 14)`}><IconPic name={p} size={62} /></g></g> : <rect key={p} x={x - 27} y="18" width="54" height="54" rx="8" fill="none" stroke="#8A7A58" strokeWidth="1.6" strokeDasharray="4 3" />; });
+};
+function PlanPart({ part, size }) { return part === 'walls' || part === 'roof' ? <svg viewBox="52 4 96 86" width={size} height={size} aria-hidden="true">{planArt('house', [], [part])}</svg> : <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true"><IconPic name={part} size={100} /></svg>; }
+// Build It Together: the friends under the scene, each with a card. The cards show the plan until the green arrow is tapped, and then they turn
+// over and the voice asks whose part it is. In a plan that changes, the friend's new idea is heard first and the cards show the new plan.
+function PlanGame({ round, onScore = null, demo = false }) {
+  const steps = useMemo(() => planRounds(round), [round]); const calm = prefersReducedMotion();
+  const g = useYoungSteps({ steps, askOf: (q) => planSay('ask', q), end: planSay('end'), onScore, demo }); const { q, at } = g;
+  const phase = at.phase || 'plan'; const did = at.did || []; const part = q.asks[Math.min(did.length, q.asks.length - 1)]; const shown = g.holding || phase !== 'who' || at.peek; const plan = phase === 'plan' ? q.first : q.plan;
+  const click = () => { if (typeof playTap === 'function') playTap(); };
+  const ready = () => { if (!g.open() || g.twice('ready')) return; click(); if (phase === 'plan' && q.change) { g.setAt({ phase: 'change' }); g.tell(planSay('change', q)); return; } g.setAt({ phase: 'who', did: [] }); g.tell(planSay('who', q, q.asks[0])); };
+  const pick = (i) => {
+    if (!g.open() || phase !== 'who' || g.twice(`${i}${did.length}`)) return; click();
+    if (planTry(q, part, i) === 'wrong') { g.setAt({ phase, did, peek: true, miss: i }); g.wrong(planSay('wrong', q, part, i)); g.later(() => g.setAt({ phase, did }), 3400); return; }
+    const now = [...did, part]; g.setAt({ phase, did: now }); if (now.length === q.asks.length) { g.right(planSay('over', q, part, i)); return; }
+    g.tell(`${planSay('right', q, part, i)} ${planSay('who', q, q.asks[now.length])}`);
+  };
+  // The speaker shows the plan again while it says it, and the cards turn over once more with the arrow.
+  const again = () => { if (!g.open()) return; if (phase === 'who') { g.setAt({ phase, did, peek: true }); g.tell(`Look at the plan. ${planSay('who', q, part)}`); g.later(() => g.setAt({ phase, did }), 3400); } else if (phase === 'change') g.tell(planSay('change', q)); else g.again(); };
+  const long = steps.find((s) => s.change && s.friends.length === 3);
+  return (
+    <div className="edu-game-box" data-plan-step={g.done ? 'done' : g.k} data-plan-phase={phase} data-plan-answer={phase === 'who' && !g.holding ? q.plan.indexOf(part) : ''} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
+      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={again} />} lines={[...steps.map((s) => planSay('ask', s)), planSay('change', long), ...steps.flatMap((s) => s.asks.flatMap((p) => [planSay('over', s, p, s.plan.indexOf(p)), planSay('wrong', s, p, 1)]))]} />
+      <svg viewBox="0 0 200 90" role="img" aria-label="What the friends are making" style={{ display: 'block', width: 'min(100%, max(200px, calc((100vh - 400px) * 2.2)))', margin: '0 auto' }}><rect width="200" height="90" rx="8" fill="#F6F1E6" stroke="#8A7A58" strokeWidth="1.2" />{planArt(q.job, PLAN_JOBS[q.job].parts.map((p) => p[0]), g.done ? q.asks : did)}</svg>
+      {!g.done && <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 8 }}>
+        {q.friends.map((f, i) => { const miss = at.miss === i; const mine = !shown ? null : plan[i]; return (
+          <button key={f} type="button" className={`edu-press${miss ? ' edu-wobble' : ''}`} data-plan-friend={i} data-demo-tap={demo && !g.holding && phase === 'who' && planTry(q, part, i) === 'right' ? '' : undefined} aria-label={`${f}${mine ? `, whose card shows ${describeChoice(['walls', 'roof'].includes(mine) ? `the ${mine}` : `icon:${mine}`)}` : ''}`} onClick={() => pick(i)} style={{ flex: '1 1 0', maxWidth: 110, padding: '6px 2px', borderRadius: 12, border: miss ? `2.5px dashed ${B.clay}` : `2px solid ${phase === 'who' ? B.green : '#8A7A58'}`, background: '#FFFFFF', color: '#2E2E2E', cursor: phase === 'who' ? 'pointer' : 'default', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+            <span key={`${mine}`} className={calm ? undefined : 'edu-rise'} data-plan-card={mine || ''} style={{ width: 50, height: 50, borderRadius: 8, border: '1.5px solid #6B4A1E', background: mine ? '#FFF3CF' : '#C98F4E', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{mine && <PlanPart part={mine} size={42} />}</span>
+            <StudentPicture name={f} size={52} />
+          </button>); })}
+      </div>}
+      {!g.done && <div style={{ display: 'flex', justifyContent: 'center', marginTop: 8, minHeight: 48 }}>{phase !== 'who' && <button type="button" className="edu-press" data-plan-ready="" data-demo-tap={demo && !g.holding ? '' : undefined} aria-label="I am ready. Turn the cards over." onClick={ready} style={{ width: 92, height: 48, borderRadius: 24, border: 'none', background: B.green, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg></button>}</div>}
+      {gameDots(steps.length, g.k, g.done, 'Plan')}
+      <Done show={g.done} />
+    </div>
+  );
+}
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   set: SetGame, steps: StepsGame,   // GB (pass QZ)
   // GC (pass QZ)
@@ -23802,6 +24062,8 @@ const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGa
   // RG1 (pass RA)
   ten: TenGame,
   shade: ShadeGame,   // RG2 (pass RA)
+  // GB (pass RC)
+  book: ThenGame, load: LoadGame, teddy: TeddyGame, tub: TubGame, plan: PlanGame,
   // RG3 (pass RA)
   ramp: RampGame, parade: ParadeGame,
   push: PushPullGame };   // GA (pass RC)
@@ -23813,6 +24075,12 @@ function gameInstructions(game, { keys = true } = {}) {
   return keys ? text : text.replace(/, ([^,.]+), or press (?:its number|an arrow key)\./g, ', or $1.').replace(/ On a keyboard, [^.]*\./g, '');
 }
 function gameInstructionsAll(game) {
+  // GB (pass RC)
+  if (game.kind === 'tub') return 'A thing waits over a tub of water. Guess first: tap the top of the water if you think it will float, or the bottom if you think it will sink. Then tap the thing, and see. A guess is never wrong, because now you know. After every two things, use what you found out, and tap the ones that float or the ones that sink. There is no clock, and the finds with no miss are the better score.';
+  if (game.kind === 'plan') return 'Friends make a plan, and each one has a card that shows her part. Look at the cards, then tap the green arrow, and the cards turn over. Tap the friend whose part the voice asks for. If you miss, the cards turn back for a look. Sometimes a friend has a new idea, and the plan changes. Five plans, no clock, and plans done with no miss are the better score.';
+  if (game.kind === 'load') return 'The voice says a number, and the truck shows it. Tap the crate to put in one block, or drag a block to the truck. The voice counts each one. Stop at the number, and tap the driver. Tap a block in the truck to take one out. Some trucks come with blocks in them already, so count on from there. Six trucks, no clock, and trucks loaded the first time are the better score.';
+  if (game.kind === 'teddy') return 'A map shows a classroom from above, and under it is the room. The star on the map shows where the class teddy is. Find the same place in the room, and tap it. In the last two rooms you see the teddy, and you tap its place on the map. The gold frame shows which picture to tap. Six rooms, no clock, and places found the first time are the better score.';
+  if (game.kind === 'book') return 'A book is open. Listen to the page, and look at its picture for the clue. Then tap the picture that fits the clue, and the story goes on. If it does not fit, you hear the clue again and try once more. The last page is a surprise, so any guess is a good one. There is no clock, and pages guessed the first time are the better score.';
   // GC (pass QZ): All Aboard, Drum It Back and Keep the Band Together.
   if (game.kind === 'hitch') return 'The engine carries a picture, and six cars wait. Two of them rhyme with it. Tap a car to hear its word, then drag it up to the train, or tap the train. A car that rhymes hooks on, and a car that does not rolls back. When two cars are on, the train leaves. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
   if (game.kind === 'drum' && game.drum === 'moves') return 'Watch your friend do the moves. Then tap the same moves in the same order, and the other friend does them with you. Your friend adds one more move each time. After a mix-up your friend does the moves again, and you start from the first one. After two mix-ups the pictures of the moves stay up to help. Two dances, no clock, and six dots show how far along you are.';
@@ -24611,6 +24879,8 @@ const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search
   ten: ['first try', 'first tries'],
   // RG2 (pass RA): the shades made on the first try, and the sorts with no miss.
   shade: ['shade', 'shades'], sort: ['sort', 'sorts'],
+  // GB (pass RC): the pages, trucks, rooms, finds and plans done with no miss.
+  book: ['page', 'pages'], load: ['truck', 'trucks'], teddy: ['room', 'rooms'], tub: ['find', 'finds'], plan: ['plan', 'plans'],
   // RG3 (pass RA): the flags the marks came near after the first hill, and the places found on the first try.
   ramp: ['near flag', 'near flags'], parade: ['first try', 'first tries'],
   // GA (pass RC): the toys that went home with no wrong move.
@@ -24631,6 +24901,14 @@ function bestLine(game, kept) {
 // A tile's picture in the Let's Play grid: one small drawing per kind of game, no words.
 function GameThumb({ kind, game = null }) {
   const k = '#2E2E2E';
+  // GB (pass RC): a tub with a boat on the water and a rock at the bottom; a house with its walls and its roof, and two friends' cards.
+  if (game && game.kind === 'tub') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M4 15 H36 V31 Q36 35 32 35 H8 Q4 35 4 31 Z" fill="#6DB9E8" stroke={k} strokeWidth="1.4" strokeLinejoin="round" /><path d="M12 15 H28 L25 20 H15 Z" fill="#E4473B" stroke={k} strokeWidth="1.1" strokeLinejoin="round" /><path d="M20 15 V4 L27 12 H20" fill="#FFFFFF" stroke={k} strokeWidth="1.1" strokeLinejoin="round" /><path d="M14 34 Q13 27 19 27 Q27 26 27 34 Z" fill="#8C8F94" stroke={k} strokeWidth="1.1" /></svg>;
+  if (game && game.kind === 'plan') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M9 18 L20 4 L31 18 Z" fill="#D94F43" stroke={k} strokeWidth="1.2" strokeLinejoin="round" /><rect x="11.5" y="18" width="17" height="12" fill="#F0B429" stroke={k} strokeWidth="1.2" /><rect x="17.5" y="22" width="5" height="8" fill="#3D7DD8" stroke={k} strokeWidth="0.9" />{[7, 33].map((x) => <g key={x}><circle cx={x} cy="33" r="4.6" fill="#B07A45" stroke={k} strokeWidth="1.1" /><circle cx={x - 3.4} cy="29" r="1.8" fill="#B07A45" stroke={k} strokeWidth="0.9" /><circle cx={x + 3.4} cy="29" r="1.8" fill="#B07A45" stroke={k} strokeWidth="0.9" /></g>)}</svg>;
+  // GB (pass RC): a truck with three blocks; a small map with a star over a room's corner with a bear in it.
+  if (game && game.kind === 'load') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 12 H25 V29 H2 Z" fill="#F4E7C8" stroke={k} strokeWidth="1.2" strokeLinejoin="round" />{[4, 11, 18].map((x, i) => <rect key={x} x={x} y="20" width="6" height="6.5" rx="1" fill={['#D94F43', '#F0B429', '#4CA36B'][i]} stroke={k} strokeWidth="0.8" />)}<path d="M25 29 V13 H32 L35 20 L38 22 V29 Z" fill="#3D7DD8" stroke={k} strokeWidth="1.2" strokeLinejoin="round" /><path d="M27.5 20 V15.5 H31 L33 20 Z" fill="#EAF6FA" stroke={k} strokeWidth="0.7" />{[9, 31].map((x) => <circle key={x} cx={x} cy="30.5" r="3.6" fill="#33424A" stroke={k} strokeWidth="1" />)}</svg>;
+  if (game && game.kind === 'teddy') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M3 6 L14 3 L26 6 L37 3 V33 L26 36 L14 33 L3 36 Z" fill="#F6F1E6" stroke={k} strokeWidth="1.3" strokeLinejoin="round" /><path d="M14 3 V33 M26 6 V36" stroke={k} strokeWidth="0.8" opacity="0.6" /><path d="M20 10 l2.6 5.6 6.1 .7 -4.5 4.2 1.2 6 -5.4 -3 -5.4 3 1.2 -6 -4.5 -4.2 6.1 -.7 Z" fill="#F2B233" stroke={k} strokeWidth="1.1" strokeLinejoin="round" /></svg>;
+  // GB (pass RC): an open book with a picture on one page and a question mark on the other.
+  if (game && game.kind === 'book') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 8 Q11 5 20 9 Q29 5 38 8 V33 Q29 30 20 34 Q11 30 2 33 Z" fill="#FFFFFF" stroke={k} strokeWidth="1.3" strokeLinejoin="round" /><path d="M20 9 V34" stroke={k} strokeWidth="1.2" /><circle cx="11" cy="19" r="4.6" fill="#F6C945" stroke={k} strokeWidth="0.9" /><text x="29" y="20" fontSize="15" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={k} fontFamily="sans-serif">?</text></svg>;
   // GC (pass QZ): a little train; four pads, one lit; and a drum under two signs.
   if (kind === 'hitch') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 34h36" stroke={k} strokeWidth="1.4" /><g stroke={k} strokeWidth="1.1" strokeLinejoin="round"><path d="M5 17l-1-6h6l-1 6z" fill="#4A4F55" /><rect x="3" y="17" width="9" height="12" rx="3" fill="#4FB3A5" /><rect x="11" y="10" width="12" height="19" rx="1.5" fill="#4FB3A5" /><rect x="13.2" y="13" width="7.6" height="8" rx="1" fill="#fff" /><rect x="26" y="14" width="12" height="15" rx="2" fill="#F2C230" /><path d="M23 26h3" /><rect x="28.2" y="17" width="7.6" height="7" rx="1" fill="#fff" />{[7, 17, 29, 35].map((x) => <circle key={x} cx={x} cy="30.4" r="3" fill="#4A4F55" />)}</g><circle cx="12" cy="6" r="2.4" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /><circle cx="18" cy="4.4" r="1.8" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /></svg>;
   if (kind === 'drum' && game && game.drum === 'moves') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g transform="translate(-3 5) scale(0.27)"><MoveKid who={2} pose="up" /></g><g transform="translate(16 9) scale(0.27)"><MoveKid who={3} pose="wide" /></g></svg>;

@@ -3318,6 +3318,11 @@ export const GAMES = [
   { id: 'fix-writing-7', kind: 'fix', title: 'Fix it: find the mistake', minGrade: '7', deck: 'usage7' },
   // GB (pass QZ): pre-K 3's two new games. after names the lesson each one plays, for the day a game may open right after it.
   { id: 'set-cups', kind: 'set', title: 'One Cup Each', set: 'cups', young: true, after: 'show-how-many' },   // Very First Steps: one cup for each friend, and the last number tells how many
+  { id: 'tub-float', kind: 'tub', title: 'In the Tub', tub: 'float', young: true, after: 'guess-then-try' },   // Ask, test and find out (pass RC, GB): guess, try, and then use what you found out
+  { id: 'plan-together', kind: 'plan', title: 'Build It Together', plan: 'parts', young: true, after: 'play-with-a-plan' },   // Good friends and good health (pass RC, GB): a plan says who does each part
+  { id: 'load-truck', kind: 'load', title: 'Load the Truck', load: 'blocks', young: true, after: 'show-ten' },   // Numbers, sizes and time (pass RC, GB): count as you put them in, and stop at the number
+  { id: 'teddy-map', kind: 'teddy', title: 'Find Teddy', teddy: 'map', young: true, after: 'find-it-on-a-map' },   // My school, my town, my country (pass RC, GB): the star on the map is a place in the room
+  { id: 'book-then-what', kind: 'book', title: 'Then What?', book: 'guess', young: true, after: 'what-happens-next' },   // Story time and first writing (pass RC, GB): a clue helps us guess what comes next
   { id: 'steps-party', kind: 'steps', title: 'First This, Then That', steps: 'party', young: true, after: 'two-steps' },   // Listen and Point: hear both steps, then do them in order
   // GC (pass QZ): three games of sound, the train between the two drums so that no two of a kind sit side by side. after is the
   // lesson each one plays.
@@ -3532,6 +3537,44 @@ const introPairDeck = { fractions: 'Every card has a twin that says the same amo
 const INTRO_RULE_SAID = { living: ['living things', 'things that are not living'], halves: ['fractions equal to one half', 'other fractions'], renewable: ['renewable resources', 'resources that are not renewable'], mammals: ['mammals', 'animals that are not mammals'], 'mitosis-meiosis': ['words about mitosis', 'words about meiosis'], 'gas-or-not': ['gases', 'things that are not gases'] };
 const introSaid = (g, d, side) => (INTRO_RULE_SAID[g.rule] ? INTRO_RULE_SAID[g.rule][side === 'a' ? 0 : 1] : introLow(d[side].label));
 const INTROS = {
+  // GB (pass RC): five new kinds for pre-K's new courses.
+  book: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! We are reading a book, and you guess what comes next.`, act: 'look' },
+    { say: 'Listen to the page, and look for the clue.', quiet: 'Look at the page, and find the clue.', act: 'look', ask: 'after' },
+    { say: 'Then tap the picture that fits the clue, and the story goes on.', act: 'tap' },
+    { say: 'The last page is a surprise, so any guess is a good one.', act: 'look' },
+    { say: 'Need to hear the page again? Tap the speaker next to the words.', act: 'replay' },
+  ],
+  load: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! The truck needs just the right number of blocks.`, act: 'look' },
+    { say: 'Listen for the number. It is on the truck, too.', quiet: 'Look for the number on the truck.', act: 'look', ask: 'after' },
+    { say: 'Put the blocks in one at a time, and count them. Stop at the number.', act: 'drag', times: 3 },
+    { say: 'Now tap the driver, and off it goes!', act: 'tap', same: true },
+    { say: 'Too many? Tap a block in the truck to take it out.', act: 'look' },
+    { say: 'Need to hear the number again? Tap the speaker next to the words.', act: 'replay' },
+  ],
+  teddy: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! The class teddy is hiding, and a map shows you where.`, act: 'look' },
+    { say: 'Look for the star on the map. The star is the teddy.', act: 'look', ask: 'after' },
+    { say: 'Now find the same place in the room, and tap it.', act: 'tap' },
+    { say: 'Later, you see the teddy first, and you tap its place on the map.', act: 'look' },
+    { say: 'Need to hear the question again? Tap the speaker next to the words.', act: 'replay' },
+  ],
+  tub: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! Some things float on top of the water, and some things sink.`, act: 'look' },
+    { say: 'Guess first. Put the star on top of the water, or at the bottom.', act: 'tap' },
+    { say: 'Now tap the thing over the tub, and see what it does.', act: 'tap', same: true },
+    { say: 'Any guess is a good guess, because then you try it and you know.', act: 'look' },
+    { say: 'Need to hear the question again? Tap the speaker next to the words.', act: 'replay' },
+  ],
+  plan: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! Friends make a plan, and each friend does a part.`, act: 'look' },
+    { say: 'Look at the cards. They show who does each part.', act: 'look', ask: 'before' },
+    { say: 'Ready? Tap the green arrow, and the cards turn over.', act: 'tap' },
+    { say: 'Now tap the friend whose part it is.', act: 'tap', same: true },
+    { say: 'Sometimes a friend has a new idea, and the plan changes, so look again.', act: 'look' },
+    { say: 'Need to see the plan again? Tap the speaker next to the words.', act: 'replay' },
+  ],
   // Since pass MS the dots line says the picture comes at the last dot: the pointer taps three, and with "one, two, three, and a
   // picture appears" the child heard the picture promised after three taps that drew none.
   dots: (g) => [
@@ -4115,6 +4158,12 @@ export function gameItems(game, round, n = 3) {
     case 'share': return from(shareRounds(round), (q) => [q.plates, q.cookies]);
     case 'set': return from(setRounds(round), (q) => q.who);       // GB: who sits on the blanket
     case 'steps': return from(stepsRounds(round), (q) => q.want);   // GB: the two things asked for, in order
+    // GB (pass RC)
+    case 'book': return from(thenRounds(round), (q) => q.clue);
+    case 'load': return from(loadRounds(round), (q) => [q.start, q.want]);
+    case 'teddy': return from(teddyRounds(round), (q) => [q.room, q.spot]);
+    case 'tub': return from(tubRounds(round).filter((q) => q.thing), (q) => q.thing);
+    case 'plan': return from(planRounds(round), (q) => [q.job, q.first]);
     case 'shade': return from(shadeRounds(round), (q) => [q.sun, q.tray]);   // RG2 (pass RA)
     case 'sort': return game.by === 'place' ? from(tidyRooms(round), (q) => [q.homes, q.things, q.want]) : game.by === 'again' ? from(againRounds(round), (q) => q.things) : null;   // RG2 (pass RA)
     case 'stat': return from(statRounds(round), (q) => [q.scores, q.ask]);
@@ -4182,6 +4231,7 @@ export function swipeSide(kind, q) { return SWIPE_RIGHT[kind] && q && SWIPE_RIGH
 // pointer flips or weights it drags, which the first round must match.
 const introActTimes = (game, act) => { const l = gameIntro(game).find((x) => x.act === act); return l ? l.times || 1 : 1; };
 const DEMO_SHOWS = {
+  load: (game, round) => loadRounds(round)[0].want === introActTimes(game, 'drag'),   // GB (pass RC): the pointer puts in as many blocks as the first truck needs
   pay: (game, round) => payPrices(round)[0].price >= 5,
   swap: (game, round) => swapRounds(round, game.swap)[0].how === 'swap',   // GD (pass QZ): the first move shown is a letter dragged onto a letter, as the words say
   parade: (game, round) => paradeTowns(round)[0].crosses,   // RG3 (pass RA): the words speak of a river in between
@@ -4382,6 +4432,11 @@ export const DEMO_ROUNDS = {
   'fix-writing-9': 502,
   'fix-writing-7': 502,
   'set-cups': 500,
+  'tub-float': 502,
+  'plan-together': 500,
+  'load-truck': 501,
+  'teddy-map': 501,
+  'book-then-what': 505,
   'steps-party': 500,
   'drum-first-steps': 500,
   'hitch-first-sounds': 500,
@@ -5470,6 +5525,144 @@ export function stepsSay(sign, q) {
   if (sign === 'order') return `You got both! Now try the ${a} first, and then the ${b}.`;
   if (sign === 'wrong') return `Not those two. ${stepsSay('ask', q)}`;
   return 'Everything is on the table. Time for the party!';
+}
+// ---------- Then What? (pass RC, GB; Story time and first writing, pre-K 3: the lesson What happens next?) ----------
+// In plain terms: an open book with a picture on its left page and an empty right page. The voice reads the page, the child looks for the
+// clue and taps the picture that is likely to come next, and the page turns. Every clue, every next page and every reason is the lesson's own. The
+// same two pictures come back in one story with the other one right (rain and then sun, the coat and then the fan), so only the clue
+// tells, never the picture. The last two stories show three pictures, not two. The last page is a surprise, as the lesson says stories
+// have: a dog, a puddle, and no way to know, so either guess is good, and the book says what the dog did. That page is never scored.
+// A page's picture is drawn by the board from its name (ThenArt in src/ui.jsx).
+export const THEN_STORIES = [
+  { who: 'sam', pages: [
+    { clue: 'clouds', say: 'The sky got dark, and big gray clouds came.', ask: 'What will happen next?', next: 'rain', not: 'sun', far: 'bed', yes: 'Then rain began to fall. The clouds were the clue.', no: 'Look for the clue. The sky is dark, and the clouds are big.' },
+    { clue: 'clear', say: 'The rain stopped, and the clouds went away.', ask: 'What will happen next?', next: 'sun', not: 'rain', far: 'bed', yes: 'Then the sun came out!', no: 'Look for the clue. The clouds went away.' }] },
+  { who: 'ava', turns: true, pages: [
+    { clue: 'snowing', say: 'It was very cold, and snow was falling. Ava wanted to play outside.', ask: 'What will Ava get?', next: 'coat', not: 'fan', far: 'bed', yes: 'Ava put on her warm coat. The snow was the clue.', no: 'Look for the clue. Snow is falling, and it is cold.' },
+    { clue: 'hot', say: 'It was a hot, hot day, and Ava felt very warm.', ask: 'What will Ava get?', next: 'fan', not: 'coat', far: 'bed', yes: 'Ava turned on the fan. A fan cools us down.', no: 'Look for the clue. The day is hot, and Ava is warm.' }] },
+  { who: 'ben', turns: true, pages: [
+    { clue: 'night', say: 'It was night, and the moon was up. Ben was sleepy.', ask: 'What will Ben do next?', next: 'bed', not: 'ball', far: 'fan', yes: 'Ben went to bed. The moon was the clue.', no: 'Look for the clue. The moon is up, and Ben is sleepy.' },
+    { clue: 'morning', say: 'The sun came up, and Ben was wide awake.', ask: 'What will Ben do next?', next: 'ball', not: 'bed', far: 'rain', yes: 'Ben played ball. The sun was the clue.', no: 'Look for the clue. The sun is up, and Ben is wide awake.' }] },
+  { who: 'mia', pages: [
+    { clue: 'dropped', say: 'Mia dropped her ice cream on the ground.', ask: 'How will Mia feel?', next: 'sad', not: 'happy', far: 'bed', yes: 'Mia felt sad. Her treat was on the ground.', no: 'Look for the clue. The ice cream is on the ground.' },
+    { clue: 'newcone', say: 'Then her mom got her a new ice cream.', ask: 'How will Mia feel now?', next: 'happy', not: 'sad', far: 'bed', yes: 'Mia felt happy. She had a new treat!', no: 'Look for the clue. Mia has a new ice cream.' }] },
+];
+export const THEN_SURPRISE = { clue: 'puddle', say: 'Here is the last page. The dog saw a big puddle.', ask: 'What will the dog do?', choices: ['jump', 'around'], surprise: true };
+// A whole book, fixed by its round number: the four stories in an order of their own, Ava's and Ben's from either page, and then the
+// surprise, whose end is the book's own and not a rule.
+export function thenRounds(round) {
+  const rnd = lcgRandom(round * 52583 + 37);
+  const book = shuffle(rnd, THEN_STORIES).flatMap((st, n) => { const pages = st.turns && rnd() < 0.5 ? [st.pages[1], st.pages[0]] : st.pages; return pages.map((p) => ({ ...p, who: st.who, choices: shuffle(rnd, n < 2 ? [p.next, p.not] : [p.next, p.not, p.far]) })); });
+  return [...book, { ...THEN_SURPRISE, who: 'dog', choices: shuffle(rnd, THEN_SURPRISE.choices), next: rnd() < 0.5 ? 'jump' : 'around' }];
+}
+// What a tap does: the picture that fits the clue, one that does not, or, on the surprise page, a guess that matched or did not.
+export function thenTry(q, pick) { if (!q.choices.includes(pick)) return 'none'; if (q.surprise) return pick === q.next ? 'match' : 'surprise'; return pick === q.next ? 'right' : 'wrong'; }
+export function thenSay(sign, q) {
+  if (sign === 'ask') return `${q.say} ${q.ask}`;
+  if (sign === 'right') return `Yes! ${q.yes}`;
+  if (sign === 'wrong') return `${q.no} ${q.ask}`;
+  const did = q && q.next === 'jump' ? 'Splash! The dog jumped right in.' : 'The dog walked all the way around it.';
+  if (sign === 'match') return `${did} Just as you guessed!`;
+  if (sign === 'surprise') return `${did} What a surprise! Stories can do that.`;
+  return 'The end! You guessed, and then you found out.';
+}
+// ---------- Load the Truck (pass RC, GB; Numbers, sizes and time, pre-K 4: the lesson Show it to ten) ----------
+// In plain terms: a truck has ten places, two rows of five. The voice says a number, the child puts blocks in one at a time while the voice
+// counts, and stops at the number, as the lesson does ("We said eight, so we stop"). Then the child taps the driver. Three trucks come empty. Three come with some
+// blocks in them already, so the child counts on, and the last one is filled to ten. Too few or too many costs nothing: the voice says how many there
+// are and how many we need, and any block can come out again.
+export const LOAD_PLACES = 10;
+export function loadRounds(round) {
+  const rnd = lcgRandom(round * 40503 + 73); const between = (a, b) => a + Math.floor(rnd() * (b - a + 1)); const begun = between(3, 5); const half = between(5, 7);
+  return [{ start: 0, want: between(3, 5) }, { start: 0, want: between(6, 7) }, { start: 0, want: between(8, 9) }, { start: begun, want: begun + between(2, 3) }, { start: half, want: 9 }, { start: between(5, 8), want: LOAD_PLACES }];
+}
+// What one move does: a block put in, a block taken out, or the driver tapped. on is how many blocks are in the truck now.
+export function loadTry(q, on, move) {
+  if (move === 'put') return on < LOAD_PLACES ? { sign: 'lands', on: on + 1 } : { sign: 'full', on };
+  if (move === 'take') return on > 0 ? { sign: 'taken', on: on - 1 } : { sign: 'none', on };
+  return { sign: on === q.want ? 'right' : on < q.want ? 'few' : 'many', on };
+}
+export function loadSay(sign, q, on = 0) {
+  const word = (n) => NUMBER_NAMES[n]; const cap = (n) => word(n).charAt(0).toUpperCase() + word(n).slice(1);
+  if (sign === 'ask') return q.start ? `${cap(q.start)} blocks are in the truck. ${q.want === LOAD_PLACES ? 'Fill it up to ten.' : `Make it ${word(q.want)}.`}` : `Put ${word(q.want)} blocks in the truck.`;
+  if (sign === 'lands') return `${cap(on)}.`;
+  if (sign === 'taken') return on === 0 ? 'Now the truck is empty.' : on === 1 ? 'Now there is one.' : `Now there are ${word(on)}.`;
+  if (sign === 'full') return 'The truck is full. That is ten.';
+  if (sign === 'few') return on === 0 ? `The truck is empty. We need ${word(q.want)}.` : `That is ${word(on)}. We need ${word(q.want)}, so put in more.`;
+  if (sign === 'many') return `That is ${word(on)}. We need ${word(q.want)}, so take some out.`;
+  if (sign === 'right') return `Yes, ${word(q.want)} blocks! Off it goes.`;
+  return 'Every truck is loaded. You counted so well!';
+}
+// ---------- Find Teddy (pass RC, GB; My school, my town, my country, pre-K 4: the lesson Find it on a map) ----------
+// In plain terms: a map of a classroom and the same room as we see it, one above the other. A star on the map shows the class teddy. The child
+// finds that place in the room, taps it, and there the teddy sits. In the last two rooms it goes the other way: the teddy sits in the room, and the child taps its
+// place on the map. Every room is laid out another way, so the map has to be read each time; the six places are the lesson's, each once a game.
+export function teddyRounds(round) {
+  const rnd = lcgRandom(round * 30011 + 53); const rooms = shuffle(rnd, OP3_ROOMS).slice(0, 6); const first = rnd() < 0.5 ? 'rug' : 'table';
+  const spots = [first, ...shuffle(rnd, Object.keys(OP3_SPOTS).filter((s) => s !== first))];
+  return spots.map((spot, i) => ({ room: rooms[i], spot, way: i < 4 ? 'room' : 'map' }));
+}
+export function teddySay(sign, q, spot = null) {
+  const where = OP3_SPOTS[spot || (q && q.spot)];
+  if (sign === 'ask') return q.way === 'room' ? 'The star on the map shows the teddy. Where is the teddy in the room?' : 'The teddy is in the room. Where is that on the map?';
+  if (sign === 'right') return q.way === 'room' ? `Yes! The teddy is ${where}.` : `Yes! The star is ${where}, and so is the teddy.`;
+  if (sign === 'wrong') return q.way === 'room' ? `No teddy ${where}. Look at the star on the map.` : `The teddy is not ${where}. Look at the room again.`;
+  return 'You found the teddy every time. You can read a map!';
+}
+// ---------- In the Tub (pass RC, GB; Ask, test and find out, pre-K 4: the lesson Guess, then try) ----------
+// In plain terms: a thing waits over a tub of water. The child guesses first, by putting a star on top of the water or at the bottom, and then taps
+// the thing and sees what it does. A guess is never called wrong, and no guess is ever scored. After every two things the child uses what she found
+// out: two things are on the shelf, then four, then all six, and she taps the ones that float, or the ones that sink. Only those three finds
+// count. The six things and what each does are the lesson's own.
+export const TUB_THINGS = { boat: ['toy boat', 'float'], wooden: ['wooden spoon', 'float'], apple: ['apple', 'float'], rock: ['big rock', 'sink'], metal: ['metal spoon', 'sink'], mug: ['mug full of water', 'sink'] };
+export const tubDoes = (t) => TUB_THINGS[t][1];
+export function tubRounds(round) {
+  const rnd = lcgRandom(round * 60013 + 19); let order; do { order = shuffle(rnd, Object.keys(TUB_THINGS)); } while (tubDoes(order[0]) === tubDoes(order[1]) || [0, 1, 2, 3].filter((i) => tubDoes(order[i]) === 'float').length !== 2 && rnd() < 0.5);
+  const first = rnd() < 0.5 ? 'float' : 'sink'; const asks = [first, first === 'float' ? 'sink' : 'float', rnd() < 0.5 ? 'float' : 'sink'];
+  return [0, 1, 2].flatMap((n) => { const things = shuffle(rnd, order.slice(0, n * 2 + 2)); return [{ thing: order[n * 2] }, { thing: order[n * 2 + 1] }, { things, ask: asks[n], want: things.filter((t) => tubDoes(t) === asks[n]) }]; });
+}
+export function tubSay(sign, q, what = null, last = false) {
+  const name = (t) => TUB_THINGS[t][0]; const does = (t) => (tubDoes(t) === 'float' ? 'floats' : 'sinks'); const t = q && q.thing;
+  if (sign === 'ask') return q.thing ? `Here is the ${name(t)}. Will it float, or will it sink? Put the star where you think it will go.` : `Now you know! Tap ${q.want.length === 1 ? 'the one that' : 'all the things that'} ${q.ask}${q.want.length === 1 ? 's' : ''}.`;
+  if (sign === 'guessed') return `You guess that it will ${what}. Now tap the ${name(t)}, and try it!`;
+  if (sign === 'first') return `Guess first! Will the ${name(t)} float, or will it sink?`;
+  if (sign === 'tried') return tubDoes(t) === what ? `Look! The ${name(t)} ${does(t)}, just as you guessed.` : `Look! The ${name(t)} ${does(t)}. You made a guess, you tried it, and now you know.`;
+  if (sign === 'hit') return `Yes! The ${name(what)} ${does(what)}.${last ? ' You found them all!' : ''}`;
+  if (sign === 'miss') return `The ${name(what)} ${does(what)}. Which ${q.want.length === 1 ? 'one' : 'things'} ${q.ask}${q.want.length === 1 ? 's' : ''}?`;
+  return 'You guessed, you tried, and you found out!';
+}
+// ---------- Build It Together (pass RC, GB; Good friends and good health, pre-K 4: the lesson Play with a plan) ----------
+// In plain terms: friends make a plan, and the plan says who does each part. Each friend holds up a card with a picture of her part. When the child is ready
+// the cards turn over, and the voice asks whose part it is now. Two friends first, then three. In the third and the last plan a friend has a new
+// idea and asks, as the lesson says to, and the friends agree on the new plan, so the old plan is not the answer any more. After a miss the cards
+// turn back for a look. Five plans, each finished together.
+export const PLAN_JOBS = {
+  house: { open: "Let's build a house!", over: 'The house is done.', parts: [['walls', 'builds the walls', 'build the walls'], ['roof', 'builds the roof', 'build the roof']] },
+  tea: { open: "Let's play tea party!", over: 'The tea party is ready.', parts: [['teapot', 'pours the tea', 'pour the tea'], ['cup', 'passes the cups', 'pass the cups']] },
+  bus: { open: "Let's play bus!", over: 'Off goes the bus.', parts: [['bus', 'drives the bus', 'drive the bus'], ['bell', 'rings the bell', 'ring the bell']] },
+  pizza: { open: "Let's play pizza shop!", over: 'The pizza is ready.', parts: [['pizza', 'makes the pizza', 'make the pizza'], ['plate', 'brings the plates', 'bring the plates'], ['cup', 'passes the cups', 'pass the cups']] },
+  picture: { open: "Let's make one big picture!", over: 'The picture is done.', parts: [['sun', 'draws the sun', 'draw the sun'], ['tree', 'draws the tree', 'draw the tree'], ['flower', 'draws the flower', 'draw the flower']] },
+};
+export const PLAN_FRIENDS = ['bear', 'rabbit', 'cat'];
+export function planRounds(round) {
+  const rnd = lcgRandom(round * 52021 + 47); const jobs = [...shuffle(rnd, ['house', 'tea', 'bus']), ...shuffle(rnd, ['pizza', 'picture'])];
+  return jobs.map((job, i) => { const parts = PLAN_JOBS[job].parts.map((p) => p[0]); const friends = PLAN_FRIENDS.slice(0, parts.length); const first = shuffle(rnd, parts); let plan = first; let change = null;
+    if (i === 2 || i === 4) { const [a, b] = shuffle(rnd, friends.map((_, n) => n)); plan = first.slice(); plan[a] = first[b]; plan[b] = first[a]; change = { who: a, other: b }; }
+    return { job, friends, first, plan, change, asks: shuffle(rnd, parts) }; });
+}
+const planCap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const planPart = (q, id) => PLAN_JOBS[q.job].parts.find((p) => p[0] === id);
+const planList = (q, plan) => { const each = q.friends.map((f, i) => `${planCap(f)} ${planPart(q, plan[i])[1]}`); return each.length === 2 ? `${each[0]}, and ${each[1]}.` : `${each[0]}, ${each[1]}, and ${each[2]}.`; };
+// What a tap on a friend does: the friend whose part it is in the plan as it stands now, or not.
+export function planTry(q, part, friend) { return q.plan[friend] === part ? 'right' : 'wrong'; }
+export function planSay(sign, q, part = null, friend = 0) {
+  if (sign === 'ask') return `${PLAN_JOBS[q.job].open} ${planList(q, q.first)}`;
+  if (sign === 'change') { const { who, other } = q.change; return `${planCap(q.friends[who])} has a new idea, and asks, can I ${planPart(q, q.plan[who])[2]}? ${planCap(q.friends[other])} says okay! Now ${planList(q, q.plan)}`; }
+  if (sign === 'who') return `Who ${planPart(q, part)[1]}?`;
+  if (sign === 'right') return `Yes! ${planCap(q.friends[friend])} ${planPart(q, part)[1]}.`;
+  if (sign === 'wrong') return `That is not ${planCap(q.friends[friend])}\'s part. Look at the plan. Who ${planPart(q, part)[1]}?`;
+  if (sign === 'over') return `Yes! ${planCap(q.friends[friend])} ${planPart(q, part)[1]}. ${PLAN_JOBS[q.job].over} They did it together!`;
+  return 'Five plans, and everybody did a part. Hooray!';
 }
 // ---------- Keep Him Cool (pass RA, RG2; Looking at the world, kindergarten: the lesson Make some shade) ----------
 // In plain terms: the sun shines on a snowman, and he drips. The child picks one of three things and puts it in one of three places: on
@@ -113558,6 +113751,11 @@ export function lessonColorPages(passedIds, hasArt, pages) {
 // replace), and a course's two games are different kinds. The starter is open from the first day, and so is the first
 // game on a student's list, so there is always something to play.
 export const COURSE_GAMES = {
+  'science-pk4': ['tub-float'],   // pass RC (GB): In the Tub, after Guess, then try
+  'feelings-pk4': ['plan-together'],   // pass RC (GB): Build It Together, after Play with a plan
+  'counting-pk4': ['load-truck'],   // pass RC (GB): Load the Truck, after Show it to ten
+  'my-world-pk4': ['teddy-map'],   // pass RC (GB): Find Teddy, after Find it on a map
+  'stories-pk3': ['book-then-what'],   // pass RC (GB): Then What?, after What happens next?
   'fractions-intro': ['pairs-fractions'],   // pass MP (round one): Fraction twins plays the equal fractions this course teaches, and the times games went to Multiplication and division, where they had been swapped
   'numbers-1': ['dots-house', 'pairs-many', 'stall-numbers-1'],   // the house's nine dots (pass MA; it was pre-K 3's)
   'adding-1': ['jump-sums', 'balance-ten'],   // pass QV: a frog that hops on from the first number, which is counting on; it was music-1's second game

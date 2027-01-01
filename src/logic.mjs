@@ -3154,7 +3154,7 @@ export const GAMES = [
   { id: 'sense-psychology-k', kind: 'sense', title: 'Which Sense', sense: 'things', young: true, minGrade: 'K', after: 'my-brain-and-senses' },   // psychology K to 2 (pass GP): each thing belongs to one sense
   { id: 'turn-speech-k', kind: 'turn', title: 'Whose Turn Next', turn: 'friends', young: true, minGrade: 'K', after: 'my-turn-and-kind-words' },   // speech K to 2 (pass GT): the circle is the rule
   { id: 'spot-arts-k', kind: 'spot', title: 'Spot It', spot: 'scenes', young: true, minGrade: 'K', after: 'lines-shapes-and-colors' },   // art and music K to 2 (pass GE): find the line, shape or color a voice asks for   // economics K to 2 (pass FV): count out the exact price   // computer science K to 2 (pass FS): the child programs the robot
-  { id: 'pairs-first-steps', kind: 'pairs', title: 'Look Closely', pairs: 3, pics: 'first-steps', young: true, after: ['bigger-and-smaller', 'reading-a-picture-graph'] },   // Numbers, sizes and time since pass RC (First Steps', pass ML): matching is the rule, dealt from its own lessons' pictures
+  { id: 'pairs-first-steps', kind: 'pairs', title: 'Look Closely', pairs: 3, pics: 'first-steps', young: true, after: ['match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids'] },   // Shapes, patterns and matching (pass ML, First Steps then): matching is the rule, dealt from its own lessons' pictures. Bigger and smaller left the list with its course in pass RC
   { id: 'dots-boat', kind: 'dots', title: 'Boat', shape: 'boat' },
   { id: 'pairs-more', kind: 'pairs', title: 'More Pairs', pairs: 4 },
   { id: 'sort-color', kind: 'sort', title: 'Red and Blue', by: 'color', after: 'red-and-blue' },
@@ -3170,7 +3170,7 @@ export const GAMES = [
   { id: 'walk-tech-1', kind: 'walk', title: 'Walk It Again', walk: 'again', young: true, minGrade: '1', after: 'steps-that-come-back' },
   { id: 'pairs-health-1', kind: 'pairs', title: 'Healthy Pairs', pairs: 4, pics: 'healthy', young: true, minGrade: '1' },   // My body, my feelings, my choices (pass QX, engineer YK): a golf ball and a tennis ball are not a pair
   { id: 'spot-arts-1', kind: 'spot', title: 'Spot the Design', spot: 'design', young: true, minGrade: '1', after: 'look-and-find' },   // Making art on purpose (pass QX, engineer YJ): find the big one, the small one and the one with a color of its own
-  { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1', after: ['the-comanche', 'the-bluebonnet-legend', 'the-lone-star'] },   // Stories of Texas since pass RC (pass QW, engineer XL): the Texas flag and the flag of Chile are not a pair
+  { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1', after: ['symbols-of-our-country', 'america-the-beautiful'] },   // Stories of America (pass QW, engineer XL). The three flags left with What the Texas flag says in pass RC; until then: the Texas flag and the flag of Chile are not a pair
   { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K', after: 'who-and-where-k' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
   { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
   { id: 'jump-sums', kind: 'jump', title: 'Frog Jumps: Sums', jump: 'sums', young: true, minGrade: '1', after: 'adding-to-20' },
@@ -4752,9 +4752,8 @@ export function insidePolygon(points, x, y) {
 // random numbers (makeRng), the same board for the same round on every device; the rules test deals hundreds of them.
 export const PAIR_PICS = {
   'first-steps': {
-    // The pictures of Bigger and smaller, and the fish of Reading a picture graph. The turtle, the frog and the four solids left in pass RC, since the
-    // lessons that draw them stayed in Shapes, patterns and matching when this game went to Numbers, sizes and time.
-    pics: ['pic:whale', 'pic:fish', 'pic:duck', 'pic:bear', 'pic:fox', 'pic:rabbit', 'pic:cat', 'pic:snail', 'pic:owl', 'pic:bee', 'shape:triangle', 'shape:circle'],
+    // The bee left in pass RC, with Bigger and smaller, the one lesson that drew it.
+    pics: ['pic:whale', 'pic:fish', 'pic:turtle', 'pic:frog', 'pic:duck', 'pic:bear', 'pic:fox', 'pic:rabbit', 'pic:cat', 'pic:snail', 'pic:owl', 'shape:triangle', 'shape:circle', 'solid:cube', 'solid:sphere', 'solid:cone', 'solid:cylinder'],
     almost: [['pic:fox', 'pic:cat'], ['pic:whale', 'pic:fish']],
   },
   // Little Word Pairs (pass QU, engineer C), the game of Say It, Draw It, Write It: the pictures of Little words, big jobs. Two pictures of every board
@@ -4769,12 +4768,11 @@ export const PAIR_PICS = {
     pics: ['civic:hth.golf', 'civic:hth.tennis', 'civic:hth.slow', 'civic:hth.fast', 'civic:hth.cuke', 'civic:hth.celery', 'civic:hth.shoes', 'civic:hth.helmet', 'civic:hth.vest', 'civic:hth.mittens'],
     almost: [['civic:hth.golf', 'civic:hth.tennis'], ['civic:hth.slow', 'civic:hth.fast'], ['civic:hth.cuke', 'civic:hth.celery']],
   },
-  // Symbol Pairs (pass QW, engineer XL), the game of Stories of Texas since pass RC: pictures its lessons' lines draw. Each board holds two that are easy to
-  // mix up: two flags with one star, or two flags of red, white and blue. The bell, the statue, the eagle and the song's four views stayed behind with
-  // their lessons in Stories of America; the bluebonnet, the doll, the tipi and the Comanche family's animals took their place.
+  // Symbol Pairs (pass QW, engineer XL), the game of Stories of America: pictures its lessons' lines draw. Each board holds the two that are easy to mix up,
+  // two big views of the land, a field of grain and the sea. The Texas flag, the flag of Chile and ours left in pass RC with the lesson that draws them.
   symbols: {
-    pics: ['civic:one.tx', 'civic:one.us', 'civic:one.cl', 'civic:leg.flower', 'civic:leg.doll', 'civic:leg.blue', 'civic:plains.tipi', 'civic:plains.horse', 'civic:plains.dog', 'civic:plains.herd'],
-    almost: [['civic:one.tx', 'civic:one.cl'], ['civic:one.us', 'civic:one.tx']],
+    pics: ['civic:sym.bell', 'civic:sym.statue', 'civic:sym.eagle', 'civic:song.grain', 'civic:song.mountains', 'civic:song.sea', 'civic:song.skies'],
+    almost: [['civic:song.grain', 'civic:song.sea']],
   },
   // Long Ago Pairs (pass QX, engineer YA), the game of Stories from long ago: pictures its lessons' lines draw. Two of every board are easy to mix up: a longhouse and
   // a house of clay, a pot and the same pot black from the fire, or a hide and a shoe made of hide.
@@ -6619,8 +6617,10 @@ export function subjectPath(subject) {
 // Since pass RC (Mikey's answer to Q172), where one long course was cut into parts (COURSE_SPLITS' whole rows, courseParts):
 //   - The parts of one subject count as one course for what opens next: nothing past them opens until the last is finished, as nothing did while they
 //     were one. Finishing one part opens the next part, where the child does not have it.
-//   - From pre-K, the next grade's parts in the subject open together, as they did when they were one: finishing pre-K 4 math opens Counting to 100 and
-//     Shapes, measuring and sorting. And a pre-K finish never opens an elective, so a child who finishes pre-K 4's art is not given kindergarten's.
+//   - The parts of the course that comes next open together, as they did when they were one: finishing pre-K 4 math opens Counting to 100 and Shapes,
+//     measuring and sorting, and finishing kindergarten reading opens both halves of grade 1's reading. It is the row that says so (whole), so an older
+//     split still opens its first half alone: finishing Counting opens Numbers to 120 and not Adding and subtracting to 20 (RULES-AUDIT section 8).
+//   - A pre-K finish never opens an elective, so a child who finishes pre-K 4's art is not given kindergarten's.
 //   - A pre-K part that was whole before the cut opens nothing at the child's next round, or a kindergartner who finished pre-K long ago would find four
 //     more courses switched on at once. It opens its next one when another part of its old course is finished, so a child who was halfway loses nothing.
 // Every other path opens exactly as it did.
@@ -6656,7 +6656,7 @@ export function coursesToUnlock(events) {
     const waits = COURSE_SPLITS.some((s) => { const a = getCourse(s.to); return a.subject === c.subject && a.grade === c.grade && splitWithin(s) && (grade(next) > grade(c) || (parts.includes(s.to) && !parts.includes(next.id))) && half(s); });
     if (waits || (isPreK(c) && next.elective && !c.elective)) continue;
     out.push(next.id);
-    if (isPreK(c) && grade(next) > grade(c)) out.push(...courseParts(next.id).filter((x) => getCourse(x).subject === next.subject && !enabled.includes(x) && !out.includes(x) && !courseTurnedOff(events, x)));
+    if (!parts.includes(next.id)) out.push(...courseParts(next.id).filter((x) => getCourse(x).subject === next.subject && !enabled.includes(x) && !out.includes(x) && !courseTurnedOff(events, x)));
   }
   return out;
 }
@@ -111656,11 +111656,14 @@ export function gatingPrerequisites(moduleId, enabledIds) {
 }
 
 export function moduleStatuses(progress, enabledIds) {
+  const through = (id) => !!progress.perModule[id] && (progress.perModule[id].passed || progress.perModule[id].movedPast);   // moved past counts for the gate (pass LQ)
+  const neighborWas = Object.assign({}, ...COURSE_SPLITS.map((s) => s.was || {}));
   return MODULES.map((m) => {
     if (progress.perModule[m.id].mastered) return { id: m.id, status: 'mastered' };
     if (progress.perModule[m.id].passed) return { id: m.id, status: 'passed' }; // unlocked the next module; the star waits for another day
     if (progress.unlockedIds.includes(m.id)) return { id: m.id, status: 'available' }; // an educator opened it by hand
-    const ready = gatingPrerequisites(m.id, enabledIds).every((id) => progress.perModule[id] && (progress.perModule[id].passed || progress.perModule[id].movedPast));   // moved past counts for the gate (pass LQ)
+const gates = gatingPrerequisites(m.id, enabledIds);
+    const ready = gates.every(through) || !!neighborWas[m.id] && through(neighborWas[m.id]) && gates.every((id) => through(id) || !(m.requires || []).includes(id));   // the lesson that stood before it until its course was cut is as good a way in as the one that does now
     return { id: m.id, status: ready ? 'available' : 'locked' };
   });
 }
@@ -111696,15 +111699,17 @@ export function makeCoursesEnabledEvent(courseIds, at) {
 // both courses, and nothing is written into it. A course split later adds its row here, and the rules test holds what each kind of student sees.
 // civics-1 gave its symbols lesson to history-1 in pass QW, and civics-k gave Columbus, Washington and the Texas leaders to history-k in pass QX.
 // The rows marked whole are pass RC's (Mikey's answer to Q172: smaller courses, evenly cut). There the two really were one course until then, so what a
-// record says of the old one is true of every part: courseParts, below, reads them together, and what opens next waits for all of them (coursesToUnlock).
+// record says of the old one is true of every part: courseParts, below, reads them together, they open together, and what opens next waits for all of them
+// (coursesToUnlock). was, on a row, names a lesson whose place in line changed when the lesson before it went to the other part, and that old neighbor: a child
+// who has passed the old neighbor had the lesson open, so it stays open (moduleStatuses; RULES-AUDIT: an open lesson never locks).
 export const COURSE_SPLITS = [
   { from: 'numbers-1', to: 'adding-1' }, { from: 'civics-1', to: 'history-1' }, { from: 'civics-k', to: 'history-k' },
   { from: 'very-first-steps-pk3', to: 'counting-pk3', whole: true }, { from: 'very-first-steps-pk3', to: 'feelings-pk3', whole: true }, { from: 'very-first-steps-pk3', to: 'science-pk3', whole: true }, { from: 'very-first-steps-pk3', to: 'my-world-pk3', whole: true }, { from: 'very-first-steps-pk3', to: 'arts-pk3', whole: true },
   { from: 'listen-and-point-pk3', to: 'sounds-pk3', whole: true }, { from: 'listen-and-point-pk3', to: 'stories-pk3', whole: true },
   { from: 'first-steps-pk', to: 'counting-pk4', whole: true }, { from: 'first-steps-pk', to: 'feelings-pk4', whole: true }, { from: 'first-steps-pk', to: 'science-pk4', whole: true }, { from: 'first-steps-pk', to: 'my-world-pk4', whole: true }, { from: 'first-steps-pk', to: 'arts-pk4', whole: true },
   { from: 'first-sounds-pk', to: 'talking-pk4', whole: true }, { from: 'first-sounds-pk', to: 'letters-pk4', whole: true }, { from: 'first-sounds-pk', to: 'stories-pk4', whole: true },
-  { from: 'counting-k', to: 'shapes-k', whole: true },
-  { from: 'letters-k', to: 'words-k', whole: true },
+  { from: 'counting-k', to: 'shapes-k', whole: true, was: { 'coins-k': 'picture-graphs-k' } },
+  { from: 'letters-k', to: 'words-k', whole: true, was: { 'tracing-small-letters': 'vowel-sounds-k', 'wait-for-the-last-sound': 'trace-small-tall' } },
   { from: 'reading-1', to: 'reading-1b', whole: true },
   { from: 'history-1', to: 'texas-1', whole: true },
 ];
@@ -113449,8 +113454,7 @@ export const COURSE_GAMES = {
   'history-k': ['pairs-history-k'],   // pass QX: pictures of the course's homes, tools and old stories, two of every board easy to mix up
   'civics-1': ['path-goods'],
   'arts-1': ['spot-arts-1'],   // pass QX: what stands out, by its size or by a color of its own
-  'history-1': [],   // none since pass RC, when Symbol Pairs went to Stories of Texas: a game of its own is to come
-  'texas-1': ['pairs-history-1'],   // pass RC: it went with What the Texas flag says, whose two flags with one star are its hardest pair
+  'history-1': ['pairs-history-1'],   // pass QW: pictures of the course's symbols, two of every board easy to mix up
   'civics-2': ['jump-differences'],
   'music-1': ['maze-big', 'drum-music-1'],
   'music-4': ['pairs-music'],
@@ -113504,8 +113508,7 @@ export const COURSE_GAMES = {
   'tech-7': ['sprint-tech-7'],
   'civics-3': ['map-continents', 'sprint-civics-3'],
   'science-2': ['pairs-more'],
-  'first-steps-pk': ['dots-fish'],   // the Fish since pass MM: ten dots, as Connect the Dots counts to ten and names a fish
-  'counting-pk4': ['pairs-first-steps'],   // pass RC: Look Closely went with Bigger and smaller, whose pictures it deals
+  'first-steps-pk': ['pairs-first-steps', 'dots-fish'],   // the Fish since pass MM: ten dots, as Connect the Dots counts to ten and names a fish
   'arts-pk4': ['drum-first-steps'],   // pass RC: Drum It Back went with Copy the beat
   'first-sounds-pk': ['hitch-first-sounds'],
   'letters-pk4': ['spot-first-sounds'],   // pass RC: Find the Letter went with Big letters and the three tracing lessons
@@ -113521,10 +113524,9 @@ export const COURSE_GAMES = {
 // The games that went from one course to another (pass RA, engineer RG1). In plain terms: a game belongs to the course that teaches its
 // rule, so now and then one moves, and a child who had it open where it was keeps it (keptGames, below). COURSE_GAMES, above, says
 // where each game is now, and its after, in GAMES, names the lesson it plays there; a row here is only what was. A game that goes to
-// another course takes a row in the same change. The first three moved in passes QV and QZ, the next three in pass RA, and the last seven in
+// another course takes a row in the same change. The first three moved in passes QV and QZ, the next three in pass RA, and the last five in
 // pass RC, each with the lesson it plays when its course was cut. from is the course a child had it in, and a course cut since then is read
-// whole (courseParts), since the game waited for all of it. after, on a row, is the lessons the game named there, where it names others now: a
-// child who had passed those had it open, and keeps it.
+// whole (courseParts), since the game waited for all of it.
 export const GAME_MOVES = [
   { game: 'jump-sums', from: 'music-1', to: 'adding-1' },
   { game: 'pairs-shapes', from: 'letters-k', to: 'psychology-k' },
@@ -113537,10 +113539,8 @@ export const GAME_MOVES = [
   { game: 'catch-circles', from: 'counting-k', to: 'shapes-k' },
   { game: 'set-cups', from: 'very-first-steps-pk3', to: 'counting-pk3' },
   { game: 'drum-first-steps', from: 'first-steps-pk', to: 'arts-pk4' },
-  { game: 'pairs-first-steps', from: 'first-steps-pk', to: 'counting-pk4', after: ['match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'bigger-and-smaller'] },
   { game: 'spot-first-sounds', from: 'first-sounds-pk', to: 'letters-pk4' },
   { game: 'swap-letters-k', from: 'letters-k', to: 'words-k' },
-  { game: 'pairs-history-1', from: 'history-1', to: 'texas-1', after: ['symbols-of-our-country', 'america-the-beautiful', 'the-lone-star'] },
 ];
 // The starters belong to no course and are open from the first day: the Star for young learners, and Pong from grade 2 up
 // (pass MC), so an older student always has a game to play while every course keeps one of its own to unlock.
@@ -113623,8 +113623,7 @@ export function courseGameOpen(progress, course) {
 // moves takes a row in GAME_MOVES, and this keeps it for every child who had earned it. progress is handed in where it is worked out already.
 export function keptGames(events, enrolled = null, progress = deriveProgress(events)) {
   const played = new Set(activeEvents(events).filter((e) => e.type === 'played' && e.game).map((e) => e.game));
-  return GAME_MOVES.filter((m) => (!enrolled || enrolled.has(m.from)) && (played.has(m.game) || courseParts(m.from).every((id) => courseGameOpen(progress, getCourse(id)))
-    || !!m.after && m.after.every((id) => progress.passedIds.includes(id)))).map((m) => m.game);
+  return GAME_MOVES.filter((m) => (!enrolled || enrolled.has(m.from)) && (played.has(m.game) || courseParts(m.from).every((id) => courseGameOpen(progress, getCourse(id))))).map((m) => m.game);
 }
 // Which games on a student's list are open: the starters, the list's first game when it may open on day one, the maze that is open from
 // day one, every young game whose lessons are each passed once (GAME_SWITCHES), every game of a course whose games are open

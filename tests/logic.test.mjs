@@ -20797,7 +20797,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   const withPic = L.setStudentPicture(L.addStudent(L.emptyRoster(), 'S-7', 't', { level: 'elementary' }).roster, 'S-7', 'owl');
   ok('a picture can be added later, with a default colour', L.findStudent(withPic, 'S-7').picture === 'owl' && L.findStudent(withPic, 'S-7').tint === 'sun');
   ok('a picture can be removed again', L.findStudent(L.setStudentPicture(withPic, 'S-7', null), 'S-7').picture === null);
-  ok('a level narrows recommendations to its band', JSON.stringify(L.recommendedCourseIds([L.makeCoursesEnabledEvent([], 't')], 'early')) === '["first-steps-pk","first-sounds-pk"]');
+  ok('a level narrows recommendations to its band', JSON.stringify(L.recommendedCourseIds([L.makeCoursesEnabledEvent([], 't')], 'early')) === JSON.stringify(cutParts('first-steps-pk', 'first-sounds-pk')));
   // The band under a name on the login screen only moves up when everything below it is mastered.
   { const early = L.getCourse('counting-k').modules.map((m) => m.id);
     const assigned = [L.makeCoursesEnabledEvent(['counting-k', 'fractions-intro'], '2026-09-15T09:00:00.000Z')];
@@ -21309,7 +21309,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   const rep = L.buildReport('Sam R.', [att('count-to-5', '2026-09-01T10:00:00.000Z', 5)]);
   const text = L.summaryParagraph(rep);
   ok('the summary opens with the readable name', text.startsWith('Sam R. has mastered'));
-  ok('it counts every assigned course, not one grade at a time', text.includes('1 of 25 in Kindergarten math') && text.includes('in third grade math') && text.includes('pre-K 4 math') && text.includes('first grade math'));
+  ok('it counts every assigned course, not one grade at a time', text.includes('1 of 25 in Kindergarten math') && text.includes('in third grade math') && text.includes(`0 of 137 in ten pre-K 4 courses`) && text.includes('first grade math'));
   ok('grades are spoken the way a person would say them', text.includes('Kindergarten') && text.includes('third grade') && !text.includes('Grade 3'));
   ok('confidence is described in words, never as a raw score', /Confidence is strongest|ground to make up|steady across the board|not been enough practice/.test(text) && !/score of \d|\d out of 5/.test(text));
   ok('reflections are reported in a plain sentence', text.includes('No reflection questions have been answered yet'));
@@ -21322,7 +21322,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
 { await (async () => {
   ok('an elective band shows its short names: Kinder on a fold, KG in a row', L.electiveBand('K').title === 'Kinder to Grade 2' && L.courseLabel(L.getCourse('speech-k')).includes('(KG to Grade 2 - Speech)') && L.courseGradeLabel(L.getCourse('speech-k')) === 'Kinder to Grade 2' && L.courseLabel(L.getCourse('speech-3')).includes('(Grades 3 to 5 - Speech)'));
   ok('a course label leads with its name', L.courseLabel(L.getCourse('fractions-intro')) === 'Fractions (Grade 3 - Math)');
-  ok('kindergarten is abbreviated', L.courseLabel(L.getCourse('counting-k')) === 'Counting (KG - Math)');
+  ok('kindergarten is abbreviated', L.courseLabel(L.getCourse('counting-k')) === 'Counting to 100 (KG - Math)');
   ok('grades read naturally in a sentence', L.gradeInSentence('K') === 'Kindergarten' && L.gradeInSentence('3') === 'third grade');
   ok('a brand new student is recommended the earliest grade only', L.recommendedCourseIds([L.makeCoursesEnabledEvent([], 't')]).every((id) => L.getCourse(id).grade === 'PK4'));
   const rec = L.recommendedCourseIds([L.makeCoursesEnabledEvent(['fractions-intro'], 't')]);
@@ -21337,11 +21337,11 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   const att = (moduleId, at, correct, total) => ({ type: 'attempt_completed', at, startedAt: at, moduleId, seed: 1, core: [], review: null, coreCorrect: correct, coreTotal: total || 5 });
   const events = [att('count-to-5', '2026-09-01T10:00:00.000Z', 5), att('count-to-10', '2026-09-02T10:00:00.000Z', 5), att('tracing-numbers', '2026-09-02T10:30:00.000Z', 5), att('tracing-shapes', '2026-09-02T10:40:00.000Z', 5), att('one-more-one-less', '2026-09-02T11:00:00.000Z', 5), att('joining-and-taking-away', '2026-09-02T12:00:00.000Z', 5), att('comparing-numbers', '2026-09-02T13:00:00.000Z', 5), att('shapes', '2026-09-02T14:00:00.000Z', 5), att('counting-by-tens', '2026-09-02T15:00:00.000Z', 5), att('longer-and-heavier', '2026-09-02T16:00:00.000Z', 5), att('sorting', '2026-09-02T17:00:00.000Z', 5), att('solids', '2026-09-02T18:00:00.000Z', 5), att('making-ten', '2026-09-02T19:00:00.000Z', 5), att('more-and-fewer-10', '2026-09-02T19:30:00.000Z', 5), att('eleven-to-twenty', '2026-09-02T20:10:00.000Z', 5), att('to-twenty-and-back', '2026-09-02T20:20:00.000Z', 5), att('heavier-and-holds-more', '2026-09-02T20:30:00.000Z', 5), att('coins-k', '2026-09-02T19:30:00.000Z', 5), att('picture-graphs-k', '2026-09-02T19:30:00.000Z', 5), att('ways-to-make-k', '2026-09-02T19:30:00.000Z', 5), att('count-to-100', '2026-09-02T19:30:00.000Z', 5), att('trace-11-to-20', '2026-09-02T19:30:00.000Z', 5), att('quick-to-5', '2026-09-02T19:30:00.000Z', 5), att('shapes-in-the-room', '2026-09-02T19:30:00.000Z', 5), att('shapes-make-shapes', '2026-09-02T19:30:00.000Z', 5), att('fraction-meaning', '2026-09-03T10:00:00.000Z', 2)];
   const tr = L.buildTranscript('S-1042', events);
-  ok('a course with every module mastered is listed as completed', tr.completed.length === 1 && tr.completed[0].id === 'counting-k');
+  ok('a course with every module mastered is listed as completed', tr.completed.map((c) => c.id).sort().join() === 'counting-k,shapes-k');
   ok('a course part way through is listed separately', tr.inProgress.length === 1 && tr.inProgress[0].id === 'fractions-intro');
   ok('a course never opened is left off the transcript entirely', ![...tr.completed, ...tr.inProgress].some((c) => c.id === 'letters-k'));
   ok('the transcript records when a course was completed', typeof tr.completed[0].completedAt === 'string');
-  ok('the transcript keeps courses that are no longer switched on', L.buildTranscript('S', [...events, L.makeCoursesEnabledEvent([], '2026-09-04T10:00:00.000Z')]).completed.length === 1);
+  ok('the transcript keeps courses that are no longer switched on', L.buildTranscript('S', [...events, L.makeCoursesEnabledEvent([], '2026-09-04T10:00:00.000Z')]).completed.length === 2);
   ok('a course switched off is marked as such', L.buildTranscript('S', [...events, L.makeCoursesEnabledEvent([], '2026-09-04T10:00:00.000Z')]).completed[0].stillAssigned === false);
   ok('transcript courses run beginner to advanced', L.buildTranscript('S', [att('count-to-5', 't1', 5), att('fraction-meaning', 't2', 5)]).inProgress.every((c, i, list) => i === 0 || L.GRADES.indexOf(list[i - 1].grade) <= L.GRADES.indexOf(c.grade)));
   ok('the transcript states plainly that it holds no personal information', tr.note.includes('no personal information'));
@@ -21629,7 +21629,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   ok('"1st grade" and "first grade" find the same courses', JSON.stringify(L.COURSES.filter((c) => L.matchesCourseSearch(c, '1st grade')).map((c) => c.id)) === JSON.stringify(L.COURSES.filter((c) => L.matchesCourseSearch(c, 'first grade')).map((c) => c.id)) && L.COURSES.some((c) => L.matchesCourseSearch(c, '1st grade')));
   ok('"first peoples" still finds kindergarten\'s history course, and "first grade" does not (pass QX)', L.matchesCourseSearch(L.getCourse('history-k'), 'first peoples') && !L.matchesCourseSearch(L.getCourse('history-k'), 'first grade') && L.matchesCourseSearch(L.getCourse('numbers-1'), 'First grade math'));
   ok('"math" finds every math course', L.COURSES.filter((c) => L.matchesCourseSearch(c, 'math')).length === L.COURSES.filter((c) => c.subject === 'Math').length);
-  ok('"kinder reading" narrows to kindergarten reading', L.COURSES.filter((c) => L.matchesCourseSearch(c, 'kinder reading')).map((c) => c.id).join() === 'letters-k,stories-k,writing-k');
+  ok('"kinder reading" narrows to kindergarten reading', L.COURSES.filter((c) => L.matchesCourseSearch(c, 'kinder reading')).map((c) => c.id).join() === 'letters-k,words-k,stories-k,writing-k');
   ok('a word from a title works too', L.COURSES.filter((c) => L.matchesCourseSearch(c, 'fractions')).map((c) => c.id).includes('fractions-intro'));
   ok('an empty search matches everything', L.COURSES.every((c) => L.matchesCourseSearch(c, '  ')));
   ok('"pre k" typed as two words finds the pre-K courses, and "pr" already does', L.COURSES.filter((c) => L.matchesCourseSearch(c, 'pre k')).every((c) => c.grade.startsWith('PK')) && L.COURSES.filter((c) => L.matchesCourseSearch(c, 'pre k')).length === L.COURSES.filter((c) => c.grade.startsWith('PK')).length && L.COURSES.filter((c) => L.matchesCourseSearch(c, 'pr')).some((c) => c.grade.startsWith('PK')));

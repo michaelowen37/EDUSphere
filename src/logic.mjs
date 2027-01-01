@@ -3335,6 +3335,12 @@ export const GAMES = [
   // RG3 (pass RA): a guess tested on a ramp, and a parade led by a map and its key.
   { id: 'ramp-science-1', kind: 'ramp', title: 'How Far Will It Go?', young: true, minGrade: '1', after: 'say-it-then-test-it' },
   { id: 'parade-civics-k', kind: 'parade', title: 'Lead the Parade', young: true, minGrade: 'K', after: 'maps-and-globes' },
+  // GA (pass RC): five games for the pre-K 3 courses that had none.
+  { id: 'sort-my-world', kind: 'sort', title: 'Put It Back', by: 'place', young: true, after: 'clean-up-time' },   // My family and my school: every thing has a place where it goes, so everyone can find it
+  { id: 'face-feelings', kind: 'face', title: 'Find the Feeling', face: 'put', young: true, after: 'four-feelings' },   // Feelings, friends and staying healthy: a tear, a big smile, eyebrows that squeeze down or wide-open eyes show how somebody feels
+  { id: 'drum-moves', kind: 'drum', title: 'Copy the Moves', drum: 'moves', young: true, after: 'move-in-order' },   // Paint, sing and move: first watch, and then do the same moves in the same order, one more each time
+  { id: 'spot-animals', kind: 'spot', title: 'Hide and Seek', spot: 'animals', young: true, after: 'animal-sounds' },   // Rhymes, sounds and first letters: when you hear a sound, you can tell which animal is near
+  { id: 'push-science', kind: 'push', title: 'Push It or Pull It', young: true, after: 'push-and-pull' },   // Look, ask and try: a push moves a thing away from you, and a pull brings it toward you
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3369,6 +3375,8 @@ export const FUN_FIRST = ['pong', 'ship', 'catch', 'jump', 'path', 'maze', 'dots
   'ten',
   // RG2 (pass RA)
   'shade',
+  // GA (pass RC)
+  'push',
   // RG3 (pass RA)
   'ramp', 'parade'];
 // Since pass MC a list may say which games are allowed to lead (canLead): the front of the list is the game that opens on day
@@ -3540,7 +3548,12 @@ const INTROS = {
     { say: 'When they do not match, they turn back over, so remember where they were. Find every pair to win.', act: 'look' },
   ],
   // RG2 (pass RA). The welcome's round sorts red from yellow first (DEMO_SHOWS), as its second line says.
-  sort: (g) => (g.by === 'again' ? [
+  sort: (g) => (g.by === 'place' ? [   // GA (pass RC). The welcome's room has blocks and books to put away (DEMO_SHOWS), as its second line says.
+    { say: `Welcome to ${spokenTitle(g.title)}! It is clean-up time, and every thing has a place where it goes.`, act: 'look' },
+    { say: 'The blocks go in the box, and the books go on the shelf. Drag each thing to its place.', act: 'drag', picks: ['block', 'book'] },
+    { say: 'When the room is clean, a friend wants something. Tap the place where it is.', act: 'look' },
+    { say: 'Need to hear it again? Tap the speaker next to the words.', act: 'replay' },
+  ] : g.by === 'again' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you sort the same things in two ways.`, act: 'look' },
     { say: 'First, sort by color. Drag a red thing to the red box, and a yellow thing to the yellow box.', act: 'drag', picks: ['red', 'yellow'] },
     { say: 'When they are all sorted, mix them up. Then sort the same things a new way!', act: 'look' },
@@ -3597,7 +3610,13 @@ const INTROS = {
     { say: 'Four friends sit in a circle, and the friend with the talking stick is talking.', act: 'look' },
     { say: 'Follow the arrow around the circle, and tap the friend whose turn is next.', act: 'tap' },
   ],
-  spot: (g) => (g.spot === 'letters' ? [
+  spot: (g) => (g.spot === 'animals' ? [   // GA (pass RC)
+    { say: `Welcome to ${spokenTitle(g.title)}! The animals are going to hide, and each one has a sound of its own.`, act: 'look' },
+    { say: 'Watch where they hide. Then listen for a sound.', quiet: 'Watch where they hide. Then look for the animal the words ask for.', act: 'look', ask: 'after' },
+    { say: 'Who made that sound? Tap the bush where that animal is.', quiet: 'Tap the bush where that animal is.', act: 'tap' },
+    { say: 'If it is a different animal, it peeks out and tells you its own sound.', quiet: 'If it is a different animal, it peeks out, so you can try again.', act: 'look' },
+    { say: 'Need to hear the sound again? Tap the speaker next to the words.', act: 'replay' },
+  ] : g.spot === 'letters' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you know your letters by their shapes.`, act: 'look' },
     { say: 'Listen for the name of a letter.', quiet: 'Find the letter the words ask for.', act: 'look', ask: 'after' },
     { say: 'Then find that letter, and tap it.', act: 'tap' },
@@ -3784,12 +3803,17 @@ const INTROS = {
     { say: 'Five words appear for four seconds, and then they hide. Hold them in mind.', act: 'wait', ms: 4300, starts: true },
     { say: 'Then tap the one of the four words that was on the list.', act: 'tap' },
   ],
-  face: (g) => [
+  face: (g) => (g.face === 'put' ? [   // GA (pass RC)
+    { say: `Welcome to ${spokenTitle(g.title)}! Something happens to a friend, and you find the face that fits.`, act: 'look' },
+    { say: 'Listen to what happens, and look for the sign, like a tear or a big smile.', quiet: 'Look at what happens. Then look for the sign, like a tear or a big smile.', act: 'look', ask: 'after' },
+    { say: 'Then drag the face that fits up to your friend.', act: 'drag' },
+    { say: 'Need to hear it again? Tap the speaker next to the words.', act: 'replay' },
+  ] : [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you read how a face is feeling.`, act: 'look' },
     { say: 'Look at the eyebrows, the eyes and the mouth. You can drag the face down to its feeling.', act: 'drag' },
     { say: 'You can tap the word for the feeling.', act: 'tap' },
     { say: 'Or press its number on the keyboard. The numbers sit under the words.', act: 'key', keys: true },
-  ],
+  ]),
   filler: (g) => [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you catch filler words.`, act: 'look' },
     { say: 'A line from a talk has filler words in it, like um, like and you know. Tap every filler to strike it out.', act: 'taps', times: 2 },
@@ -3926,7 +3950,13 @@ const INTROS = {
     { say: 'A car that does not rhyme rolls back. When two cars are on, the train leaves.', act: 'look' },
     { say: 'Need to hear the word on the engine again? Tap the speaker next to the words.', act: 'replay' },
   ],
-  drum: (g) => (g.drum === 'band' ? [
+  drum: (g) => (g.drum === 'moves' ? [   // GA (pass RC). The first turn is one move, so one tap finishes it.
+    { say: `Welcome to ${spokenTitle(g.title)}! Your friend does the moves, and you copy them.`, act: 'look' },
+    { say: 'First, watch your friend until the moves stop.', act: 'look' },
+    { say: 'Now tap the picture of the same move.', act: 'tap' },
+    { say: 'Your friend adds one more move each time. Do them all in the same order.', act: 'look' },
+    { say: 'Need to see the moves again? Tap the speaker next to the words.', quiet: 'After a mix-up, your friend does the moves again.', act: 'replay' },
+  ] : g.drum === 'band' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you read the signs on a card and play them on a drum.`, act: 'look' },
     { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'beat', heard: true },
     { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3, heard: true },
@@ -3975,6 +4005,14 @@ const INTROS = {
     { say: 'Now tap the ramp, and watch it roll three times. Each mark shows where it stopped.', act: 'tap', same: true },
     { say: 'The marks stay down here, so look at them before your next guess.', act: 'look' },
     { say: 'Need to hear the question again? Tap the speaker next to the words.', act: 'replay' },
+  ],
+  // GA (pass RC): Push It or Pull It. The first toy needs one move, so one tap takes it home.
+  push: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! Every toy here wants to go home.`, act: 'look' },
+    { say: 'A push moves a toy away from your friend, and a pull brings it toward your friend.', act: 'look' },
+    { say: 'Look at where the little house is. Then tap the push or the pull that takes the toy there.', act: 'tap' },
+    { say: 'Some toys pick up a teddy on the way, so get the teddy first.', act: 'look' },
+    { say: 'Need to hear it again? Tap the speaker next to the words.', act: 'replay' },
   ],
   parade: (g) => [
     { say: `Welcome to ${spokenTitle(g.title)}! You lead the parade, and the map shows the way.`, act: 'look' },
@@ -4054,7 +4092,7 @@ export function gameItems(game, round, n = 3) {
     case 'fix': return deckRun(FIX_DECKS[game.deck], 'fix');
     case 'walk': return deckRun(ROBOT_DECKS[game.walk], 'walk');
     case 'teach': return deckRun(TEACH_DECKS[game.teach], 'teach');
-    case 'spot': return game.spot === 'letters' ? null : deckRun(spotScenes(game), 'spot');
+    case 'spot': return game.spot === 'animals' ? from(hideRounds(round), (q) => [q.bushes, q.calls]) : game.spot === 'letters' ? null : deckRun(spotScenes(game), 'spot');
     case 'buckets': return ruleDeck(game.rule) ? from(bucketDemoOrder(bucketChips(ruleDeck(game.rule), round)), (c) => c.t) : null;
     case 'pairs': { if (!game.deck || !PAIR_DECKS[game.deck]) return null; const cards = pairCards(game, round); const keys = []; for (const c of cards) if (!keys.includes(c.key)) keys.push(c.key); return keys.slice(0, n).map((k) => key(cards.filter((c) => c.key === k).map((c) => c.text).sort())); }
     case 'mix': return from(mixOrder(MIX_DECKS[game.deck], round));
@@ -4078,10 +4116,10 @@ export function gameItems(game, round, n = 3) {
     case 'set': return from(setRounds(round), (q) => q.who);       // GB: who sits on the blanket
     case 'steps': return from(stepsRounds(round), (q) => q.want);   // GB: the two things asked for, in order
     case 'shade': return from(shadeRounds(round), (q) => [q.sun, q.tray]);   // RG2 (pass RA)
-    case 'sort': return game.by === 'again' ? from(againRounds(round), (q) => q.things) : null;   // RG2 (pass RA)
+    case 'sort': return game.by === 'place' ? from(tidyRooms(round), (q) => [q.homes, q.things, q.want]) : game.by === 'again' ? from(againRounds(round), (q) => q.things) : null;   // RG2 (pass RA)
     case 'stat': return from(statRounds(round), (q) => [q.scores, q.ask]);
     case 'recall': return from(recallRounds(round), (q) => q.answer);
-    case 'face': return from(feelingRounds(round), (q) => q.answer);
+    case 'face': return game.face === 'put' ? from(feelFriends(round), (q) => [q.who, q.parts]) : from(feelingRounds(round), (q) => q.answer);
     case 'sense': return from(senseRounds(round), (q) => q.thing);
     case 'filler': return from(fillerRounds(round), (q) => q.tokens.map((t) => t.text).join(' '));
     case 'room': return from(roomRounds(round), (q) => q.line);
@@ -4097,6 +4135,7 @@ export function gameItems(game, round, n = 3) {
     case 'stall': return from(stallDay(round).orders);   // GD (pass QZ)
     case 'ten': return from(tenBuses(round), (q) => q.on);   // RG1 (pass RA)
     case 'ramp': return from([rampGame(round)], (q) => [q.thing.id, q.hills[0].marks]);   // RG3 (pass RA): one thing rolls all game
+    case 'push': return from(pushRounds(round), (q) => [q.toy, q.side, q.at, q.home, q.load]);   // GA (pass RC)
     case 'parade': return from(paradeTowns(round), (q) => [q.want, q.lots, q.shape]);   // RG3 (pass RA)
     case 'savejar': return from(savejarRounds(round), (q) => [q.what, q.goal, q.weekly]);
     case 'tool': return from(toolRounds(round), (q) => q.job);
@@ -4106,7 +4145,7 @@ export function gameItems(game, round, n = 3) {
     case 'cite': case 'gdp': case 'cause': case 'mythfact': return from({ cite: citeRounds, gdp: gdpRounds, cause: causeRounds, mythfact: mythfactRounds }[game.kind](round), (q) => q.text);
     // GC (pass QZ)
     case 'hitch': return from(hitchRounds(round), (q) => q.engine);
-    case 'drum': return game.drum === 'band' ? from(bandRounds(round), (q) => [q.signs, q.tempo]) : from(drumRounds(round));
+    case 'drum': return game.drum === 'moves' ? from(copyRounds(round), (q) => q.row) : game.drum === 'band' ? from(bandRounds(round), (q) => [q.signs, q.tempo]) : from(drumRounds(round));
     default: return null;
   }
 }
@@ -4148,7 +4187,7 @@ const DEMO_SHOWS = {
   parade: (game, round) => paradeTowns(round)[0].crosses,   // RG3 (pass RA): the words speak of a river in between
   stall: (game, round) => { const d = stallDay(round); return !stallFill(d.start, d.orders[0]).open; },   // GD (pass QZ): the first order needs no bundle opened, since the welcome speaks of opening after it
   shade: (game, round) => shadeRounds(round).slice(0, 2).every((q) => q.tray.includes('net')),   // RG2 (pass RA): its third line speaks of a net, by when the board may show its second tray
-  sort: (game, round) => game.by !== 'again' || [...againRounds(round)[0].sorts[0].bins].sort().join() === 'red,yellow',   // RG2 (pass RA): red and yellow, as its line names them
+  sort: (game, round) => (game.by === 'place' ? ['block', 'book'].every((t) => tidyRooms(round)[0].things.includes(t)) : game.by !== 'again') || [...againRounds(round)[0].sorts[0].bins].sort().join() === 'red,yellow',   // RG2 (pass RA): red and yellow, as its line names them
   bits: (game, round) => { const ones = bitsTargets(round, 6)[0].toString(2).replace(/0/g, '').length; return ones >= 1 && ones <= introActTimes(game, 'taps'); },
   balance: (game, round) => { const deck = BALANCE_DECKS[game.balance]; const t = deck ? balanceTargets(deck, round)[0] : null; const set = t ? balanceFewest(deck.weights, t.value) : null; return !!set && set.length === introActTimes(game, 'drag'); },
   shape: (game, round) => dynamicsNearest(DYNAMICS_START, dynamicsPlan(round, 0)).cost <= introActTimes(game, 'taps'),
@@ -4354,6 +4393,11 @@ export const DEMO_ROUNDS = {
   'shade-science-k': 502,
   'ramp-science-1': 500,
   'parade-civics-k': 501,
+  'sort-my-world': 500,
+  'face-feelings': 500,
+  'drum-moves': 500,
+  'spot-animals': 500,
+  'push-science': 500,
 };
 // DEMO_ROUNDS:end
 export function demoRoundFor(game) {
@@ -4362,6 +4406,136 @@ export function demoRoundFor(game) {
   if (!demoRoundMemo.has(game.id)) demoRoundMemo.set(game.id, demoRoundSearch(game));
   return demoRoundMemo.get(game.id);
 }
+// ---------- GA (pass RC): five games for the pre-K 3 courses that had none ----------
+// In plain terms: each game's rule is worked out here, and its board in ui.jsx only draws it and says the words these functions give.
+// Every rule, word and picture is one the lesson named in its after says first.
+//
+// Put It Back (My family and my school, after Clean-up time). Every thing has a place where it goes: the blocks in the box, the books
+// on the shelf and the crayons in the cup. A round is four rooms with three to six things on the rug. The places stand in a new order
+// in every room, and the first two rooms have a small picture on each place, while the last two have none, so the child remembers.
+// When a room is clean a friend wants one of the things, and the child taps the place where it is, which is why we put things back.
+export const TIDY_HOMES = { block: 'box', book: 'shelf', crayon: 'cup' };
+export const TIDY_SIZES = [3, 4, 5, 6];
+export function tidyRooms(round) {
+  const rnd = lcgRandom(round * 9241 + 173); const kinds = Object.keys(TIDY_HOMES); let last = null;
+  return TIDY_SIZES.map((n, k) => {
+    const here = k === 0 ? shuffle(rnd, kinds).slice(0, 2) : kinds;
+    const things = shuffle(rnd, [...here, ...Array.from({ length: n - here.length }, (_, i) => here[i % here.length])]);
+    const want = pick(rnd, here.filter((t) => t !== last)); last = want;
+    return { homes: shuffle(rnd, here.map((t) => TIDY_HOMES[t])), things, want, signs: k < 2, who: (round + k) % 4 };
+  });
+}
+// What one move does: a thing (its place in the list) let go at a home while the room is being cleaned, or a home tapped when the
+// friend wants something. Nothing else counts, and a miss only asks the child to look again.
+export function tidyTry(room, put, thing, home) {
+  if (put.length === room.things.length) return { sign: home === TIDY_HOMES[room.want] ? 'found' : 'notHere', put };
+  if (thing === null || put.includes(thing)) return { sign: 'nothing', put };
+  return TIDY_HOMES[room.things[thing]] === home ? { sign: put.length + 1 === room.things.length ? 'clean' : 'lands', put: [...put, thing] } : { sign: 'wrong', put };
+}
+const TIDY_WORDS = { block: ['The block goes in the box.', 'The blocks go in the box.', 'the blocks', 'a block'], book: ['The book goes on the shelf.', 'The books go on the shelf.', 'the books', 'a book'], crayon: ['The crayon goes in the cup.', 'The crayons go in the cup.', 'the crayons', 'a crayon'] };
+export function tidySay(sign, room, thing = room.want) {
+  const w = TIDY_WORDS[thing];
+  return sign === 'start' ? 'Time to clean up! Put each thing back where it goes.' : sign === 'lands' ? w[0] : sign === 'wrong' ? `Not there. ${w[1]}`
+    : sign === 'want' ? `All clean! Now your friend wants ${TIDY_WORDS[room.want][3]}. Where are ${TIDY_WORDS[room.want][2]}?` : sign === 'notHere' ? `Look again. ${TIDY_WORDS[room.want][1]}`
+      : sign === 'found' ? `Here it is! ${TIDY_WORDS[room.want][1]}` : 'Every room is clean! Now everyone can find things the next time.';
+}
+
+// Find the Feeling (Feelings, friends and staying healthy, after Happy, sad, mad and scared). Something happens to a friend whose face is
+// still empty, and the child puts on the face that fits. Since two children can feel two ways about one thing, the words always give the sign
+// the lesson teaches, on the face (a tear, a big smile, eyebrows that squeeze down, eyes open wide) or in the body (hot, with tight fists;
+// a heart that beats fast, wanting to hide). Five friends: two faces to pick from, then three, then four; the fourth friend gives a body's sign;
+// and the fifth one's feeling changes, so a second face follows the first. No feeling is called wrong, only a face that does not fit.
+export const FEEL_FACES = ['happy', 'sad', 'mad', 'scared'];
+export const FEEL_CHOICES = [2, 3, 4, 4, 4];
+export const FEEL_SIGNS = { happy: 'a big smile', sad: 'a tear', mad: 'eyebrows that squeeze down', scared: 'wide-open eyes' };
+export function feelFriends(round) {
+  const rnd = lcgRandom(round * 5303 + 419); const body = pick(rnd, ['mad', 'scared']); const firsts = shuffle(rnd, FEEL_FACES.filter((f) => f !== body));
+  const last = pick(rnd, ['sad', 'mad', 'scared'].filter((f) => f !== body));
+  return FEEL_CHOICES.map((n, k) => {
+    const feel = k < 3 ? firsts[k] : k === 3 ? body : last; const parts = [{ feel, sign: k === 3 ? 'body' : 'face' }, ...(k === 4 ? [{ feel: 'happy', sign: 'face' }] : [])];
+    return { who: (round + k) % 4, parts, faces: shuffle(rnd, [feel, ...shuffle(rnd, FEEL_FACES.filter((f) => f !== feel)).slice(0, n - 1)]) };
+  });
+}
+// What happens, in the lesson's own words, for a girl or a boy (the looks of KID_LOOKS in ui.jsx: the first and the last are girls).
+export function feelSay(sign, q, part = 0, face = null) {
+  const girl = q.who === 0 || q.who === 3; const she = girl ? 'she' : 'he'; const her = girl ? 'her' : 'his'; const Her = capFirst(her); const p = q.parts[part];
+  if (sign === 'end') return 'You found every feeling! Every feeling is okay to have.';
+  if (sign === 'yes') return `${capFirst(she)} feels ${p.feel}. A ${p.feel} face has ${FEEL_SIGNS[p.feel]}.`;
+  if (sign === 'no') return `A ${face} face has ${FEEL_SIGNS[face]}. ${p.sign === 'body' ? `Listen again. ${p.feel === 'mad' ? `${Her} fists are tight.` : `${Her} heart beats fast.`}` : `Find the face with ${FEEL_SIGNS[p.feel]}.`}`;
+  const now = part ? 'Then a' : 'A';
+  const told = p.feel === 'happy' ? `${now} friend comes to play, and ${she} has a big smile.` : p.feel === 'sad' ? `${Her} balloon floats away, and a tear rolls out.`
+    : p.feel === 'mad' ? (p.sign === 'body' ? `Somebody grabs ${her} toy. ${capFirst(she)} feels hot, and ${her} fists are tight.` : `Somebody grabs ${her} toy, and ${her} eyebrows squeeze down.`)
+      : p.sign === 'body' ? `Boom goes the thunder! ${Her} heart beats fast, and ${she} wants to hide.` : `Boom goes the thunder, and ${her} eyes open wide.`;
+  return `${told} How does ${she} feel${part ? ' now' : ''}?`;
+}
+
+// Copy the Moves (Paint, sing and move, after Do what I do). A friend does a row of moves, and the child does the same moves in the same order.
+// A round is two dances. The first grows from one move to three and the second from two to four, one more move at the end each time, so a
+// row a child knows is never thrown away. No move comes twice in a dance. A wrong move costs nothing: the friend does the row again.
+export const COPY_MOVES = { up: 'Arms up high!', wide: 'Arms out wide!', head: 'Hands on your head!', hug: 'A big hug!', toes: 'Touch your toes!' };
+export const COPY_TURNS = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [1, 4]];
+export function copyRounds(round) {
+  const rnd = lcgRandom(round * 8161 + 307); const ids = Object.keys(COPY_MOVES); let one; let two;
+  do { one = shuffle(rnd, ids).slice(0, 3); two = shuffle(rnd, ids).slice(0, 4); } while (one[0] === two[0]);
+  return COPY_TURNS.map(([dance, n]) => ({ dance, who: (round + dance) % 4, row: (dance ? two : one).slice(0, n), last: n === (dance ? 4 : 3) }));
+}
+// What one tap does to the moves done so far: right so far, the whole row done, or a mix-up, which starts the row again.
+export function copyTry(row, done, move) { return row[done] !== move ? { sign: 'mix', done: 0 } : { sign: done + 1 === row.length ? 'all' : 'yes', done: done + 1 }; }
+export function copySay(sign, q) {
+  return sign === 'watch' ? (q.row.length === 1 ? 'Watch your friend first.' : q.dance === 1 && q.row.length === 2 ? 'A new dance! Watch.' : 'One more move! Watch.')
+    : sign === 'turn' ? 'Your turn! Do what your friend did.' : sign === 'mix' ? 'A mix-up, and that is all right! Watch one more time.'
+      : sign === 'all' ? (q.last ? 'That is the whole dance! The same moves, in the same order.' : 'You did it! The same as your friend.') : sign === 'end' ? 'Two whole dances! First you watch, and then you do.' : '';
+}
+
+// Hide and Seek (Rhymes, sounds and first letters, after Animal sounds). The animals of the lesson stand in a row and then hide, each in
+// its own bush. A sound comes, and the child taps the bush where that animal is, so the ear finds it and not the eye. Two animals hide, then
+// three, then four; from the fourth board on, two sounds come one after the other, and the animals are found in that order. An animal found
+// comes out and stays out, and one tapped by mistake peeks out and says its own sound.
+export const HIDE_SOUNDS = { cat: 'Meow', duck: 'Quack', bee: 'Buzz', frog: 'Ribbit', owl: 'Hoot', bear: 'Growl' };
+export const HIDE_BOARDS = [[2, 1], [3, 1], [4, 1], [3, 2], [4, 2]];   // how many hide, and how many sounds come
+export function hideRounds(round) {
+  const rnd = lcgRandom(round * 7027 + 521); let last = [];
+  return HIDE_BOARDS.map(([n, calls]) => {
+    const first = shuffle(rnd, Object.keys(HIDE_SOUNDS).filter((a) => !last.includes(a))).slice(0, calls); last = first;
+    return { calls: first, bushes: shuffle(rnd, [...first, ...shuffle(rnd, Object.keys(HIDE_SOUNDS).filter((a) => !first.includes(a))).slice(0, n - calls)]) };
+  });
+}
+export function hideTry(q, found, animal) { return found.includes(animal) ? 'out' : q.calls[found.length] === animal ? (found.length + 1 === q.calls.length ? 'all' : 'yes') : 'other'; }
+export function hideSay(sign, q, animal = null) {
+  const two = q.calls.length > 1; const [a, b] = q.calls.map((x) => HIDE_SOUNDS[x]);
+  return sign === 'hide' ? 'Watch where they hide!' : sign === 'start' ? (two ? `${a}! Then, ${b}! Who came first, and who came next?` : `${a}! ${a}! Who made that sound?`)
+    : sign === 'next' ? `Yes, the ${animal}! Now find who came next. ${b}!` : sign === 'other' ? `That is the ${animal}. The ${animal} says ${HIDE_SOUNDS[animal].toLowerCase()}. Listen again. ${HIDE_SOUNDS[q.calls[q.at || 0]]}!`
+      : sign === 'all' ? `You found the ${animal}! The ${animal} says ${HIDE_SOUNDS[animal].toLowerCase()}.` : 'You found everybody! You know them by their sounds.';
+}
+
+// Push It or Pull It (Look, ask and try, after Push and pull). A friend stands at one end of a path with a toy on it. A push moves the toy one
+// place away from the friend, and a pull brings it one place nearer, so a place's number is how far it is from the friend. The toy's little
+// house is at one of the places, and the child pushes or pulls until the toy is home. A wrong move is seen and not scolded: the toy goes the
+// wrong way, and can come back. Five toys: one move, one move from the other side, two moves, and then two wagons that fetch a teddy at one end
+// before they go home at the other. From the third toy on, the two pictures leave out the arrow that says which way the toy goes.
+export const PUSH_TOYS = ['box', 'wagon', 'car'];
+export function pushRounds(round) {
+  const rnd = lcgRandom(round * 6737 + 89); const toys = shuffle(rnd, PUSH_TOYS); const side = rnd() < 0.5 ? 'left' : 'right'; const other = side === 'left' ? 'right' : 'left'; const far = rnd() < 0.5; const long = rnd() < 0.5; const turn = rnd() < 0.5;
+  return [
+    { toy: toys[0], side, stops: 3, at: 1, home: far ? 2 : 0 }, { toy: toys[1], side: other, stops: 3, at: 1, home: far ? 0 : 2 }, { toy: toys[2], side, stops: 3, at: long ? 0 : 2, home: long ? 2 : 0 },
+    { toy: 'wagon', side: other, stops: 3, at: 1, load: turn ? 0 : 2, home: turn ? 2 : 0 }, { toy: 'wagon', side, stops: 4, at: turn ? 2 : 1, load: turn ? 3 : 0, home: turn ? 0 : 3 },
+  ].map((q, k) => ({ load: null, ...q, arrows: k < 2, who: (round + k) % 4 }));
+}
+// Where the toy has to go next (the teddy first, then home), the move that takes it there, and what a move does.
+export function pushGoal(q, has) { return q.load !== null && !has ? q.load : q.home; }
+export function pushRight(q, at, has) { return pushGoal(q, has) > at ? 'push' : 'pull'; }
+export function pushTry(q, at, has, act) {
+  const to = Math.max(0, Math.min(q.stops - 1, at + (act === 'push' ? 1 : -1))); const good = act === pushRight(q, at, has); const got = has || (q.load !== null && to === q.load);
+  return { at: to, has: got, sign: !good ? 'wrong' : got && !has ? 'got' : (got || q.load === null) && to === q.home ? 'home' : 'closer' };
+}
+export function pushSay(sign, q, act = 'push', has = false) {
+  const does = act === 'push' ? 'A push moves it away from your friend' : 'A pull brings it toward your friend';
+  return sign === 'start' ? (q.load !== null ? 'Get the teddy first. Then take it home! Push, or pull?' : `Help the ${q.toy === 'car' ? 'toy car' : q.toy} get home! Push, or pull?`)
+    : sign === 'wrong' ? `${does}. Look, the ${q.load !== null && !has ? 'teddy' : 'house'} is the other way. Try again!` : sign === 'got' ? 'The teddy is in! Now take it home.' : sign === 'closer' ? `${does}. Keep going!`
+      : sign === 'home' ? `${does}, and now it is home!` : 'Every toy is home! A push moves a thing away, and a pull brings it toward you.';
+}
+// GA:end
+
 // ---------- Three games of sound: All Aboard, Drum It Back, Keep the Band Together (pass QZ, engineer GC) ----------
 // In plain terms: what each round of these games deals, and how a child's play is judged. The boards in ui.jsx only draw it.
 //
@@ -113522,6 +113696,12 @@ export const COURSE_GAMES = {
   'writing-1': ['buckets-writing-1'],   // pass QV: naming words in one bucket, doing words in the other
   'stories-1': ['order-stories-1'],   // pass QV: a small story's four parts, put in order
   'writing-k': ['pairs-writing-k'],   // pass QU: one little word makes two pictures different
+  // GA (pass RC): a game for each pre-K 3 course that had none.
+  'my-world-pk3': ['sort-my-world'],   // Put It Back: every thing has a place where it goes, as Clean-up time teaches
+  'feelings-pk3': ['face-feelings'],   // Find the Feeling: the four faces of Happy, sad, mad and scared, and what happened to somebody
+  'arts-pk3': ['drum-moves'],   // Copy the Moves: watch to the end, then do the moves in the same order, as Do what I do teaches
+  'sounds-pk3': ['spot-animals'],   // Hide and Seek: each animal has a sound of its own, as Animal sounds teaches
+  'science-pk3': ['push-science'],   // Push It or Pull It: which way a toy goes, as Push and pull teaches
 };
 // The games that went from one course to another (pass RA, engineer RG1). In plain terms: a game belongs to the course that teaches its
 // rule, so now and then one moves, and a child who had it open where it was keeps it (keptGames, below). COURSE_GAMES, above, says

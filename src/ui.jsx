@@ -23530,7 +23530,7 @@ function useYoungSteps({ steps, askOf, end, onScore = null, demo = false }) {
   const { held, holding, hold, ask, free } = useSpokenHold(); const timers = useRef([]);
   const still = () => { timers.current.forEach(clearTimeout); timers.current = []; };
   const q = steps[Math.min(k, steps.length - 1)]; const stamp = useRef(0);
-  const at = kept.q === q ? kept.v : {}; const setAt = (v) => setKept({ q, v });
+  const at = kept.q === q ? kept.v : {}; const setAt = (v) => { still(); setKept({ q, v }); };   // a new move calls off what the last one had set to happen, so a miss's sign never comes back over it
   useEffect(() => { stamp.current += 1; free(); still(); setK(0); setDone(false); setNote(null); setFirst(0); setKept({}); clean.current = true; ask(askOf(steps[0])); return still; }, [steps]);
   useEffect(() => { if (done && onScore && first > 0) onScore(first, 'high'); }, [done]);
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
@@ -23690,6 +23690,94 @@ function TeddyGame({ round, onScore = null, demo = false }) {
     </div>
   );
 }
+// ---------- In the Tub (Ask, test and find out) ----------
+// In the Tub: the lesson's own tub and things (oo3Scene). A step with one thing takes a guess, the star put on top of the water or at the bottom, and then a tap on the
+// thing, which goes in and floats or sinks. A step with a shelf of things asks for the ones that float, or sink: a tapped one goes into the
+// water, so a wrong one shows what it does, and comes back.
+function TubGame({ round, onScore = null, demo = false }) {
+  const steps = useMemo(() => tubRounds(round), [round]); const calm = prefersReducedMotion(); const uid = useId().replace(/:/g, '');
+  const g = useYoungSteps({ steps, askOf: (q) => tubSay('ask', q), end: tubSay('end'), onScore, demo }); const { q, at } = g; const found = at.found || [];
+  const click = () => { if (typeof playTap === 'function') playTap(); };
+  const guess = (w) => { if (!g.open() || at.tried || g.twice(w)) return; click(); g.setAt({ guess: w }); g.tell(tubSay('guessed', q, w)); };
+  const drop = () => { if (!g.open() || g.twice('drop')) return; click(); if (!at.guess) { g.tell(tubSay('first', q)); return; } g.setAt({ ...at, tried: true }); g.right(tubSay('tried', q, at.guess), { scored: false }); };
+  const pick = (t) => {
+    if (!g.open() || found.includes(t) || g.twice(t)) return; click();
+    if (!q.want.includes(t)) { g.setAt({ found, miss: t }); g.wrong(tubSay('miss', q, t)); g.later(() => g.setAt({ found }), 2200); return; }
+    const now = [...found, t]; g.setAt({ found: now }); const last = now.length === q.want.length; const line = tubSay('hit', q, t, last); if (last) g.right(line); else g.tell(line);
+  };
+  const tub = q.thing ? oo3Scene(`${q.thing}.hold`).pieces.filter((p) => p.what !== 'fist') : []; const thing = tub.find((p) => p.what === 'thing');
+  const goal = q.thing ? oo3Scene(`${q.thing}.${tubDoes(q.thing) === 'float' ? 'float' : 'sunk'}`).pieces.find((p) => p.what === 'thing').y : 0;
+  const spot = { float: [34, 54], sink: [34, 84] };
+  return (
+    <div className="edu-game-box" data-tub-step={g.done ? 'done' : g.k} data-tub-thing={q.thing || ''} data-tub-want={q.want ? q.want.join(' ') : ''} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
+      <YoungWords g={g} lines={[tubSay('ask', { thing: 'mug' }), tubSay('guessed', { thing: 'mug' }, 'float'), tubSay('tried', { thing: 'mug' }, 'float'), tubSay('end')]} />
+      {q.thing ? <svg viewBox="0 0 150 104" role="group" aria-label="A tub of water" style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.44)))', margin: '0 auto' }}>
+        <clipPath id={`${uid}t`}><rect width="150" height="104" rx="5" /></clipPath><g clipPath={`url(#${uid}t)`}>
+          {oo3uiPieces(tub.filter((p) => p.what === 'room' || p.what === 'water'), OH1_INK, 1.2, `${uid}a`)}
+          <g style={{ transform: at.tried || g.done ? `translateY(${goal - thing.y}px)` : 'none', transition: calm ? 'none' : 'transform 1.1s ease-in' }}>{oo3uiPieces([thing], OH1_INK, 1.2, `${uid}b`)}</g>
+          {oo3uiPieces(tub.filter((p) => p.what === 'tub'), OH1_INK, 1.2, `${uid}c`)}
+          {/* The two places for the star: each half of the water can be pressed. */}
+          {['float', 'sink'].map((w) => { const [x, y] = spot[w]; const on = at.guess === w; return (
+            <g key={w} role="button" tabIndex={0} aria-label={w === 'float' ? 'Top of the water' : 'Bottom of the tub'} data-tub-guess={w} data-demo-tap={demo && !g.holding && !at.guess && w === tubDoes(q.thing) ? '' : undefined} onClick={() => guess(w)} onKeyDown={pressKeys(() => guess(w))} style={{ cursor: 'pointer' }}>
+              <rect x="12" y={w === 'float' ? 43 : 69} width="126" height={w === 'float' ? 26 : 30} fill="transparent" /><circle cx={x} cy={y} r="10" fill={on ? '#FFFFFF' : 'rgba(255,255,255,0.6)'} stroke={on ? '#2E2E2E' : '#1F4A6E'} strokeWidth={on ? 1.4 : 1.2} strokeDasharray={on ? undefined : '3 2.2'} />
+              {on ? <path className={calm ? undefined : 'edu-rise'} d={`M${x} ${y - 7} l2 4.4 4.8 .5 -3.5 3.3 1 4.7 -4.3 -2.4 -4.3 2.4 1 -4.7 -3.5 -3.3 4.8 -.5 Z`} fill="#F2B233" stroke="#6B4E00" strokeWidth="0.9" strokeLinejoin="round" /> : <path d={w === 'float' ? `M${x} ${y + 4} V${y - 4} M${x - 3.4} ${y - 1} L${x} ${y - 4.6} L${x + 3.4} ${y - 1}` : `M${x} ${y - 4} V${y + 4} M${x - 3.4} ${y + 1} L${x} ${y + 4.6} L${x + 3.4} ${y + 1}`} fill="none" stroke="#1F4A6E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />}
+            </g>); })}
+          {/* The thing over the tub: one big button, which waits for the star. */}
+          {!at.tried && <g role="button" tabIndex={0} aria-label={`The ${describeChoice(`tryit:${q.thing}.alone`)}`} data-tub-drop="" data-demo-tap={demo && !g.holding && at.guess ? '' : undefined} onClick={drop} onKeyDown={pressKeys(drop)} style={{ cursor: 'pointer' }}><rect x="40" y="0" width="70" height="42" fill="transparent" />{at.guess && <rect x="42" y="1.5" width="66" height="39" rx="6" fill="none" stroke="#A87B12" strokeWidth="2.2" />}</g>}
+        </g><rect x="1" y="1" width="148" height="102" rx="5" fill="none" stroke={OH1_INK} strokeWidth="1.6" />
+      </svg> : <div style={{ display: 'grid', gridTemplateColumns: q.things.length > 4 && !g.done ? 'repeat(auto-fit, minmax(94px, 1fr))' : 'repeat(2, 1fr)', gap: 8, maxWidth: 'min(100%, max(236px, calc((100vh - 250px) * 1.2)))', margin: '0 auto' }}>
+        {q.things.map((t) => { const wet = found.includes(t) || at.miss === t || g.done; const miss = at.miss === t; return (
+          <button key={t} type="button" className="edu-press" data-tub-pick={t} aria-label={`The ${describeChoice(`tryit:${t}.alone`)}`} onClick={() => pick(t)} style={{ position: 'relative', padding: wet ? 0 : '8% 6%', aspectRatio: '150 / 104', borderRadius: 10, border: `2.5px solid ${found.includes(t) ? B.green : '#8A7A58'}`, background: '#FFFFFF', overflow: 'hidden', lineHeight: 0, cursor: 'pointer' }}>
+            <OO3Try show={wet ? `${t}.${tubDoes(t) === 'float' ? 'float' : 'sunk'}` : `${t}.alone`} size={150} paper />{miss && <svg viewBox="0 0 150 104" width="100%" height="100%" aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 }}>{gbMiss(4, 4, 142, 96)}</svg>}
+          </button>); })}
+      </div>}
+      {gameDots(steps.length, g.k, g.done, 'Step')}
+      <Done show={g.done} />
+    </div>
+  );
+}
+// ---------- Build It Together (Good friends and good health) ----------
+// What the friends make, part by part, in a scene 200 wide and 90 tall: a part is a faint dashed shape until its friend does it. The house
+// is drawn here, its walls of blocks and its roof; every other part is the app's own picture.
+const planArt = (job, parts, on) => {
+  if (job === 'house') return <g strokeLinejoin="round">{on.includes('walls') ? <g><rect x="66" y="44" width="68" height="42" fill="#F0B429" stroke="#6B4A1E" strokeWidth="2" /><path d="M66 58 H134 M66 72 H134 M89 44 V58 M112 44 V58 M78 58 V72 M122 58 V72 M89 72 V86 M112 72 V86" stroke="#6B4A1E" strokeWidth="1.2" /><rect x="92" y="62" width="16" height="24" fill="#3D7DD8" stroke="#1F3F70" strokeWidth="1.6" /></g> : <rect x="66" y="44" width="68" height="42" fill="none" stroke="#8A7A58" strokeWidth="1.6" strokeDasharray="4 3" />}<path d="M56 44 L100 8 L144 44 Z" fill={on.includes('roof') ? '#D94F43' : 'none'} stroke={on.includes('roof') ? '#6B1E16' : '#8A7A58'} strokeWidth={on.includes('roof') ? 2.2 : 1.6} strokeDasharray={on.includes('roof') ? undefined : '4 3'} /></g>;
+  return parts.map((p, i) => { const w = 200 / parts.length; const x = w * i + w / 2; return on.includes(p) ? <g key={p} className={prefersReducedMotion() ? undefined : 'edu-rise'}><g transform={`translate(${x - 31} 14)`}><IconPic name={p} size={62} /></g></g> : <rect key={p} x={x - 27} y="18" width="54" height="54" rx="8" fill="none" stroke="#8A7A58" strokeWidth="1.6" strokeDasharray="4 3" />; });
+};
+function PlanPart({ part, size }) { return part === 'walls' || part === 'roof' ? <svg viewBox="52 4 96 86" width={size} height={size} aria-hidden="true">{planArt('house', [], [part])}</svg> : <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true"><IconPic name={part} size={100} /></svg>; }
+// Build It Together: the friends under the scene, each with a card. The cards show the plan until the green arrow is tapped, and then they turn
+// over and the voice asks whose part it is. In a plan that changes, the friend's new idea is heard first and the cards show the new plan.
+function PlanGame({ round, onScore = null, demo = false }) {
+  const steps = useMemo(() => planRounds(round), [round]); const calm = prefersReducedMotion();
+  const g = useYoungSteps({ steps, askOf: (q) => planSay('ask', q), end: planSay('end'), onScore, demo }); const { q, at } = g;
+  const phase = at.phase || 'plan'; const did = at.did || []; const part = q.asks[Math.min(did.length, q.asks.length - 1)]; const shown = g.holding || phase !== 'who' || at.peek; const plan = phase === 'plan' ? q.first : q.plan;
+  const click = () => { if (typeof playTap === 'function') playTap(); };
+  const ready = () => { if (!g.open() || g.twice('ready')) return; click(); if (phase === 'plan' && q.change) { g.setAt({ phase: 'change' }); g.tell(planSay('change', q)); return; } g.setAt({ phase: 'who', did: [] }); g.tell(planSay('who', q, q.asks[0])); };
+  const pick = (i) => {
+    if (!g.open() || phase !== 'who' || g.twice(`${i}${did.length}`)) return; click();
+    if (planTry(q, part, i) === 'wrong') { g.setAt({ phase, did, peek: true, miss: i }); g.wrong(planSay('wrong', q, part, i)); g.later(() => g.setAt({ phase, did }), 3400); return; }
+    const now = [...did, part]; g.setAt({ phase, did: now }); if (now.length === q.asks.length) { g.right(planSay('over', q, part, i)); return; }
+    g.tell(`${planSay('right', q, part, i)} ${planSay('who', q, q.asks[now.length])}`);
+  };
+  // The speaker shows the plan again while it says it, and the cards turn over once more with the arrow.
+  const again = () => { if (!g.open()) return; if (phase === 'who') { g.setAt({ phase, did, peek: true }); g.tell(`Look at the plan. ${planSay('who', q, part)}`); g.later(() => g.setAt({ phase, did }), 3400); } else if (phase === 'change') g.tell(planSay('change', q)); else g.again(); };
+  const long = steps.find((s) => s.change && s.friends.length === 3);
+  return (
+    <div className="edu-game-box" data-plan-step={g.done ? 'done' : g.k} data-plan-phase={phase} data-plan-answer={phase === 'who' && !g.holding ? q.plan.indexOf(part) : ''} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
+      <YoungWords g={{ ...g, again }} lines={[...steps.map((s) => planSay('ask', s)), planSay('change', long), ...steps.flatMap((s) => s.asks.flatMap((p) => [planSay('over', s, p, s.plan.indexOf(p)), planSay('wrong', s, p, 1)]))]} />
+      <svg viewBox="0 0 200 90" role="img" aria-label="What the friends are making" style={{ display: 'block', width: 'min(100%, max(200px, calc((100vh - 400px) * 2.2)))', margin: '0 auto' }}><rect width="200" height="90" rx="8" fill="#F6F1E6" stroke="#8A7A58" strokeWidth="1.2" />{planArt(q.job, PLAN_JOBS[q.job].parts.map((p) => p[0]), g.done ? q.asks : did)}</svg>
+      {!g.done && <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 8 }}>
+        {q.friends.map((f, i) => { const miss = at.miss === i; const mine = !shown ? null : plan[i]; return (
+          <button key={f} type="button" className={`edu-press${miss ? ' edu-wobble' : ''}`} data-plan-friend={i} data-demo-tap={demo && !g.holding && phase === 'who' && planTry(q, part, i) === 'right' ? '' : undefined} aria-label={`${f}${mine ? `, whose card shows ${describeChoice(['walls', 'roof'].includes(mine) ? `the ${mine}` : `icon:${mine}`)}` : ''}`} onClick={() => pick(i)} style={{ flex: '1 1 0', maxWidth: 110, padding: '6px 2px', borderRadius: 12, border: miss ? `2.5px dashed ${B.clay}` : `2px solid ${phase === 'who' ? B.green : '#8A7A58'}`, background: '#FFFFFF', color: '#2E2E2E', cursor: phase === 'who' ? 'pointer' : 'default', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+            <span key={`${mine}`} className={calm ? undefined : 'edu-rise'} data-plan-card={mine || ''} style={{ width: 50, height: 50, borderRadius: 8, border: '1.5px solid #6B4A1E', background: mine ? '#FFF3CF' : '#C98F4E', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{mine && <PlanPart part={mine} size={42} />}</span>
+            <StudentPicture name={f} size={52} />
+          </button>); })}
+      </div>}
+      {!g.done && <div style={{ display: 'flex', justifyContent: 'center', marginTop: 8, minHeight: 48 }}>{phase !== 'who' && <button type="button" className="edu-press" data-plan-ready="" data-demo-tap={demo && !g.holding ? '' : undefined} aria-label="I am ready. Turn the cards over." onClick={ready} style={{ width: 92, height: 48, borderRadius: 24, border: 'none', background: B.green, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg></button>}</div>}
+      {gameDots(steps.length, g.k, g.done, 'Plan')}
+      <Done show={g.done} />
+    </div>
+  );
+}
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   set: SetGame, steps: StepsGame,   // GB (pass QZ)
   // GC (pass QZ)
@@ -23699,10 +23787,10 @@ const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGa
   // RG1 (pass RA)
   ten: TenGame,
   shade: ShadeGame,   // RG2 (pass RA)
+  // GB (pass RC)
+  book: ThenGame, load: LoadGame, teddy: TeddyGame, tub: TubGame, plan: PlanGame,
   // RG3 (pass RA)
   ramp: RampGame, parade: ParadeGame };
-// The boards of GB's games (pass RC), each a kind the app had with a board of its own, as Find the Letter has.
-const GB_BOARDS = { 'steps-then-what': ThenGame, 'set-load': LoadGame, 'spot-teddy': TeddyGame };
 // How to play, in a line or two, by kind of game (and by deck for the matching games). On a screen with no keyboard (keys false,
 // pass MQ, round one's screen check: Which Sense's help ended "or press its number" on a phone, where no numbers show) the keys
 // are left out, as a game's welcome leaves them out: "tap the box, or press its number" becomes "or tap the box".
@@ -23712,9 +23800,11 @@ function gameInstructions(game, { keys = true } = {}) {
 }
 function gameInstructionsAll(game) {
   // GB (pass RC)
-  if (game.set === 'load') return 'The voice says a number, and the truck shows it. Tap the crate to put in one block, or drag a block to the truck. The voice counts each one. Stop at the number, and tap the driver. Tap a block in the truck to take one out. Some trucks come with blocks in them already, so count on from there. Six trucks, no clock, and trucks loaded the first time are the better score.';
-  if (game.spot === 'map') return 'A map shows a classroom from above, and under it is the room. The star on the map shows where the class teddy is. Find the same place in the room, and tap it. In the last two rooms you see the teddy, and you tap its place on the map. The gold frame shows which picture to tap. Six rooms, no clock, and places found the first time are the better score.';
-  if (game.steps === 'story') return 'A book is open. Listen to the page, and look at its picture for the clue. Then tap the picture that fits the clue, and the story goes on. If it does not fit, you hear the clue again and try once more. The last page is a surprise, so any guess is a good one. There is no clock, and pages guessed the first time are the better score.';
+  if (game.kind === 'tub') return 'A thing waits over a tub of water. Guess first: tap the top of the water if you think it will float, or the bottom if you think it will sink. Then tap the thing, and see. A guess is never wrong, because now you know. After every two things, use what you found out, and tap the ones that float or the ones that sink. There is no clock, and the finds with no miss are the better score.';
+  if (game.kind === 'plan') return 'Friends make a plan, and each one has a card that shows her part. Look at the cards, then tap the green arrow, and the cards turn over. Tap the friend whose part the voice asks for. If you miss, the cards turn back for a look. Sometimes a friend has a new idea, and the plan changes. Five plans, no clock, and plans done with no miss are the better score.';
+  if (game.kind === 'load') return 'The voice says a number, and the truck shows it. Tap the crate to put in one block, or drag a block to the truck. The voice counts each one. Stop at the number, and tap the driver. Tap a block in the truck to take one out. Some trucks come with blocks in them already, so count on from there. Six trucks, no clock, and trucks loaded the first time are the better score.';
+  if (game.kind === 'teddy') return 'A map shows a classroom from above, and under it is the room. The star on the map shows where the class teddy is. Find the same place in the room, and tap it. In the last two rooms you see the teddy, and you tap its place on the map. The gold frame shows which picture to tap. Six rooms, no clock, and places found the first time are the better score.';
+  if (game.kind === 'book') return 'A book is open. Listen to the page, and look at its picture for the clue. Then tap the picture that fits the clue, and the story goes on. If it does not fit, you hear the clue again and try once more. The last page is a surprise, so any guess is a good one. There is no clock, and pages guessed the first time are the better score.';
   // GC (pass QZ): All Aboard, Drum It Back and Keep the Band Together.
   if (game.kind === 'hitch') return 'The engine carries a picture, and six cars wait. Two of them rhyme with it. Tap a car to hear its word, then drag it up to the train, or tap the train. A car that rhymes hooks on, and a car that does not rolls back. When two cars are on, the train leaves. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
   if (game.kind === 'drum' && game.drum === 'band') return 'A card shows four signs. A quarter note is one tap, two eighth notes are two quick taps, and a quarter rest is quiet. Largo is a slow beat, and allegro is a fast one. The sticks tick four times, and then you play the card on the drum. Your own first tap starts it. If a sign gets a red-brown edge, listen to the card and try again. Four cards, and then the band plays them all as one song. The best counts the cards that came right the first time.';
@@ -24383,7 +24473,7 @@ function GamePad({ game, name, secondsLeft, onClose, modules = [], onScore = nul
     const t = setTimeout(() => { const b = document.querySelector('[data-how-pop] button'); if (b) b.focus({ preventScroll: true }); }, 60);
     return () => { window.removeEventListener('keydown', keys, true); clearTimeout(t); const link = document.querySelector('[data-how-link]'); if (link) link.focus({ preventScroll: true }); };
   }, [showHow]);
-  const Game = GB_BOARDS[game.id] ? GB_BOARDS[game.id] : game.kind === 'spot' && game.spot === 'letters' ? FindLetterGame : game.drum === 'band' ? BandGame : game.kind === 'sort' && game.by === 'again' ? SortAgainGame : GAME_OF[game.kind];   // the two drum games have a board each (pass QZ), Sort It Again one of its own (pass RA), and Find the Letter (pass MM) has a board of its own
+  const Game = game.kind === 'spot' && game.spot === 'letters' ? FindLetterGame : game.drum === 'band' ? BandGame : game.kind === 'sort' && game.by === 'again' ? SortAgainGame : GAME_OF[game.kind];   // the two drum games have a board each (pass QZ), Sort It Again one of its own (pass RA), and Find the Letter (pass MM) has a board of its own
   // While a game is open, its learner decides the young voice (pass MQ): a young learner hears its welcome and its spoken questions a
   // little slower, with a rest between sentences; the page's own choice comes back when the game closes.
   React.useLayoutEffect(() => { setYoungVoice('game', !!young); return () => setYoungVoice('game', null); }, [young]);
@@ -24508,16 +24598,16 @@ const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search
   ten: ['first try', 'first tries'],
   // RG2 (pass RA): the shades made on the first try, and the sorts with no miss.
   shade: ['shade', 'shades'], sort: ['sort', 'sorts'],
+  // GB (pass RC): the pages, trucks, rooms, finds and plans done with no miss.
+  book: ['page', 'pages'], load: ['truck', 'trucks'], teddy: ['room', 'rooms'], tub: ['find', 'finds'], plan: ['plan', 'plans'],
   // RG3 (pass RA): the flags the marks came near after the first hill, and the places found on the first try.
   ramp: ['near flag', 'near flags'], parade: ['first try', 'first tries'] };
-const GB_BEST = { 'steps-then-what': ['page', 'pages'], 'set-load': ['truck', 'trucks'], 'spot-teddy': ['room', 'rooms'] };   // GB (pass RC): what a board of its own counts
 const BEST_NONE = new Set(['loan', 'cpr', 'fund', 'price']);   // dollars (Set the Price's profit; Build the Fund's, which can fall below zero)
 function bestLine(game, kept) {
   // A young path board shows no clock, so its tile shows no seconds (pass MK, the game check: Step on the Circles' tile read 4s).
   if (game.kind === 'path' && game.young) return null;
   if (game.kind === 'spot' && game.spot === 'letters') return null;   // Find the Letter keeps no score (pass MM)
   if (game.kind === 'catch' && game.young) return kept.run > 0 ? `${kept.run} in a row` : null;   // a young catch shows its longest run (CatchGame), and nothing until it has one
-  if (GB_BEST[game.id]) { const [one, many] = GB_BEST[game.id]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
   if (BEST_SECONDS.has(game.kind)) return `${kept.best}s`;
   if (BEST_WORDS[game.kind]) { const [one, many] = BEST_WORDS[game.kind]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
   if (BEST_NONE.has(game.kind)) return null;
@@ -24527,11 +24617,14 @@ function bestLine(game, kept) {
 // A tile's picture in the Let's Play grid: one small drawing per kind of game, no words.
 function GameThumb({ kind, game = null }) {
   const k = '#2E2E2E';
+  // GB (pass RC): a tub with a boat on the water and a rock at the bottom; a house with its walls and its roof, and two friends' cards.
+  if (game && game.kind === 'tub') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M4 15 H36 V31 Q36 35 32 35 H8 Q4 35 4 31 Z" fill="#6DB9E8" stroke={k} strokeWidth="1.4" strokeLinejoin="round" /><path d="M12 15 H28 L25 20 H15 Z" fill="#E4473B" stroke={k} strokeWidth="1.1" strokeLinejoin="round" /><path d="M20 15 V4 L27 12 H20" fill="#FFFFFF" stroke={k} strokeWidth="1.1" strokeLinejoin="round" /><path d="M14 34 Q13 27 19 27 Q27 26 27 34 Z" fill="#8C8F94" stroke={k} strokeWidth="1.1" /></svg>;
+  if (game && game.kind === 'plan') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M9 18 L20 4 L31 18 Z" fill="#D94F43" stroke={k} strokeWidth="1.2" strokeLinejoin="round" /><rect x="11.5" y="18" width="17" height="12" fill="#F0B429" stroke={k} strokeWidth="1.2" /><rect x="17.5" y="22" width="5" height="8" fill="#3D7DD8" stroke={k} strokeWidth="0.9" />{[7, 33].map((x) => <g key={x}><circle cx={x} cy="33" r="4.6" fill="#B07A45" stroke={k} strokeWidth="1.1" /><circle cx={x - 3.4} cy="29" r="1.8" fill="#B07A45" stroke={k} strokeWidth="0.9" /><circle cx={x + 3.4} cy="29" r="1.8" fill="#B07A45" stroke={k} strokeWidth="0.9" /></g>)}</svg>;
   // GB (pass RC): a truck with three blocks; a small map with a star over a room's corner with a bear in it.
-  if (game && game.set === 'load') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 12 H25 V29 H2 Z" fill="#F4E7C8" stroke={k} strokeWidth="1.2" strokeLinejoin="round" />{[4, 11, 18].map((x, i) => <rect key={x} x={x} y="20" width="6" height="6.5" rx="1" fill={['#D94F43', '#F0B429', '#4CA36B'][i]} stroke={k} strokeWidth="0.8" />)}<path d="M25 29 V13 H32 L35 20 L38 22 V29 Z" fill="#3D7DD8" stroke={k} strokeWidth="1.2" strokeLinejoin="round" /><path d="M27.5 20 V15.5 H31 L33 20 Z" fill="#EAF6FA" stroke={k} strokeWidth="0.7" />{[9, 31].map((x) => <circle key={x} cx={x} cy="30.5" r="3.6" fill="#33424A" stroke={k} strokeWidth="1" />)}</svg>;
-  if (game && game.spot === 'map') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M3 6 L14 3 L26 6 L37 3 V33 L26 36 L14 33 L3 36 Z" fill="#F6F1E6" stroke={k} strokeWidth="1.3" strokeLinejoin="round" /><path d="M14 3 V33 M26 6 V36" stroke={k} strokeWidth="0.8" opacity="0.6" /><path d="M20 10 l2.6 5.6 6.1 .7 -4.5 4.2 1.2 6 -5.4 -3 -5.4 3 1.2 -6 -4.5 -4.2 6.1 -.7 Z" fill="#F2B233" stroke={k} strokeWidth="1.1" strokeLinejoin="round" /></svg>;
+  if (game && game.kind === 'load') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 12 H25 V29 H2 Z" fill="#F4E7C8" stroke={k} strokeWidth="1.2" strokeLinejoin="round" />{[4, 11, 18].map((x, i) => <rect key={x} x={x} y="20" width="6" height="6.5" rx="1" fill={['#D94F43', '#F0B429', '#4CA36B'][i]} stroke={k} strokeWidth="0.8" />)}<path d="M25 29 V13 H32 L35 20 L38 22 V29 Z" fill="#3D7DD8" stroke={k} strokeWidth="1.2" strokeLinejoin="round" /><path d="M27.5 20 V15.5 H31 L33 20 Z" fill="#EAF6FA" stroke={k} strokeWidth="0.7" />{[9, 31].map((x) => <circle key={x} cx={x} cy="30.5" r="3.6" fill="#33424A" stroke={k} strokeWidth="1" />)}</svg>;
+  if (game && game.kind === 'teddy') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M3 6 L14 3 L26 6 L37 3 V33 L26 36 L14 33 L3 36 Z" fill="#F6F1E6" stroke={k} strokeWidth="1.3" strokeLinejoin="round" /><path d="M14 3 V33 M26 6 V36" stroke={k} strokeWidth="0.8" opacity="0.6" /><path d="M20 10 l2.6 5.6 6.1 .7 -4.5 4.2 1.2 6 -5.4 -3 -5.4 3 1.2 -6 -4.5 -4.2 6.1 -.7 Z" fill="#F2B233" stroke={k} strokeWidth="1.1" strokeLinejoin="round" /></svg>;
   // GB (pass RC): an open book with a picture on one page and a question mark on the other.
-  if (game && game.steps === 'story') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 8 Q11 5 20 9 Q29 5 38 8 V33 Q29 30 20 34 Q11 30 2 33 Z" fill="#FFFFFF" stroke={k} strokeWidth="1.3" strokeLinejoin="round" /><path d="M20 9 V34" stroke={k} strokeWidth="1.2" /><circle cx="11" cy="19" r="4.6" fill="#F6C945" stroke={k} strokeWidth="0.9" /><text x="29" y="20" fontSize="15" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={k} fontFamily="sans-serif">?</text></svg>;
+  if (game && game.kind === 'book') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 8 Q11 5 20 9 Q29 5 38 8 V33 Q29 30 20 34 Q11 30 2 33 Z" fill="#FFFFFF" stroke={k} strokeWidth="1.3" strokeLinejoin="round" /><path d="M20 9 V34" stroke={k} strokeWidth="1.2" /><circle cx="11" cy="19" r="4.6" fill="#F6C945" stroke={k} strokeWidth="0.9" /><text x="29" y="20" fontSize="15" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={k} fontFamily="sans-serif">?</text></svg>;
   // GC (pass QZ): a little train; four pads, one lit; and a drum under two signs.
   if (kind === 'hitch') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 34h36" stroke={k} strokeWidth="1.4" /><g stroke={k} strokeWidth="1.1" strokeLinejoin="round"><path d="M5 17l-1-6h6l-1 6z" fill="#4A4F55" /><rect x="3" y="17" width="9" height="12" rx="3" fill="#4FB3A5" /><rect x="11" y="10" width="12" height="19" rx="1.5" fill="#4FB3A5" /><rect x="13.2" y="13" width="7.6" height="8" rx="1" fill="#fff" /><rect x="26" y="14" width="12" height="15" rx="2" fill="#F2C230" /><path d="M23 26h3" /><rect x="28.2" y="17" width="7.6" height="7" rx="1" fill="#fff" />{[7, 17, 29, 35].map((x) => <circle key={x} cx={x} cy="30.4" r="3" fill="#4A4F55" />)}</g><circle cx="12" cy="6" r="2.4" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /><circle cx="18" cy="4.4" r="1.8" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /></svg>;
   if (kind === 'drum' && game && game.drum === 'band') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g transform="translate(12 10) scale(0.5)">{qwsuiSign('q', 0, 0)}</g><g transform="translate(26 10) scale(0.5)">{qwsuiSign('e', 0, 0)}</g><g transform="translate(20 29) scale(0.36)">{PP4UI_MAKER.drum('a', pp4uiSt(3), PP4UI)}</g></svg>;

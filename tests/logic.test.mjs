@@ -50229,7 +50229,7 @@ function withRows(list, rows, run) { const was = list.splice(0, list.length, ...
 // Pass RC, GB: Then What?, pre-K 3's book of guesses. Its rule is the lesson's (a good guess fits the clue), so a player who looks at the clue
 // is right on every page, and one who taps anything, or always the same picture, never comes near a whole book; the surprise page is scored for nobody.
 { await (async () => {
-  const game = L.GAMES.find((g) => g.id === 'steps-then-what'); const heard = JSON.stringify(L.getModule('what-happens-next').lesson.script);
+  const game = L.GAMES.find((g) => g.id === 'book-then-what'); const heard = JSON.stringify(L.getModule('what-happens-next').lesson.script);
   const games = Array.from({ length: 2000 }, (_, i) => L.thenRounds(i + 1)); const flat = games.flatMap((g) => g.slice(0, 8));
   const score = (pick) => games.map((g) => g.slice(0, 8).filter((q, i) => L.thenTry(q, pick(q, i)) === 'right').length);
   const knows = { clouds: 'rain', clear: 'sun', snowing: 'coat', hot: 'fan', night: 'bed', morning: 'ball', dropped: 'sad', newcone: 'happy' };
@@ -50248,7 +50248,7 @@ function withRows(list, rows, run) { const was = list.splice(0, list.length, ...
 // Pass RC, GB: Load the Truck, pre-K 4's count to ten. A player who counts and stops loads all six; one who fills every truck, or taps the driver
 // whenever the fancy takes her, loads only what chance gives; and no truck can be finished at a wrong number.
 { await (async () => {
-  const game = L.GAMES.find((g) => g.id === 'set-load'); const games = Array.from({ length: 2000 }, (_, i) => L.loadRounds(i + 1)); let seed = 11; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const game = L.GAMES.find((g) => g.id === 'load-truck'); const games = Array.from({ length: 2000 }, (_, i) => L.loadRounds(i + 1)); let seed = 11; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   const play = (q, stop) => { let on = q.start; const at = stop(q); while (on < at) on = L.loadTry(q, on, 'put').on; while (on > at) on = L.loadTry(q, on, 'take').on; return L.loadTry(q, on, 'go').sign; };
   const won = (stop) => games.map((g) => g.filter((q) => play(q, stop) === 'right').length); const mean = (a) => a.reduce((n, x) => n + x, 0) / a.length;
   const counts = won((q) => q.want); const fills = won(() => 10); const guess = won((q) => q.start + 1 + Math.floor(rnd() * (10 - q.start))); const forgets = won((q) => Math.min(10, q.start + q.want));
@@ -50261,13 +50261,36 @@ function withRows(list, rows, run) { const was = list.splice(0, list.length, ...
 // Pass RC, GB: Find Teddy, pre-K 4's map. Who reads the star finds all six; who taps any place finds about one; and who remembers where things stood in the
 // room before is wrong, since every room is laid out anew.
 { await (async () => {
-  const game = L.GAMES.find((g) => g.id === 'spot-teddy'); const games = Array.from({ length: 2000 }, (_, i) => L.teddyRounds(i + 1)); const spots = Object.keys(L.OP3_SPOTS);
+  const game = L.GAMES.find((g) => g.id === 'teddy-map'); const games = Array.from({ length: 2000 }, (_, i) => L.teddyRounds(i + 1)); const spots = Object.keys(L.OP3_SPOTS);
   const shape = games.every((g) => g.length === 6 && new Set(g.map((q) => q.room)).size === 6 && new Set(g.map((q) => q.spot)).size === 6 && ['rug', 'table'].includes(g[0].spot) && g.every((q, i) => L.OP3_ROOMS.includes(q.room) && q.way === (i < 4 ? 'room' : 'map') && L.op3Of(`place:map.${q.room}.at.${q.spot}`) && L.op3Of(`place:photo.${q.room}`)));
   const star = (q) => { const sc = L.op3Scene(`map.${q.room}.at.${q.spot}`); const s = sc.pieces.find((p) => p.what === 'star'); const near = sc.pieces.filter((p) => p.what === 'flat').map((p) => [p.t, Math.hypot(p.x - s.x, p.y - s.y)]).sort((a, b) => a[1] - b[1])[0]; return near[1] < 24 ? near[0] : 'between'; };
   const reads = games.every((g) => g.every((q) => star(q) === q.spot)); let seed = 5; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   const guess = games.map((g) => g.filter((q) => spots[Math.floor(rnd() * 6)] === q.spot).length).reduce((a, b) => a + b, 0) / games.length;
   ok(`Find Teddy: who reads the star finds the teddy in all six rooms, each laid out anew and each place once, and a guesser ${guess.toFixed(1)} of six (2,000 games)`, shape && reads && guess < 1.3, { shape, reads, guess });
   const heard = JSON.stringify(L.getModule('find-it-on-a-map').lesson.script); ok('Find Teddy asks only the places Find it on a map says', game.after === 'find-it-on-a-map' && spots.every((s) => heard.includes(L.OP3_SPOTS[s]) || heard.includes(L.OP3_SPOTS[s].replace(/^next to/, 'next to'))) && heard.includes('The star shows the teddy'), spots.filter((s) => !heard.includes(L.OP3_SPOTS[s])));
+})(); }
+// Pass RC, GB: In the Tub, pre-K 4's guess and try. A guess is never wrong and never scored; who remembers what she saw makes all three finds clean, and who taps
+// everything makes almost none.
+{ await (async () => {
+  const game = L.GAMES.find((g) => g.id === 'tub-float'); const games = Array.from({ length: 2000 }, (_, i) => L.tubRounds(i + 1)); const names = Object.keys(L.TUB_THINGS);
+  const shape = games.every((g) => g.length === 9 && g.every((q, i) => (i % 3 === 2 ? q.things.length === [2, 4, 6][(i - 2) / 3] && q.want.length > 0 && q.want.length < q.things.length && q.things.every((t) => q.want.includes(t) === (L.tubDoes(t) === q.ask)) && q.things.every((t) => g.slice(0, i).some((p) => p.thing === t)) : names.includes(q.thing))) && new Set(g.filter((q) => q.thing).map((q) => q.thing)).size === 6 && g[2].ask !== g[5].ask);
+  let seed = 3; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const finds = (pick) => games.map((g) => g.filter((q) => q.things).filter((q) => { const left = [...q.things]; const need = new Set(q.want); while (need.size) { const t = pick(q, left); left.splice(left.indexOf(t), 1); if (!need.has(t)) return false; need.delete(t); } return true; }).length);
+  const mean = (a) => a.reduce((n, x) => n + x, 0) / a.length; const knows = finds((q, left) => left.find((t) => L.tubDoes(t) === q.ask)); const taps = finds((q, left) => left[Math.floor(rnd() * left.length)]);
+  ok(`In the Tub: who uses what she saw makes all three finds clean, and who taps anything ${mean(taps).toFixed(1)} of three (2,000 games)`, shape && knows.every((n) => n === 3) && mean(taps) < 1, { shape, taps: mean(taps) });
+  const tried = names.flatMap((thing) => ['float', 'sink'].map((w) => L.tubSay('tried', { thing }, w))); const heard = JSON.stringify(L.getModule('guess-then-try').lesson.script);
+  ok('In the Tub: no guess is called wrong, every thing does what Guess, then try shows, and the lesson comes first', tried.every((t) => !/\b(wrong|no|not|sorry)\b/i.test(t)) && names.every((t) => heard.includes(`${t}.${L.tubDoes(t) === 'float' ? 'float' : 'sunk'}`) && heard.includes(L.TUB_THINGS[t][0])) && game.after === 'guess-then-try');
+})(); }
+// Pass RC, GB: Build It Together, pre-K 4's plan. Who holds the plan in mind, the new one too, does all five; who keeps the old plan after a new idea misses both changed
+// plans; and who taps any friend does about one.
+{ await (async () => {
+  const game = L.GAMES.find((g) => g.id === 'plan-together'); const games = Array.from({ length: 2000 }, (_, i) => L.planRounds(i + 1)); const same = (a, b) => [...a].sort().join() === [...b].sort().join();
+  const shape = games.every((g) => g.length === 5 && new Set(g.map((q) => q.job)).size === 5 && g.every((q, i) => q.friends.length === (i < 3 ? 2 : 3) && same(q.first, L.PLAN_JOBS[q.job].parts.map((p) => p[0])) && same(q.first, q.plan) && same(q.first, q.asks) && !!q.change === (i === 2 || i === 4) && (!q.change || (q.first[q.change.who] !== q.plan[q.change.who] && q.plan[q.change.who] === q.first[q.change.other])) && (q.change || q.first.join() === q.plan.join())));
+  let seed = 9; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const done = (pick) => games.map((g) => g.filter((q) => q.asks.every((p) => L.planTry(q, p, pick(q, p)) === 'right')).length); const mean = (a) => a.reduce((n, x) => n + x, 0) / a.length;
+  const holds = done((q, p) => q.plan.indexOf(p)); const old = done((q, p) => q.first.indexOf(p)); const any = done((q) => Math.floor(rnd() * q.friends.length));
+  ok(`Build It Together: who holds the plan does all five, who keeps the old plan three, and who taps any friend ${mean(any).toFixed(1)} (2,000 games)`, shape && holds.every((n) => n === 5) && old.every((n) => n === 3) && mean(any) < 1.2, { shape, any: mean(any) });
+  const heard = JSON.stringify(L.getModule('play-with-a-plan').lesson.script); ok('Build It Together: a friend asks before the plan changes, as Play with a plan says, and every line is whole', game.after === 'play-with-a-plan' && /is that okay/.test(heard) && games.flat().every((q) => [L.planSay('ask', q), ...(q.change ? [L.planSay('change', q)] : []), ...q.asks.flatMap((p) => ['who', 'right', 'wrong', 'over'].map((s) => L.planSay(s, q, p, 0)))].every((t) => !/undefined|null/.test(t) && /[.!?]$/.test(t)) && (!q.change || /can I .+\? .+ says okay!/.test(L.planSay('change', q)))));
 })(); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

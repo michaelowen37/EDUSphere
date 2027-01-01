@@ -687,7 +687,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     }
     return out; };
   const now = judge(ledger);
-  // The near misses, on S3923 (Listen and Point, Reading) as the rows carry it since pass NY, on S3886 (held), and on rows added
+  // The near misses, on S3923 (Listen and Point, Reading) as the rows carry it since pass NY, on S183 (Bigger and smaller, a Math beat; S3886 until pass RC, whose Friends and feelings lesson is now Health's), and on rows added
   // after the day's last serials.
   // The next free story serial, worked out from the ledger itself (pass OB, the story writer: the story tools' check below named S4261,
   // the next free serial through pass OA, which pass OB's own stories then took, so it failed on a serial written in). freeS(0) is the
@@ -698,7 +698,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const asS3923 = (words) => (rowS3923.includes(MINE) ? ledger.split(rowS3923).join(rowS3923.split(MINE).join(words + '. Style:')) : '');
   const added = (serial, module, modifier) => ledger + '\n| ' + serial + ' | ' + module + ' | A planted row | A small girl reading on a rug, ' + modifier + '. Style: Clean 3D vector illustration, balanced lighting, uncluttered layout, character-focused, dreamy lighting. | text, words | Needed |';
   const caught = (text, serial) => !!text && judge(text).bad.some((b) => b.split(' ')[0] === serial);
-  const rowS3886 = ledger.split('\n').find((l) => l.startsWith('| S3886 |')) || ''; const BEAT_WORDS = ', neat, colorful, geometric, gentle and warm. Style:';
+  const rowS183 = ledger.split('\n').find((l) => l.startsWith('| S183 |')) || ''; const BEAT_WORDS = ', neat, colorful, geometric, gentle and warm. Style:';
   const asRow = (row, from, to) => (row && row.includes(from) ? ledger.split(row).join(row.split(from).join(to)) : '');
   const rowS494 = ledger.split('\n').find((l) => l.startsWith('| S494 |')) || ''; const rowS496 = ledger.split('\n').find((l) => l.startsWith('| S496 |')) || '';
   const NEAR = {
@@ -714,8 +714,8 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     'a new row whose mood says one word twice': caught(added('S4261', 'two-ideas', 'imaginative and expressive, storybook style, calm calm'), 'S4261'),
     'a new row whose mood has no joining word': caught(added('S4261', 'two-ideas', 'imaginative and expressive, storybook style, calm patient'), 'S4261'),
     'a new row with both passes': !!rowS3923 && !caught(added('S4261', 'two-ideas', 'imaginative and expressive, storybook style, calm and warm'), 'S4261'),
-    'a Math beat with "cheerful and", the whole cell': caught(asRow(rowS3886, BEAT_WORDS, ', cheerful and neat, colorful, geometric, gentle and warm. Style:'), 'S3886'),
-    'a Math beat with its mood alone, as until Q132': caught(asRow(rowS3886, BEAT_WORDS, ', gentle and warm. Style:'), 'S3886'),
+    'a Math beat with "cheerful and", the whole cell': caught(asRow(rowS183, BEAT_WORDS, ', cheerful and neat, colorful, geometric, gentle and warm. Style:'), 'S183'),
+    'a Math beat with its mood alone, as until Q132': caught(asRow(rowS183, BEAT_WORDS, ', gentle and warm. Style:'), 'S183'),
     'a row of people of a subject with no words of its own given Science\'s (Q133)': caught(asRow(rowS494, ', imaginative and expressive, storybook style, ', ', wonder-filled and vibrant, stylized, curious, '), 'S494'),
     'a row of things of a subject with no words of its own given Reading\'s (Q133)': caught(asRow(rowS496, ', wonder-filled and vibrant, stylized, curious, ', ', imaginative and expressive, storybook style, '), 'S496') };
   const missed = Object.keys(NEAR).filter((k) => !NEAR[k]);
@@ -1259,9 +1259,10 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const sadCheerful = (prompt) => /\bcheerful and\b/.test(prompt) && UNHAPPY.test(prompt);
   const rows = ledger.split('\n').map((l) => /^\| ([SP]\d+) \| [^|]* \| .*? \(check: .*\) \| ([^|]*) \|/.exec(l)).filter(Boolean).map((m) => [m[1], m[2]]);
   const off = rows.filter(([, prompt]) => sadCheerful(prompt)).map(([serial]) => serial); const fresh = off.filter((x) => !SAD_CHEERFUL_WAITS.includes(x)); const stale = SAD_CHEERFUL_WAITS.filter((x) => !off.includes(x));
+  // The plants' rows say history's words or science's since pass RC, which gave their courses those subjects, so a plant puts Math's back first.
   // The plants: wave C's two rows with the endings round one read (caught), and near misses that pass: the rows as they stand, and a
   // puzzled face that stays cheerful.
-  const promptOf = (serial) => (rows.find(([x]) => x === serial) || ['', ''])[1]; const asRead = (serial, mood) => promptOf(serial).replace('neat, colorful, geometric, gentle and warm.', `cheerful and neat, colorful, geometric, ${mood}.`);
+  const promptOf = (serial) => (rows.find(([x]) => x === serial) || ['', ''])[1]; const asRead = (serial, mood) => promptOf(serial).replace(/(?:neat, colorful, geometric|friendly and whimsical yet respectful, stylized historical accuracy|wonder-filled and vibrant, stylized, curious), gentle and warm\./, `cheerful and neat, colorful, geometric, ${mood}.`);
   const plants = [asRead('S4618', 'puzzled and thoughtful'), asRead('S4659', 'thoughtful and gentle'), asRead('S4604', 'worried and thoughtful')]; const nears = [promptOf('S4618'), promptOf('S4659'), promptOf('S4653'), promptOf('S4604')];
   ok(`no picture prompt asks for an unhappy face and ends "cheerful and neat" but the ${SAD_CHEERFUL_WAITS.length} older row that waits by serial, a list that only falls (${rows.length} story and painting rows read; wave C's two rows as round one read them and the sagging bridge's row painted cheerful planted, each caught; four near misses pass)`,
     rows.length >= 1100 && fresh.length === 0 && stale.length === 0 && SAD_CHEERFUL_WAITS.length <= 1 && plants.length === 3 && UNHAPPY.test('his mouth turned down') && !sadCheerful(plants[2].replace('mouth turned down', 'mouth closed')) && plants.every((p) => p.includes('cheerful and neat') && sadCheerful(p)) && nears.every((p) => p.length > 100 && !sadCheerful(p)), JSON.stringify({ fresh, stale })); }

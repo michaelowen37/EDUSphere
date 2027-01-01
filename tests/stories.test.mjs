@@ -926,8 +926,9 @@ for (const [, cs, id] of LONG_ENTRIES) {
     { const st = stories['remember-the-rules']; const shown = (st.more.find((p) => p.serial === 'S4295') || { after: -1 }).after; const named = st.words.findIndex((p) => /\bpile\b/.test(p));
       if (named < 0 || named > shown) off.push('S4295: the pile painted before the words name it'); }
     // Beats: who is not smiling, and no smile asked that the prompt never paints; a headband names its color.
+    // A beat is known by its mood in every subject (pass RC gave some of these lessons subjects other than math, whose words end another way).
     for (const id of NINE) for (const p of pics(id)) { const note = noteOf(p.serial); const prompt = promptOf(p.serial);
-      if (/geometric, gentle and warm\. Style:/.test(prompt) && !/\bnot (?:yet )?smiling\b(?! a big smile)|\bnobody smiling\b(?! a big smile)/i.test(note)) off.push(p.serial + ': a beat whose note names nobody as not smiling (nobody smiling a big smile leaves a small one)');
+      if (/, gentle and warm\. Style:/.test(prompt) && !/\bnot (?:yet )?smiling\b(?! a big smile)|\bnobody smiling\b(?! a big smile)/i.test(note)) off.push(p.serial + ': a beat whose note names nobody as not smiling (nobody smiling a big smile leaves a small one)');
       if (/\bsoft smile\b/.test(note) && !/\bsoft smile\b/.test(prompt)) off.push(p.serial + ': a smile only the note asks for');
       if ((row(p.serial).match(/\bheadband\b/g) || []).length !== (row(p.serial).match(/\b(?:yellow|blue|red|green|white|pink|purple|orange) headband\b/g) || []).length) off.push(p.serial + ': a headband of no color');
       if (!row(p.serial).startsWith(p.alt + ' (check:')) off.push(p.serial + ': its alt is not its row\'s scene'); }

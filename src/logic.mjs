@@ -3319,10 +3319,16 @@ export const GAMES = [
   // GB (pass QZ): pre-K 3's two new games. after names the lesson each one plays, for the day a game may open right after it.
   { id: 'set-cups', kind: 'set', title: 'One Cup Each', set: 'cups', young: true, after: 'show-how-many' },   // Very First Steps: one cup for each friend, and the last number tells how many
   { id: 'steps-party', kind: 'steps', title: 'First This, Then That', steps: 'party', young: true, after: 'two-steps' },   // Listen and Point: hear both steps, then do them in order
+  // GC (pass RC): the same two-places board with three places, for pre-K 4. Load the Wagon is heard and then done; The Mixed-Up Book is worked out from its pictures.
+  { id: 'steps-wagon', kind: 'steps', title: 'Load the Wagon', steps: 'wagon', young: true, after: 'three-steps' },   // Listening, words and sentences: hear all three steps, then do them, first, next and last
+  { id: 'steps-book', kind: 'steps', title: 'The Mixed-Up Book', steps: 'book', young: true, after: 'tell-it-again' },   // Stories, books and writing: three loose pages go back first, next and last
   // GC (pass QZ): three games of sound, the train between the two drums so that no two of a kind sit side by side. after is the
   // lesson each one plays.
   { id: 'drum-first-steps', kind: 'drum', title: 'Drum It Back', drum: 'copy', young: true, after: 'copy-the-beat' },   // First Steps: listen to the whole beat, then copy it, the wait too
   { id: 'hitch-first-sounds', kind: 'hitch', title: 'All Aboard', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },   // First Sounds and Letters: words that rhyme end the same way
+  // GC (pass RC): the train again, its cars hooked on in order: a word's small letters, and the two words inside a long one.
+  { id: 'hitch-letters-k', kind: 'hitch', title: 'Small Letter Train', hitch: 'small', young: true, minGrade: 'K', after: ['big-and-small-letters', 'big-and-small-more'] },   // Letters and their sounds: a word in big letters, and the same word in small ones
+  { id: 'hitch-reading-1b', kind: 'hitch', title: 'Two Words, One Train', hitch: 'two', young: true, minGrade: '1', after: 'two-words-in-one' },   // Longer words and sentences: cup and cake make cupcake
   { id: 'drum-music-1', kind: 'drum', title: 'Keep the Band Together', drum: 'band', young: true, minGrade: '1', after: 'read-a-rhythm' },   // Beat, high, low, loud, soft: read the signs, and keep the rest quiet
   // GD (pass QZ): the word games and the flower stall. after names the lesson each game follows, which GA's switch reads.
   { id: 'swap-letters-k', kind: 'swap', title: 'Change One Letter', swap: 'one', young: true, minGrade: 'K', after: 'change-a-letter' },
@@ -3905,12 +3911,22 @@ const INTROS = {
     { say: 'When everyone has a cup, tap the jug, and everybody drinks!', act: 'tap', same: true },
     { say: 'If you tap the jug too soon, a friend with no cup holds up two empty hands.', act: 'look' },
   ],
-  steps: (g) => [
+  steps: (g) => (g.steps === 'wagon' ? [
+    { say: `Welcome to ${spokenTitle(g.title)}! Friends are going to the park, and you put their things in the wagon.`, act: 'look' },
+    { say: 'Listen to all three steps before you start.', quiet: 'Look at all three pictures before you start.', act: 'look', ask: 'after' },
+    { say: 'Then do them in order. Drag the first thing to the wagon, then the next one, and then the last.', act: 'drag', times: 3 },
+    { say: 'Need to hear the steps again? Tap the speaker next to the words.', quiet: 'The three pictures stay at the top, so you can look again.', act: 'replay' },
+  ] : g.steps === 'book' ? [
+    { say: `Welcome to ${spokenTitle(g.title)}! Three pages fell out of this book.`, act: 'look' },
+    { say: 'Which page comes first? Drag it into the book. Then find what happened next, and what happened last.', act: 'drag', times: 3 },
+    { say: 'When the pages are in order, the book tells its story.', act: 'look' },
+    { say: 'Later, look out for a page from some other book!', act: 'look' },
+  ] : [
     { say: `Welcome to ${spokenTitle(g.title)}! You are getting things for a party, two at a time.`, act: 'look' },
     { say: 'Listen to both steps before you start.', quiet: 'Look at both pictures before you start.', act: 'look', ask: 'after' },
     { say: 'Then do them in order. Drag the first one to the table, and then the other.', act: 'drag', times: 2 },
     { say: 'Need to hear the steps again? Tap the speaker next to the words.', quiet: 'The two pictures stay at the top, so you can look again.', act: 'replay' },
-  ],
+  ]),
   // RG2 (pass RA): Keep Him Cool. The welcome's tray holds a net (DEMO_SHOWS), since its third line speaks of one.
   shade: (g) => [
     { say: `Welcome to ${spokenTitle(g.title)}! The sun is out, and this snowman wants some shade.`, act: 'look' },
@@ -3919,13 +3935,25 @@ const INTROS = {
     { say: 'Outside, never look right at the sun. It can hurt your eyes.', act: 'look' },
   ],
   // GC (pass QZ): All Aboard, Drum It Back and Keep the Band Together.
-  hitch: (g) => [
+  hitch: (g) => (g.hitch === 'small' ? [
+    { say: `Welcome to ${spokenTitle(g.title)}! The engine carries a word in big letters.`, act: 'look' },
+    { say: 'Every big letter has a small letter with the same name. Tap a car to hear its letter.', quiet: 'Every big letter has a small letter with the same name. Tap a car to pick it up.', act: 'tap' },
+    { say: 'Is it the small one for the first big letter? Drag it up to the train, and it hooks on.', act: 'drag', same: true },
+    { say: 'Then hook on the next letter, and the next, until the whole word is there.', act: 'look' },
+    { say: 'Need to hear the word again? Tap the speaker next to the words.', act: 'replay' },
+  ] : g.hitch === 'two' ? [
+    { say: `Welcome to ${spokenTitle(g.title)}! The name of the picture on the engine is two words in one.`, act: 'look' },
+    { say: 'Read the cars, and find the word it starts with. Tap a car to pick it up.', act: 'tap' },
+    { say: 'Drag it up to the train, and it hooks on.', act: 'drag', same: true },
+    { say: 'Then find the word it ends with. When both words are on, the train leaves.', act: 'look' },
+    { say: 'Need to hear the long word again? Tap the speaker next to the words.', act: 'replay' },
+  ] : [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you listen for words that rhyme.`, quiet: `Welcome to ${spokenTitle(g.title)}! In this game, you find words that rhyme.`, act: 'look' },
     { say: 'Look at the picture on the engine. Then tap a car to hear its word.', quiet: 'Look at the picture on the engine. Then tap a car to pick it up.', act: 'tap' },
     { say: 'Does it rhyme? Drag it up to the train, and it hooks on.', act: 'drag', same: true },
     { say: 'A car that does not rhyme rolls back. When two cars are on, the train leaves.', act: 'look' },
     { say: 'Need to hear the word on the engine again? Tap the speaker next to the words.', act: 'replay' },
-  ],
+  ]),
   drum: (g) => (g.drum === 'band' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you read the signs on a card and play them on a drum.`, act: 'look' },
     { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'beat', heard: true },
@@ -4076,7 +4104,7 @@ export function gameItems(game, round, n = 3) {
     case 'because': return from(becauseRounds(round), (q) => q.claim);
     case 'share': return from(shareRounds(round), (q) => [q.plates, q.cookies]);
     case 'set': return from(setRounds(round), (q) => q.who);       // GB: who sits on the blanket
-    case 'steps': return from(stepsRounds(round), (q) => q.want);   // GB: the two things asked for, in order
+    case 'steps': return from(stepsDeal(game, round), (q) => q.want);   // GB: the two things asked for, in order
     case 'shade': return from(shadeRounds(round), (q) => [q.sun, q.tray]);   // RG2 (pass RA)
     case 'sort': return game.by === 'again' ? from(againRounds(round), (q) => q.things) : null;   // RG2 (pass RA)
     case 'stat': return from(statRounds(round), (q) => [q.scores, q.ask]);
@@ -4105,7 +4133,7 @@ export function gameItems(game, round, n = 3) {
     case 'greenred': return from(greenredRounds(round), (q) => q.behavior);
     case 'cite': case 'gdp': case 'cause': case 'mythfact': return from({ cite: citeRounds, gdp: gdpRounds, cause: causeRounds, mythfact: mythfactRounds }[game.kind](round), (q) => q.text);
     // GC (pass QZ)
-    case 'hitch': return from(hitchRounds(round), (q) => q.engine);
+    case 'hitch': return from(hitchDeal(game, round), (q) => q.engine);
     case 'drum': return game.drum === 'band' ? from(bandRounds(round), (q) => [q.signs, q.tempo]) : from(drumRounds(round));
     default: return null;
   }
@@ -4344,8 +4372,12 @@ export const DEMO_ROUNDS = {
   'fix-writing-7': 502,
   'set-cups': 500,
   'steps-party': 500,
+  'steps-wagon': 500,
+  'steps-book': 500,
   'drum-first-steps': 500,
   'hitch-first-sounds': 500,
+  'hitch-letters-k': 500,
+  'hitch-reading-1b': 500,
   'drum-music-1': 500,
   'swap-letters-k': 500,
   'stall-numbers-1': 501,
@@ -4395,6 +4427,59 @@ export function hitchLine(what, engine, word = '', all = []) {
   const E = capFirst(engine); const W = capFirst(word);
   return what === 'ask' ? `${E}. Which cars rhyme with ${engine}?` : what === 'yes' ? `${E}. ${W}. They rhyme!` : what === 'no' ? `${E}. ${W}. They do not rhyme.` : what === 'go' ? `${capFirst(all[0])}, ${all[1]} and ${all[2]} all rhyme. All aboard!` : `${W}.`;
 }
+
+// Small Letter Train and Two Words, One Train (pass RC, GC). In plain terms: both are All Aboard with cars that hook on in order, so the train
+// spells something. hitchDeal hands each game its own trains; in these two, right holds the cars in the order they go on, and mode says which
+// game it is. hitchFits is the one judge: with a mode the next car must be the next in right, and without one (the rhymes) either will do.
+export function hitchDeal(game, round) { return game && game.hitch === 'small' ? smallTrains(round) : game && game.hitch === 'two' ? twoTrains(round) : hitchRounds(round); }
+export function hitchFits(q, on, car) { return q.mode ? q.right[on.length] === car : q.right.includes(car); }
+// Small Letter Train (kindergarten, Letters and their sounds). The engine carries a word in big letters, and six cars carry small ones. Three
+// trains grow harder: a word whose letters look like no others, then a word with b, d or p in it, whose twins wait in the other cars, then a word of four
+// letters. SMALL_TWINS are the small letters the lesson says look alike. SMALL_LOOKS is what the lesson says each of them looks like,
+// which a child hears when the wrong one is tried.
+export const TRAIN_WORDS = [['hat', 'fan', 'net', 'hen', 'ant', 'jet', 'hut'], ['bed', 'dog', 'pig', 'bag', 'pan', 'map', 'bat', 'bug'], ['lamp', 'flag', 'hand', 'nest', 'leaf', 'boat']];
+export const SMALL_TWINS = { b: ['d', 'p', 'q'], d: ['b', 'q', 'p'], p: ['q', 'b', 'd'], g: ['q', 'j'], n: ['h', 'm'], h: ['n', 'b'], m: ['n', 'h'], a: ['d', 'q'], l: ['f', 'j'], f: ['l', 'j'] };
+export const SMALL_LOOKS = { m: 'Small m has two humps.', n: 'Small n has just one hump.', h: 'Small h has a tall line and one hump.', a: 'Small a has a round part and a line on its right side.', g: 'Small g has a round part and a tail that hangs down.', f: 'Small f is tall, with a curl at its top.', b: 'Small b has a tall line, and then a circle.', d: 'Small d has a circle, and then a tall line.', p: 'Small p has a line that hangs down, and then a circle.', q: 'Small q has a circle, and then a line that hangs down.', l: 'Small l is one tall line.', j: 'Small j hangs down and curls, with a dot on top.' };
+export function smallTrains(round) {
+  const rnd = lcgRandom(round * 52711 + 9);
+  return TRAIN_WORDS.map((words, k) => {
+    const word = pick(rnd, words); const right = [...word]; const twins = [...new Set(shuffle(rnd, right.flatMap((c) => (k ? SMALL_TWINS[c] || [] : []))))].filter((c) => !right.includes(c));
+    const rest = shuffle(rnd, Object.keys(SMALL_LOOKS).filter((c) => !right.includes(c) && !twins.includes(c) && (k || !'bdpq'.includes(c)))); const wrong = [...twins, ...rest].slice(0, 6 - right.length);
+    return { mode: 'small', engine: word, right, cars: outOfOrder(rnd, [...right, ...wrong], right) };
+  });
+}
+// Two Words, One Train (grade 1, Longer words and sentences). The engine carries a picture whose name is two words in one, and the cars carry
+// words to read. First the wrong words look nothing like the two; then they look nearly the same (cap for cup, cane for cake); and last
+// one of them stands in another long word with the same end or start, so only the picture tells (pan for cup, when the picture is a cupcake).
+export function twoTrains(round) {
+  const rnd = lcgRandom(round * 61403 + 21); const names = shuffle(rnd, Object.keys(QVR7_JOINED)); const parts = (w) => QVR7_JOINED[w].slice(0, 2); const used = [];
+  const mates = (w) => names.filter((m) => m !== w && parts(m).some((p, i) => p === parts(w)[i]));
+  return [0, 1, 2].map((k) => {
+    const engine = names.find((w) => !used.includes(w) && (k < 2 || mates(w).length)); used.push(engine); const right = parts(engine); const near = QVR7_JOINED[engine].slice(2);
+    const same = k === 2 ? mates(engine).flatMap(parts).filter((p) => !right.includes(p)) : []; const far = names.filter((w) => w !== engine).flatMap(parts).filter((p) => p[0] !== right[0][0] && p[0] !== right[1][0]);
+    const wrong = []; for (const w of [...same.slice(0, 2), ...(k ? near : []), ...shuffle(rnd, far)]) { if (wrong.length < 4 && !wrong.includes(w) && !right.includes(w)) wrong.push(w); }
+    return { mode: 'two', engine, right, cars: outOfOrder(rnd, [...right, ...wrong], right) };
+  });
+}
+// The cars in a mixed order, never with the right ones already standing in theirs, so a child who takes them from left to right is not right.
+function outOfOrder(rnd, cars, right) { let c = shuffle(rnd, cars); while (c.filter((x) => right.includes(x)).join() === right.join()) c = shuffle(rnd, c); return c; }
+// What the voice says in these two games: on is how many cars are on the train when the car is tried.
+export function trainSay(what, q, car = '', on = 0) {
+  const W = capFirst(q.engine); const C = capFirst(car); const next = q.right[on]; const later = q.right.indexOf(car) > on;
+  if (q.mode === 'small') {
+    if (what === 'ask') return `This word is ${q.engine}. Find its small letters, from the first to the last.`;
+    if (what === 'word') return `Small ${car}.`;
+    if (what === 'yes') return `Big ${car.toUpperCase()} and small ${car}. They go together!`;
+    if (what === 'no') return later ? `Small ${car} comes later. Find small ${next} first.` : `${SMALL_LOOKS[car]} Now find small ${next}.`;
+    return `Small ${listInWords(q.right)}. ${W}! All aboard!`;
+  }
+  if (what === 'ask') return `${W}. Which word does it start with, and which word does it end with?`;
+  if (what === 'word') return `${C}.`;
+  if (what === 'yes') return on === 0 ? `${C}! That is how ${q.engine} starts.` : `${C}! That is how ${q.engine} ends.`;
+  if (what === 'no') return later ? `${C} comes at the end. Which word comes first?` : `${C}. That is not how ${q.engine} ${on ? 'ends' : 'starts'}.`;
+  return `${capFirst(q.right[0])} and ${q.right[1]} make ${q.engine}. All aboard!`;
+}
+const listInWords = (list) => `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
 
 // Drum It Back. A beat is a run of letters: c is a clap, t a tap on the drum, s a shake and w a wait. A round is six beats that grow
 // from three to five (DRUM_LENGTHS). The first has no wait; each later one has exactly one, and always between two sounds, since a wait
@@ -5282,20 +5367,81 @@ export function stepsRounds(round) {
 // What bringing one thing does, given what is already on the two places (brought, none or one). The first thing just lands; the second
 // decides: right, the right two in the wrong order, or not the two asked for.
 export function stepsTry(q, brought, thing) {
-  if (brought.includes(thing) || !q.shelf.includes(thing) || brought.length > 1) return { sign: 'none', brought };
+  const n = q.want.length; if (brought.includes(thing) || !q.shelf.includes(thing) || brought.length >= n) return { sign: 'none', brought };
   const next = [...brought, thing];
-  if (next.length < 2) return { sign: 'lands', brought: next };
-  if (next[0] === q.want[0] && next[1] === q.want[1]) return { sign: 'right', brought: next };
+  if (next.length < n) return { sign: 'lands', brought: next };
+  if (next.every((t, i) => t === q.want[i])) return { sign: 'right', brought: next };
   return { sign: next.every((t) => q.want.includes(t)) ? 'order' : 'wrong', brought: next };
 }
 // The words: the two steps, asked in the lesson's two ways, and what the voice says after a pair.
 export function stepsSay(sign, q) {
+  if (q && q.set === 'wagon') return wagonSay(sign, q); if (q && q.set === 'book') return bookSay(sign, q);
   const [a, b] = q ? q.want : ['', ''];
   if (sign === 'ask') return q.first ? `First get the ${a}, then get the ${b}.` : `Get the ${a}, and then get the ${b}.`;
   if (sign === 'right') return `Yes! First the ${a}, and then the ${b}.`;
   if (sign === 'order') return `You got both! Now try the ${a} first, and then the ${b}.`;
   if (sign === 'wrong') return `Not those two. ${stepsSay('ask', q)}`;
   return 'Everything is on the table. Time for the party!';
+}
+// ---------- Load the Wagon and The Mixed-Up Book (pass RC, GC; pre-K 4) ----------
+// In plain terms: both are played on First This, Then That's board with three places in the place of two, so the drag, the tap, taking a
+// thing back and the judge (stepsTry) are the same. Which one a round belongs to is its set, and stepsDeal hands each game its own rounds.
+export function stepsDeal(game, round) { return game && game.steps === 'wagon' ? wagonRounds(round) : game && game.steps === 'book' ? bookRounds(round) : stepsRounds(round); }
+// Load the Wagon (Listening, words and sentences: the lesson Three steps). A voice asks for three things, and the child puts them in the wagon
+// in that order, first, next and last. Four loads make a round, and the shelf grows from four things to six. The three never stand on the
+// shelf in the order they are asked for, so taking them from left to right is never right. Then everything brought is at the park.
+export const WAGON_SHELF = [4, 5, 6, 6];
+export function wagonRounds(round) {
+  const rnd = lcgRandom(round * 48271 + 77); const deck = shuffle(rnd, STEPS_THINGS);
+  return WAGON_SHELF.map((size, k) => {
+    const want = deck.slice(k * 3, k * 3 + 3); const rest = shuffle(rnd, deck.slice(k * 3 + 3)).slice(0, size - 3); const shelf = shuffle(rnd, [...want, ...rest]);
+    const at = want.map((t) => shelf.indexOf(t)).sort((a, b) => a - b); const turn = pick(rnd, [[0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]);   // which of the three stands first, next and last on the shelf
+    at.forEach((spot, i) => { shelf[spot] = want[turn[i]]; });
+    return { set: 'wagon', want, shelf, first: k % 2 === 1 };
+  });
+}
+function wagonSay(sign, q) {
+  const [a, b, c] = q.want;
+  if (sign === 'ask') return q.first ? `First get the ${a}, next get the ${b}, and last get the ${c}.` : `Get the ${a}, get the ${b}, and then get the ${c}.`;
+  if (sign === 'right') return `Yes! First the ${a}, next the ${b}, and last the ${c}. Off we go!`;
+  if (sign === 'order') return `You got all three! Now try the ${a} first. Next comes the ${b}, and last the ${c}.`;
+  if (sign === 'wrong') return `Not those three. ${wagonSay('ask', q)}`;
+  return sign === 'end' ? 'Everything is at the park. Time for a picnic!' : '';
+}
+// The Mixed-Up Book (Stories, books and writing: the lesson Tell it again). Three pages fell out of a book. The child looks at what each page
+// shows and puts them back in the order it happened, first, next and last, and then the book tells its story. Each story goes one way only: the
+// seed goes into the soil, a sprout comes up, and a flower grows. Four books make a round. The last two books have one loose page too many, from some other
+// book, so a child has to ask what belongs as well as what comes first. A page is [its name, its drawing, what it says].
+export const BOOK_STORIES = [
+  [['muddy', 'drawing~muddy', 'a dog plays in the mud'], ['soap', 'soap', 'somebody gets the soap'], ['clean', 'drawing~clean', 'the dog has a bath']],
+  [['seed', 'seed', 'a seed goes into the soil'], ['sprout', 'sprout', 'a sprout comes up'], ['flower', 'flower', 'a flower grows']],
+  [['cloud', 'cloud', 'big gray clouds roll in'], ['snow', 'snow', 'snow falls'], ['snowman', 'snowman', 'Kai builds a snowman']],
+  [['gray', 'cloud', 'big gray clouds roll in'], ['rain', 'rain', 'rain falls'], ['puddle', 'puddle~water', 'there is a puddle to jump in']],
+  [['note', 'note~love', 'Nora writes a note'], ['envelope', 'envelope', 'she puts it in an envelope'], ['mailbox', 'mailbox', 'she puts it in the mailbox']],
+  [['socks', 'sock', 'Ben puts on his socks'], ['shoes', 'shoe', 'he puts on his shoes'], ['door', 'door~ajar', 'he goes out the door']],
+  [['backpack', 'backpack', 'Mia packs her backpack'], ['bus', 'bus', 'she rides on the bus'], ['teacher', 'teacher', 'she says hi to her teacher']],
+];
+// Pages that could be read into another story, so they are never its page too many: rain falls on a seed, and a child goes out the door to a bus.
+const BOOK_WET = ['cloud', 'snow', 'snowman', 'gray', 'rain', 'puddle'];
+const BOOK_NEAR = { muddy: [...BOOK_WET, 'socks', 'shoes', 'door'], seed: BOOK_WET, cloud: ['gray', 'rain', 'puddle', 'socks', 'shoes', 'door'], gray: ['cloud', 'snow', 'snowman', 'socks', 'shoes', 'door', 'muddy', 'seed', 'sprout', 'flower'], note: ['door', 'bus', 'backpack'], socks: [...BOOK_WET, 'mailbox', 'muddy', 'clean', 'backpack', 'bus', 'teacher'], backpack: ['socks', 'shoes', 'door', 'note', 'envelope', ...BOOK_WET] };
+export const BOOK_LOOSE = [3, 3, 4, 4];
+export const bookPage = (id) => { for (const st of BOOK_STORIES) { const p = st.find((x) => x[0] === id); if (p) return { icon: p[1], says: p[2] }; } return null; };
+export function bookRounds(round) {
+  const rnd = lcgRandom(round * 39373 + 5); const sky = pick(rnd, ['cloud', 'gray']); const deck = shuffle(rnd, BOOK_STORIES.filter((st) => st[0][0] !== sky));   // the snow or the rain, since both begin with the same cloud
+  return BOOK_LOOSE.map((size, k) => {
+    const want = deck[k].map((p) => p[0]); const near = BOOK_NEAR[want[0]] || [];
+    const other = pick(rnd, BOOK_STORIES.filter((st) => st !== deck[k]).flatMap((st) => st.map((p) => p[0])).filter((id) => !near.includes(id)));
+    let loose = shuffle(rnd, size > 3 ? [...want, other] : want); while (loose.filter((t) => want.includes(t)).join() === want.join()) loose = shuffle(rnd, loose);   // never lying in order already
+    return { set: 'book', want, shelf: loose };
+  });
+}
+function bookSay(sign, q) {
+  const [a, b, c] = q.want.map((id) => bookPage(id).says);
+  if (sign === 'ask') return q.shelf.length > 3 ? 'One page here is from some other book. What happened first, next and last?' : 'These pages fell out. What happened first, next and last?';
+  if (sign === 'right') return `First, ${a}. Next, ${b}. Last, ${c}. The end!`;
+  if (sign === 'order') return 'Those pages go in this book. Look again. What happened first?';
+  if (sign === 'wrong') return 'One of those pages is from some other book. Look again!';
+  return sign === 'end' ? 'Four books are fixed. What good stories!' : '';
 }
 // ---------- Keep Him Cool (pass RA, RG2; Looking at the world, kindergarten: the lesson Make some shade) ----------
 // In plain terms: the sun shines on a snowman, and he drips. The child picks one of three things and puts it in one of three places: on
@@ -113446,6 +113592,7 @@ export const COURSE_GAMES = {
   'math-4': ['path-even'],
   'multiplication-3': ['catch-multiples-3', 'balance-times'],   // pass MP (round one): multiples of 3 and times facts, which this course teaches
   'very-first-steps-pk3': ['dots-kite', 'sort-color'],   // four dots, as Three Dots teaches (pass MA; it was grade 1's); Red and Blue sorts by color, as the Red and Blue lesson says word for word (pass MB; it was Listen and Point's, which now has Step on the Circles)
+  'letters-k': ['hitch-letters-k'], 'reading-1b': ['hitch-reading-1b'], 'talking-pk4': ['steps-wagon'], 'stories-pk4': ['steps-book'],   // pass RC, GC
   'counting-pk3': ['set-cups'],   // pass RC: it went with Show how many, the lesson it plays
   'listen-and-point-pk3': ['path-circles', 'steps-party'],   // pass MB: circles and squares, as Circle and Square teaches
   'art-3': ['mix-art-3'],
@@ -113516,7 +113663,6 @@ export const COURSE_GAMES = {
   'letters-pk4': ['spot-first-sounds'],   // pass RC: Find the Letter went with Big letters and the three tracing lessons
   'counting-k': ['maze-small', 'ten-counting-k'],   // pass RA: Fill the Ten, a bus with ten seats, as Making ten's frame has ten spaces
   'shapes-k': ['catch-circles'],   // as Shapes teaches; it came with Shapes from Counting in pass RC
-  'letters-k': [],   // none since pass RC, when Change One Letter went to Sounds and first words: a game of its own is to come
   'words-k': ['swap-letters-k'],   // pass RC: it went with Change a letter
   'stories-k': ['jigsaw-stories-k'],   // pass QU: put a tale's place back together, by day or at night
   'writing-1': ['buckets-writing-1'],   // pass QV: naming words in one bucket, doing words in the other

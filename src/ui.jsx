@@ -22423,6 +22423,16 @@ function SetGame({ round, onScore = null, demo = false }) {
 // lower plank for three, then on both), the two places on the table, and the back of the table, where what was brought waits for the
 // party.
 const PARTY_SHELF = { 3: [3], 4: [2, 2], 5: [3, 2], 6: [3, 3] };
+// The other two games on this board (pass RC, GC) have three places: in the wagon, and in the open book.
+const WAGON_PLACES = [[25, 80], [50, 80], [75, 80]]; const BOOK_PLACES = [[19, 80], [50, 80], [81, 80]];
+const STEPS_WORDS = { party: { hint: 'Listen to both steps. Then do them in order.', what: 'Pair', all: 'Five pairs brought' }, wagon: { hint: 'Listen to all three steps. Then do them in order.', what: 'Load', all: 'Four loads at the park' }, book: { hint: 'What happened first, next and last?', what: 'Book', all: 'Four books fixed' } };
+// One loose page of The Mixed-Up Book, a sheet of paper with its picture on it.
+function LoosePage({ id, s }) { return <g><rect x="0.6" y="0.6" width={s - 1.2} height={s - 1.2} rx="1.6" fill="#FFFFFF" stroke="#2E2E2E" strokeWidth="0.8" /><g transform={`translate(${s * 0.1} ${s * 0.1})`}><IconPic name={bookPage(id).icon} size={s * 0.8} /></g></g>; }
+// The red wagon, its three places numbered, and the book lying open, with a place for each page.
+function WagonBed() {
+  return <g><path d="M93 72 Q97 66 97 58" fill="none" stroke="#4A4F55" strokeWidth="2" strokeLinecap="round" /><rect x="7" y="68" width="87" height="25" rx="3" fill="#D94A3D" stroke="#2E2E2E" strokeWidth="0.9" /><rect x="10" y="70.5" width="81" height="19" rx="2" fill="#F7D9CF" stroke="#2E2E2E" strokeWidth="0.6" />{[22, 78].map((x) => <g key={x}><circle cx={x} cy="95" r="7" fill="#4A4F55" stroke="#2E2E2E" strokeWidth="0.9" /><circle cx={x} cy="95" r="2.6" fill="#F2C230" /></g>)}</g>;
+}
+function OpenBook() { return <g><rect x="1.5" y="61" width="97" height="38" rx="3" fill="#3F78B4" stroke="#2E2E2E" strokeWidth="0.9" /><path d="M4 64 Q19 60.5 34.5 64 V96 Q19 92.5 4 96 Z M34.5 64 Q50 60.5 65.5 64 V96 Q50 92.5 34.5 96 Z M65.5 64 Q81 60.5 96 64 V96 Q81 92.5 65.5 96 Z" fill="#FFFDF5" stroke="#2E2E2E" strokeWidth="0.7" strokeLinejoin="round" /></g>; }
 const partySpots = (n) => { const rows = PARTY_SHELF[n]; return rows.flatMap((c, r) => Array.from({ length: c }, (_, i) => [50 + (i - (c - 1) / 2) * (c === 2 ? 36 : 30), rows.length === 1 ? 29.5 : r ? 41 : 16])); };
 const PARTY_PLACES = [[30, 87], [70, 87]];
 const partyBack = (i) => [9.5 + i * 9, 67.5];
@@ -22430,22 +22440,24 @@ const partyBack = (i) => [9.5 + i * 9, 67.5];
 // table to take it back before the second is down. The wrong two, or the right two the wrong way round, go home and the voice says
 // why. With no voice the two things are drawn in a row at the top, first and then second, and stay there. After five pairs the shelf
 // goes, the friends come, and everything brought is the party. The best counts the pairs that were right the first time.
-function StepsGame({ round, onScore = null, demo = false }) {
-  const rounds = useMemo(() => stepsRounds(round), [round]);
+function StepsGame({ game, round, onScore = null, demo = false }) {
+  const rounds = useMemo(() => stepsDeal(game, round), [game, round]); const set = rounds[0].set || 'party'; const W = STEPS_WORDS[set]; const places = set === 'wagon' ? WAGON_PLACES : set === 'book' ? BOOK_PLACES : PARTY_PLACES;
   const [k, setK] = useState(0); const [brought, setBrought] = useState([]); const [sign, setSign] = useState(null); const [done, setDone] = useState(false);
   const [drag, setDrag] = useState(null);   // the thing under the finger, and where it is
   const [clean, setClean] = useState(true); const [firstTime, setFirstTime] = useState(0);
   const scene = useRef(null); const downAt = useRef(null); const timer = useRef(null); const calm = prefersReducedMotion(); const voice = canSpeak();
+  const [rolling, setRolling] = useState(false);   // a full wagon stands a moment while the three are named, and then it rolls off to the park
   const lastTap = useRef(null); const q = rounds[Math.min(k, rounds.length - 1)]; const spots = partySpots(q.shelf.length);
   useEffect(() => { setK(0); setDone(false); setFirstTime(0); }, [round]);
   useEffect(() => { clearTimeout(timer.current); setBrought([]); setSign(null); setDrag(null); setClean(true); speak(stepsSay('ask', q)); return () => clearTimeout(timer.current); }, [q]);
   useEffect(() => { if (done && onScore && firstTime > 0) onScore(firstTime, 'high'); }, [done]);
+  useEffect(() => { setRolling(false); if (sign !== 'right') return undefined; const t = setTimeout(() => setRolling(true), 1500); return () => clearTimeout(t); }, [sign, k]);
   // A right pair holds while its praise is said, then a beat (afterSaid), and the next two steps come, or the party.
   useEffect(() => { if (sign !== 'right' || done) return undefined; return afterSaid(stepsSay('right', q), () => { if (k + 1 >= rounds.length) { setDone(true); speak(stepsSay('end', q)); } else setK(k + 1); }); }, [sign]);
   // One thing brought to the table, handed to the rule in logic.mjs. A pair that is not right wears its sign for a moment and goes home.
   const bring = (thing) => {
     if (sign || done) return; const r = stepsTry(q, brought, thing); if (r.sign === 'none') return;
-    if (typeof playTap === 'function') playTap(); setBrought(r.brought); if (r.sign === 'lands') return;
+    if (typeof playTap === 'function') playTap(); setBrought(r.brought); if (r.sign === 'lands') { if (set === 'book') speak(`${capFirst(bookPage(thing).says)}.`); return; }   // a page says what it shows as it goes in
     setSign(r.sign); if (r.sign === 'right') { setFirstTime((n) => n + (clean ? 1 : 0)); return; }
     setClean(false); speak(stepsSay(r.sign, q)); timer.current = setTimeout(() => { setBrought([]); setSign(null); }, voice ? 1300 : 3200);   // with no voice the reason is read, so it stays longer
   };
@@ -22457,26 +22469,38 @@ function StepsGame({ round, onScore = null, demo = false }) {
     const tapped = onlyTapped(x0, y0, x, y); if (tapped && tappedTwice(lastTap, thing)) return;
     if (on) { if (tapped || y < 56) takeBack(thing); } else if (tapped || y > 56) bring(thing);
   };
-  const size = q.shelf.length > 4 ? 21 : q.shelf.length > 3 ? 23 : 28; const taken = rounds.slice(0, k).flatMap((r) => r.want);
+  const size = set === 'book' ? (q.shelf.length > 3 ? 24 : 27) : q.shelf.length > 4 ? 21 : q.shelf.length > 3 ? 23 : 28; const roll = set === 'wagon' && rolling && !done && !calm; const taken = rounds.slice(0, k).flatMap((r) => r.want);
   // Where a thing is now: under the finger, on its place on the table, or on the shelf.
-  const spot = (thing, i) => { if (drag && drag.thing === thing) return [drag.x, drag.y]; const p = brought.indexOf(thing); return p >= 0 ? PARTY_PLACES[p] : spots[i]; };
+  const spot = (thing, i) => { if (drag && drag.thing === thing) return [drag.x, drag.y]; const p = brought.indexOf(thing); return p >= 0 ? places[p] : spots[i]; };
   const demoThing = demo && !sign ? q.want[brought.length] : null;
   const wrong = sign === 'order' || sign === 'wrong';
-  const words = done ? `Five pairs brought${firstTime ? `, ${firstTime} right the first time` : ''}. Tap the round arrow for more.` : sign ? stepsSay(sign, q) : voice ? 'Listen to both steps. Then do them in order.' : stepsSay('ask', q);
+  const words = done ? `${W.all}${firstTime ? `, ${firstTime} right the first time` : ''}. Tap the round arrow for more.` : sign ? stepsSay(sign, q) : voice && set !== 'book' ? W.hint : stepsSay('ask', q);
   const all = rounds.flatMap((r) => r.want); const again = () => speak(stepsSay('ask', q)); useAskAgain(again, `${k}|${brought.join()}|${sign}|${drag ? 1 : 0}`, demo || !!sign || done);
   return (
     <div className="edu-game-box" style={{ ...GAME_BOX, ...GB_BOX, padding: 12 }} data-steps-want={done ? '' : q.want.join(' ')} data-right-hold={sign === 'right' && !done ? '' : undefined}>
-      <SpokenRow margin="0 0 6px" minHeight={44} texts={[...(voice ? ['Listen to both steps. Then do them in order.'] : []), ...['right', 'order', 'wrong', 'ask'].map((s) => stepsSay(s, q))]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!sign && !done && canSpeak() && <HearAgain data-demo-replay="" onClick={again} />}>
+      <SpokenRow margin="0 0 6px" minHeight={44} texts={[...(voice ? [W.hint] : []), ...['right', 'order', 'wrong', 'ask'].map((s) => stepsSay(s, q))]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!sign && !done && canSpeak() && <HearAgain data-demo-replay="" onClick={again} />}>
         <p data-demo-look="" data-steps-words="" style={{ margin: 0, fontSize: 18, fontWeight: 700, color: sign === 'right' && !done ? B.green : B.ink, textAlign: 'center' }}>{words}</p>
       </SpokenRow>
       {/* With no voice the two steps are two small drawings, read left to right, each with its number, and an arrow between them. */}
-      {!voice && !done && <div data-steps-shown="" role="img" aria-label={stepsSay('ask', q)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, margin: '0 0 6px' }}>
-        {q.want.map((t, i) => <React.Fragment key={t}>{i === 1 && <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke={B.ink} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}<span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><b style={{ fontSize: 18 }}>{i + 1}</b><IconPic name={t} size={46} /></span></React.Fragment>)}
+      {!voice && !done && set !== 'book' && <div data-steps-shown="" role="img" aria-label={stepsSay('ask', q)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, margin: '0 0 6px' }}>
+        {q.want.map((t, i) => <React.Fragment key={t}>{i > 0 && <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke={B.ink} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}<span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><b style={{ fontSize: 18 }}>{i + 1}</b><IconPic name={t} size={q.want.length > 2 ? 34 : 46} /></span></React.Fragment>)}
       </div>}
-      <svg ref={scene} viewBox="0 0 100 104" style={GB_SCENE} role="group" aria-label={done ? 'A party table with everything on it' : 'A shelf of things, and a table'} onPointerMove={carry} onPointerUp={letGo} onPointerCancel={() => setDrag(null)}>
+      <svg ref={scene} viewBox="0 0 100 104" style={GB_SCENE} role="group" aria-label={set === 'wagon' ? (done ? 'A picnic in the park with everything on the grass' : 'A shelf of things, and a wagon') : set === 'book' ? (done ? 'Four fixed books' : 'Loose pages, and an open book') : done ? 'A party table with everything on it' : 'A shelf of things, and a table'} onPointerMove={carry} onPointerUp={letGo} onPointerCancel={() => setDrag(null)}>
         <rect width="100" height="104" rx="5" fill="#FBF1DC" />
-        <path d="M0 74 H100 V99 Q100 104 95 104 H5 Q0 104 0 99 Z" fill="#E7D3AE" />
-        {done ? (
+        <path d="M0 74 H100 V99 Q100 104 95 104 H5 Q0 104 0 99 Z" fill={set === 'wagon' ? '#BFD9A4' : '#E7D3AE'} />
+        {done && set === 'wagon' ? (
+          <g>
+            {/* The park: sky, a tree and the sun, three friends, and every thing the wagon brought. */}
+            <rect width="100" height="60" rx="5" fill="#CFE8F5" /><rect y="50" width="100" height="54" rx="5" fill="#A9CF8B" /><g transform="translate(0 20)"><IconPic name="tree" size={34} /></g><g transform="translate(80 2)"><IconPic name="sun" size={17} /></g>
+            {[[42, 2], [64, 1], [86, 3]].map(([x, who], i) => <g key={x} className={calm ? undefined : 'edu-rise'} style={{ animationDelay: `${i * 0.15}s` }}><g transform={`translate(${x - 13} 30) scale(0.28)`}><KidFace k={picnicKids()[who]} /></g></g>)}
+            <path d="M5 63 H95 L99 101 H1 Z" fill="#FFFFFF" stroke="#C0503F" strokeWidth="1.4" strokeLinejoin="round" />
+          </g>
+        ) : done && set === 'book' ? (
+          <g>
+            {/* The four books, closed again, each with its last page on the cover. */}
+            {rounds.map((r, i) => <g key={r.want[0]} className={calm ? undefined : 'edu-rise'} style={{ animationDelay: `${i * 0.15}s` }}><g transform={`translate(${i % 2 ? 53 : 9} ${i < 2 ? 5 : 54})`}><rect width="38" height="45" rx="2.4" fill={PICNIC_CUPS[i % PICNIC_CUPS.length]} stroke="#2E2E2E" strokeWidth="0.9" /><path d="M5 0.6 V44.4" stroke="#2E2E2E" strokeWidth="0.7" /><g transform="translate(8 9)"><LoosePage id={r.want[2]} s={27} /></g></g></g>)}
+          </g>
+        ) : set === 'book' ? null : done ? (
           <g>
             {/* The party: bunting and balloons, three friends, and everything the child brought. */}
             <path d="M2 5 Q50 21 98 5" fill="none" stroke="#6B5A3A" strokeWidth="0.9" />
@@ -22489,24 +22513,25 @@ function StepsGame({ round, onScore = null, demo = false }) {
             {(q.shelf.length > 3 ? [27, 52] : [43]).map((y) => <g key={y}><rect x="3" y={y} width="94" height="3.6" rx="1.2" fill="#C98F4E" stroke="#8A5A26" strokeWidth="0.8" /></g>)}
           </g>
         )}
+        {set === 'book' && !done && <OpenBook />}{set === 'wagon' && !done && <g key={`w${k}`} style={roll ? { transform: 'translate(108px, 0)', transition: 'transform 1.3s ease-in' } : undefined}><WagonBed /></g>}
         {/* The table and its cloth, with the two places, numbered, first on the left. */}
-        <path d="M6 60 L94 60 L99 99 L1 99 Z" fill="#DCEBF7" stroke="#4F7FA8" strokeWidth="1" strokeLinejoin="round" /><path d="M1 99 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0" fill="#DCEBF7" stroke="#4F7FA8" strokeWidth="0.9" />
-        {!done && PARTY_PLACES.map(([x, y], i) => <g key={x} data-steps-place={i + 1} data-demo-drop={demo && !sign && brought.length === i ? '' : undefined}>
-          <ellipse cx={x} cy={y + 1.5} rx="16" ry="10.6" fill="#FFFFFF" stroke={wrong ? B.clay : sign === 'right' ? B.green : '#4F7FA8'} strokeWidth={wrong || sign === 'right' ? 1.6 : 0.9} strokeDasharray={wrong ? '3 2' : undefined} />
-          <circle cx={x - 15} cy={y - 6.4} r="4" fill="#FFFFFF" stroke="#2E2E2E" strokeWidth="0.6" /><text x={x - 15} y={y - 6.2} fontSize="5.6" fontWeight="700" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill="#2E2E2E">{i + 1}</text>
+        {set === 'party' && <g>        <path d="M6 60 L94 60 L99 99 L1 99 Z" fill="#DCEBF7" stroke="#4F7FA8" strokeWidth="1" strokeLinejoin="round" /><path d="M1 99 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0" fill="#DCEBF7" stroke="#4F7FA8" strokeWidth="0.9" /></g>}
+        {!done && places.map(([x, y], i) => <g key={`${k}.${x}`} data-steps-place={i + 1} data-demo-drop={demo && !sign && brought.length === i ? '' : undefined} style={roll ? { transform: 'translate(108px, 0)', transition: 'transform 1.3s ease-in' } : undefined}>
+          {set === 'party' ? <ellipse cx={x} cy={y + 1.5} rx="16" ry="10.6" fill="#FFFFFF" stroke={wrong ? B.clay : sign === 'right' ? B.green : '#4F7FA8'} strokeWidth={wrong || sign === 'right' ? 1.6 : 0.9} strokeDasharray={wrong ? '3 2' : undefined} /> : <rect x={x - (set === 'book' ? 14 : 11.6)} y={y - (set === 'book' ? 14 : 11.6)} width={set === 'book' ? 28 : 23.2} height={set === 'book' ? 28 : 23.2} rx="2.4" fill={set === 'book' ? '#F4EEDC' : '#FFFFFF'} stroke={wrong ? B.clay : sign === 'right' ? B.green : '#4F7FA8'} strokeWidth={wrong || sign === 'right' ? 1.6 : 0.9} strokeDasharray={wrong ? '3 2' : undefined} />}
+          <circle cx={x - (set === 'party' ? 15 : 11)} cy={y - (set === 'party' ? 6.4 : set === 'book' ? 18 : 13.5)} r="4" fill="#FFFFFF" stroke="#2E2E2E" strokeWidth="0.6" /><text x={x - (set === 'party' ? 15 : 11)} y={y - (set === 'party' ? 6.2 : set === 'book' ? 17.8 : 13.3)} fontSize="5.6" fontWeight="700" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill="#2E2E2E">{i + 1}</text>
         </g>)}
-        {!done && taken.map((t, i) => { const [x, y] = partyBack(i); return <g key={t} transform={`translate(${x - 4.6} ${y - 4.6})`} style={{ pointerEvents: 'none' }}><IconPic name={t} size={9.2} /></g>; })}
-        {done && all.map((t, i) => { const [x, y] = [12 + (i % 5) * 19, i < 5 ? 68 : 86]; return <g key={t} transform={`translate(${x - 8.5} ${y - 8.5})`}><IconPic name={t} size={17} /></g>; })}
+        {!done && set === 'party' && taken.map((t, i) => { const [x, y] = partyBack(i); return <g key={t} transform={`translate(${x - 4.6} ${y - 4.6})`} style={{ pointerEvents: 'none' }}><IconPic name={t} size={9.2} /></g>; })}
+        {done && set !== 'book' && all.map((t, i) => { const [x, y] = set === 'wagon' ? [13 + (i % 6) * 14.8, i < 6 ? 73 : 89] : [12 + (i % 5) * 19, i < 5 ? 68 : 86]; return <g key={t} transform={`translate(${x - 8.5} ${y - 8.5})`}><IconPic name={t} size={17} /></g>; })}
         {/* The things. Each has a square of its own to press, so a thin spoon is as easy to take as a cake; the one under the finger is
             drawn last, over the others. */}
-        {!done && q.shelf.map((t, i) => ({ t, i })).sort((a, b) => (drag && drag.thing === a.t ? 1 : 0) - (drag && drag.thing === b.t ? 1 : 0)).map(({ t, i }) => { const [x, y] = spot(t, i); const held = drag && drag.thing === t; const s = held ? size * 1.12 : size; return (
-          <g key={`${k}-${t}`} role="button" tabIndex={0} aria-label={t} data-steps-thing={t} data-on-table={brought.includes(t) ? '' : undefined} data-demo-drag={demoThing === t ? '' : undefined}
+        {!done && q.shelf.map((t, i) => ({ t, i })).sort((a, b) => (drag && drag.thing === a.t ? 1 : 0) - (drag && drag.thing === b.t ? 1 : 0)).map(({ t, i }) => { const [x, y] = spot(t, i); const held = drag && drag.thing === t; const s = held ? size * 1.12 : size; const off = roll && brought.includes(t); return (
+          <g key={`${k}-${t}`} role="button" tabIndex={0} aria-label={set === 'book' ? capFirst(bookPage(t).says) : t} data-steps-thing={t} data-on-table={brought.includes(t) ? '' : undefined} data-demo-drag={demoThing === t ? '' : undefined}
             onPointerDown={(e) => lift(t, e)} onKeyDown={pressKeys(() => (brought.includes(t) ? takeBack(t) : bring(t)))}
-            style={{ transform: `translate(${x - s / 2}px, ${y - s / 2}px)`, transition: held || calm ? 'none' : 'transform 0.25s ease', cursor: sign ? 'default' : 'grab', touchAction: 'none' }}>
-            <rect width={s} height={s} fill="transparent" /><IconPic name={t} size={s} />
+            style={{ transform: `translate(${x - s / 2 + (off ? 108 : 0)}px, ${y - s / 2}px)`, transition: held || calm ? 'none' : off ? 'transform 1.3s ease-in' : 'transform 0.25s ease', cursor: sign ? 'default' : 'grab', touchAction: 'none' }}>
+            <rect width={s} height={s} fill="transparent" />{set === 'book' ? <LoosePage id={t} s={s} /> : <IconPic name={t} size={s} />}
           </g>); })}
       </svg>
-      {gameDots(rounds.length, k, done, 'Pair')}
+      {gameDots(rounds.length, k, done, W.what)}
       <Done show={done} />
     </div>
   );
@@ -22580,7 +22605,7 @@ function gcPress(ref, fn) {
 // trains make a round, and the best counts the trains that left with no wrong car.
 const GC_PAINT = ['#4A86C5', '#7DC383', '#F2C230', '#9B7FC7', '#4FB3A5', '#F09A3E'];
 // One car (or, with engine, the engine), its picture in a white window. A place that is still empty is a dashed outline.
-function HitchCar({ word = null, paint = GC_PAINT[0], w = 80, engine = false, next = false, glow = false }) {
+function HitchCar({ word = null, print = null, paint = GC_PAINT[0], w = 80, engine = false, next = false, glow = false }) {
   const st = { stroke: '#2E2E2E', strokeWidth: 2.4, strokeLinejoin: 'round', strokeLinecap: 'round' }; const W = engine ? 136 : 100; const u = w / W; const x0 = engine ? 40 : 8;
   const wheel = (x, r = 9) => <g key={x}><circle cx={x} cy={95 - r} r={r} fill="#4A4F55" {...st} /><circle cx={x} cy={95 - r} r={r * 0.36} fill="#F2C230" /></g>;
   return (
@@ -22592,55 +22617,58 @@ function HitchCar({ word = null, paint = GC_PAINT[0], w = 80, engine = false, ne
           <path d="M38 8 L130 8 L130 80 L38 80 Z" fill="#4FB3A5" {...st} /><path d="M33 8 L135 8 L131 2 L37 2 Z" fill="#F2C230" {...st} /><rect x="46" y="14" width="76" height="60" rx="7" fill="#FFFFFF" {...st} strokeWidth="2" />{[36, 62, 88, 116].map((x) => wheel(x, x === 36 ? 7 : 9))}
         </g> : <g><path d="M-2 76 L102 76" stroke="#2E2E2E" strokeWidth="4" strokeLinecap="round" /><rect x="4" y="6" width="92" height="74" rx="9" fill={paint} {...st} strokeWidth={glow ? 4.4 : 2.4} /><rect x="13" y="14" width="74" height="60" rx="7" fill="#FFFFFF" {...st} strokeWidth="2" />{[26, 74].map((x) => wheel(x))}</g>}
       </svg>
-      {word !== null && <span style={{ position: 'absolute', left: (engine ? x0 + 6 : 13) * u, top: 14 * u, width: (engine ? 76 : 74) * u, height: 60 * u, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{hitchPic(word).startsWith('pic:') ? <StudentPicture name={word} size={Math.round(57 * u)} /> : <IconPic name={word} size={Math.round(60 * u)} />}</span>}
+      {word !== null && <span style={{ position: 'absolute', left: (engine ? x0 + 6 : 13) * u, top: 14 * u, width: (engine ? 76 : 74) * u, height: 60 * u, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{print ? <span style={{ fontFamily: FONT, fontWeight: 700, color: B.ink, lineHeight: 1, whiteSpace: 'nowrap', fontSize: Math.round(print.length === 1 ? 44 * u : Math.min(36, 122 / print.length) * u) }}>{print}</span> : hitchPic(word).startsWith('pic:') ? <StudentPicture name={word} size={Math.round(57 * u)} /> : <IconPic name={word} size={Math.round(60 * u)} />}</span>}
     </span>
   );
 }
-function HitchGame({ round, onScore = null, demo = false }) {
-  const trains = useMemo(() => hitchRounds(round), [round]); const { after, later, clear } = useGcLater(); const [boxRef, inner] = useGcWidth();
+function HitchGame({ game, round, onScore = null, demo = false }) {
+  const trains = useMemo(() => hitchDeal(game, round), [game, round]); const mode = trains[0].mode || null; const { after, later, clear } = useGcLater(); const [boxRef, inner] = useGcWidth();
   const [k, setK] = useState(0); const [on, setOn] = useState([]); const [lift, setLift] = useState(null); const [drag, setDrag] = useState(null); const [miss, setMiss] = useState(null); const [line, setLine] = useState(''); const [go, setGo] = useState(false); const [good, setGood] = useState(false); const [done, setDone] = useState(false);
   const holdNow = useRef(false); const trying = useRef(false); const slips = useRef([]); const pressed = useRef(0); const trainRef = useRef(null); const grip = useRef(null);
   const q = trains[Math.min(k, trains.length - 1)]; const voice = canSpeak();
+  // The words of this train, in the words of its game (hitchLine for the rhymes, trainSay for the two whose cars hook on in order), and what a car or an engine shows.
+  const lineOf = (what, t, car = '', n = 0) => (t.mode ? trainSay(what, t, car, n) : hitchLine(what, t.engine, car, [t.engine, ...t.right]));
+  const faceOf = (t, car = null) => (t.mode === 'small' ? (car || t.engine.toUpperCase()) : t.mode === 'two' ? car : null); const asked = (t) => (mode === 'small' ? `This word is ${t.engine}. Find its small letters, in order.` : mode === 'two' ? 'Two words make this word. Which one comes first?' : voice ? 'Which cars rhyme with the picture on the engine?' : `Which cars rhyme with ${t.engine}?`);
   const tell = (text, isGood = false) => { setLine(voice ? '' : text); setGood(isGood && !voice); };
   // Hear it again does nothing while a car's words are being said (trying) or the train is leaving: it clears what is waiting, and the train
   // waiting to leave went with it, so a child who tapped the train in the praise had a full train that never left (pass QZ, the game read and
   // the code read). A tap there no longer cuts the first car's praise off either.
   // A train comes in: its word is said, and taps wait a blink so that the word is on its way first (as Find the Letter's asks do).
-  const open = (n) => { clear(); trying.current = false; setK(n); setOn([]); setLift(null); setDrag(null); setMiss(null); setGo(false); tell(''); holdNow.current = voice && !demo; if (voice && !demo) later(() => { holdNow.current = false; }, 120); speak(hitchLine('ask', trains[n].engine)); };
+  const open = (n) => { clear(); trying.current = false; setK(n); setOn([]); setLift(null); setDrag(null); setMiss(null); setGo(false); tell(''); holdNow.current = voice && !demo; if (voice && !demo) later(() => { holdNow.current = false; }, 120); speak(lineOf('ask', trains[n])); };
   useEffect(() => { slips.current = []; setDone(false); open(0); return clear; }, [trains]);
   useEffect(() => { if (!done) return; const clean = trains.length - new Set(slips.current).size; if (onScore && clean > 0) onScore(clean, 'high'); }, [done]);
-  const leave = () => { setGo(true); const all = [q.engine, ...q.right]; tell(sentencesOf(hitchLine('go', q.engine, '', all))[0], true);
-    after(hitchLine('go', q.engine, '', all), () => { if (k + 1 < trains.length) { open(k + 1); return; } holdNow.current = false; tell(''); setDone(true); speak('Three trains left the station. You found every rhyme!'); }); };
+  const leave = () => { setGo(true); tell(sentencesOf(lineOf('go', q))[0], true);
+    after(lineOf('go', q), () => { if (k + 1 < trains.length) { open(k + 1); return; } holdNow.current = false; tell(''); setDone(true); speak(mode === 'small' ? 'Three trains left the station. You found every small letter!' : mode === 'two' ? 'Three trains left the station. You found both words every time!' : 'Three trains left the station. You found every rhyme!'); }); };
   // Trying a car on the train: a rhyme hooks on, anything else rolls back to its own place, and both words are said together.
-  const tryCar = (w) => { if (holdNow.current || done || on.includes(w)) return; setLift(null); holdNow.current = true; trying.current = true; const right = q.right.includes(w); const words = hitchLine(right ? 'yes' : 'no', q.engine, w); tell(words, right);
+  const tryCar = (w) => { if (holdNow.current || done || on.includes(w)) return; setLift(null); holdNow.current = true; trying.current = true; const right = hitchFits(q, on, w); const words = lineOf(right ? 'yes' : 'no', q, w, on.length); tell(words, right);
     if (right) { const now = [...on, w]; setOn(now); if (typeof playTap === 'function') playTap(); after(words, () => { trying.current = false; if (now.length === q.right.length) leave(); else { tell(''); holdNow.current = false; } }, { hold: 900, beat: 250 }); return; }
     slips.current.push(k); setMiss(w); later(() => setMiss(null), 800); after(words, () => { trying.current = false; tell(''); holdNow.current = false; }, { hold: voice ? 800 : 1800, beat: 150 }); };
-  const take = (w) => { if (holdNow.current || done) return; setLift(w); tell(hitchLine('word', q.engine, w)); speak(hitchLine('word', q.engine, w)); };
+  const take = (w) => { if (holdNow.current || done) return; setLift(w); tell(lineOf('word', q, w)); speak(lineOf('word', q, w)); };
   const down = (w, e) => { if (holdNow.current || done) return; pressed.current = Date.now(); grabPointer(boxRef.current, e); grip.current = { w, x: e.clientX, y: e.clientY, far: false }; take(w); };
   const move = (e) => { const g = grip.current; if (!g) return; const dx = e.clientX - g.x; const dy = e.clientY - g.y; if (!g.far && Math.hypot(dx, dy) < 7) return; g.far = true; setDrag({ w: g.w, dx, dy }); };
   const up = (e) => { const g = grip.current; if (!g) return; grip.current = null; setDrag(null); if (!g.far || e.type === 'pointercancel') return; const r = trainRef.current ? trainRef.current.getBoundingClientRect() : null; if (r && e.clientY <= r.bottom + 14) tryCar(g.w); };
-  const again = () => { if (done || go || trying.current || on.length === q.right.length) return; clear(); setMiss(null); tell(''); const busy = voice && voiceTalking(); holdNow.current = busy; if (busy) later(() => { holdNow.current = false; }, 120); speak(hitchLine('ask', q.engine)); };
-  const cols = inner >= 440 ? 6 : 3; const car = Math.min(104, Math.floor((inner - 24 - (cols - 1) * 8) / cols)); const unit = Math.min(104, Math.floor((inner - 24 - 10) / 3.36)); const nextRight = q.right.find((w) => !on.includes(w));
-  const small = Math.min(62, Math.floor((inner - 34) / 3.36));
-  const heads = [`Which cars rhyme with ${q.engine}?`, ...q.cars.map((w) => (w && q.right.includes(w) ? hitchLine('yes', q.engine, w) : hitchLine('no', q.engine, w)))];
+  const again = () => { if (done || go || trying.current || on.length === q.right.length) return; clear(); setMiss(null); tell(''); const busy = voice && voiceTalking(); holdNow.current = busy; if (busy) later(() => { holdNow.current = false; }, 120); speak(lineOf('ask', q)); };
+  const cols = inner >= 440 ? 6 : 3; const car = Math.min(104, Math.floor((inner - 24 - (cols - 1) * 8) / cols)); const unit = Math.min(104, Math.floor((inner - 24 - 10) / (1.36 + q.right.length))); const nextRight = q.right.find((w) => !on.includes(w));   // in every game the first right car not on yet, so the next in order too
+  const small = Math.min(62, Math.floor((inner - 34) / (1.36 + Math.max(...trains.map((t) => t.right.length)))));
+  const heads = mode ? [asked(q), ...q.right.flatMap((_, n) => q.cars.map((w) => lineOf(w === q.right[n] ? 'yes' : 'no', q, w, n)))] : [`Which cars rhyme with ${q.engine}?`, ...q.cars.map((w) => (w && q.right.includes(w) ? hitchLine('yes', q.engine, w) : hitchLine('no', q.engine, w)))];
   return (
     <div ref={boxRef} className="edu-game-box" data-hitch-answer={done ? '' : q.right.filter((w) => !on.includes(w)).join(' ')} data-right-hold={go ? '' : undefined} style={gcBox()} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-      <GcHead texts={voice ? ['Which cars rhyme with the picture on the engine?'] : heads} right={good} speaker={!done && voice && <GcAgain data-demo-replay="" onClick={again} />} line={done ? 'Three trains left the station!' : line || (voice ? 'Which cars rhyme with the picture on the engine?' : `Which cars rhyme with ${q.engine}?`)} />
-      {done ? <div data-hitch-end="" style={{ display: 'grid', gap: 10, justifyContent: 'center' }}>{trains.map((t) => <div key={t.engine} style={{ display: 'flex', alignItems: 'flex-end', borderBottom: `3px solid ${B.muted}` }}><HitchCar engine word={t.engine} w={Math.round(small * 1.36)} />{t.right.map((w, i) => <HitchCar key={w} word={w} w={small} paint={GC_PAINT[i * 2]} />)}</div>)}</div> : (
+      <GcHead texts={voice ? [asked(q)] : heads} right={good} speaker={!done && voice && <GcAgain data-demo-replay="" onClick={again} />} line={done ? 'Three trains left the station!' : line || asked(q)} />
+      {done ? <div data-hitch-end="" style={{ display: 'grid', gap: 10, justifyContent: 'center' }}>{trains.map((t) => <div key={t.engine} style={{ display: 'flex', alignItems: 'flex-end', borderBottom: `3px solid ${B.muted}` }}><HitchCar engine word={t.engine} w={Math.round(small * 1.36)} />{t.right.map((w, i) => <HitchCar key={w} word={w} print={faceOf(t, w)} w={small} paint={GC_PAINT[i * 2]} />)}</div>)}</div> : (
         <div>
           {/* The track, the engine and its two empty places. The whole train is one big target. */}
-          <div ref={trainRef} role="button" tabIndex={0} aria-label={`The train. ${2 - on.length} ${on.length === 1 ? 'place' : 'places'} left. ${lift ? `Tap to put ${lift} on.` : ''}`} {...gcPress(pressed, () => { if (lift) tryCar(lift); else again(); })} data-demo-look="" style={{ cursor: 'pointer', borderRadius: 12, padding: '10px 0 0', borderBottom: `4px solid ${B.muted}`, overflow: 'hidden', background: '#E6F1F8' }}>
+          <div ref={trainRef} role="button" tabIndex={0} aria-label={`The train. ${q.right.length - on.length} ${q.right.length - on.length === 1 ? 'place' : 'places'} left. ${lift ? `Tap to put ${lift} on.` : ''}`} {...gcPress(pressed, () => { if (lift) tryCar(lift); else again(); })} data-demo-look="" style={{ cursor: 'pointer', borderRadius: 12, padding: '10px 0 0', borderBottom: `4px solid ${B.muted}`, overflow: 'hidden', background: '#E6F1F8' }}>
             <div className={go && !prefersReducedMotion() ? 'edu-gc-leave' : undefined} style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: 2, opacity: go && prefersReducedMotion() ? 0.45 : 1 }}>
-              <HitchCar engine word={q.engine} w={Math.round(unit * 1.36)} />
-              {[0, 1].map((i) => <span key={i} data-demo-drop={demo && i === on.length ? '' : undefined} data-hitch-place={on[i] || ''}><HitchCar word={on[i] || null} w={unit} paint={GC_PAINT[Math.max(0, q.cars.indexOf(on[i]))]} next={i === on.length && !!lift} /></span>)}
+              <HitchCar engine word={q.engine} print={go ? null : faceOf(q)} w={Math.round(unit * 1.36)} />
+              {q.right.map((_, i) => <span key={i} data-demo-drop={demo && i === on.length ? '' : undefined} data-hitch-place={on[i] || ''}><HitchCar word={on[i] || null} print={on[i] ? faceOf(q, on[i]) : null} w={unit} paint={GC_PAINT[Math.max(0, q.cars.indexOf(on[i]))]} next={i === on.length && !!lift} /></span>)}
             </div>
           </div>
           <div role="group" aria-label="Six cars" style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, ${car}px)`, gap: 8, justifyContent: 'center', marginTop: 16 }}>
             {q.cars.map((w, i) => { const away = on.includes(w); const held = drag && drag.w === w; const up2 = lift === w; return (
-              <div key={`${k}-${w}`} role="button" tabIndex={away ? -1 : 0} aria-hidden={away ? 'true' : undefined} aria-label={capFirst(w)} aria-pressed={up2} data-hitch-car={w} data-demo-tap={demo && w === nextRight && !lift ? '' : undefined} data-demo-drag={demo && w === nextRight ? '' : undefined}
+              <div key={`${k}-${w}`} role="button" tabIndex={away ? -1 : 0} aria-hidden={away ? 'true' : undefined} aria-label={mode === 'small' ? `Small ${w}` : capFirst(w)} aria-pressed={up2} data-hitch-car={w} data-demo-tap={demo && w === nextRight && !lift ? '' : undefined} data-demo-drag={demo && w === nextRight ? '' : undefined}
                 onPointerDown={(e) => { if (!away) down(w, e); }} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !away) { e.preventDefault(); take(w); } }} onClick={() => { if (!away && Date.now() - pressed.current > 700) take(w); }}
                 style={{ width: car, visibility: away ? 'hidden' : 'visible', cursor: 'grab', touchAction: 'none', borderRadius: 12, position: 'relative', zIndex: held ? 5 : 1, transform: held ? `translate(${drag.dx}px, ${drag.dy}px) scale(1.06)` : up2 ? 'translateY(-6px)' : undefined, transition: held ? 'none' : 'transform 0.25s ease' }}>
-                <div data-hitch-miss={miss === w ? '' : undefined} className={miss === w ? 'edu-wobble' : undefined} style={{ borderRadius: 12 }}><HitchCar word={w} w={car} paint={GC_PAINT[i]} glow={up2} /></div>
+                <div data-hitch-miss={miss === w ? '' : undefined} className={miss === w ? 'edu-wobble' : undefined} style={{ borderRadius: 12 }}><HitchCar word={w} print={faceOf(q, w)} w={car} paint={GC_PAINT[i]} glow={up2} /></div>
                 <span aria-hidden="true" style={{ display: 'block', height: 5, margin: '3px 14% 0', borderRadius: 3, background: up2 ? '#A87B12' : 'transparent' }} />
               </div>); })}
           </div>
@@ -23539,6 +23567,8 @@ function gameInstructions(game, { keys = true } = {}) {
 }
 function gameInstructionsAll(game) {
   // GC (pass QZ): All Aboard, Drum It Back and Keep the Band Together.
+  if (game.hitch === 'small') return 'The engine carries a word in big letters, and six cars carry small letters. Find the small letter for the first big letter, then the next one, until the whole word is on. Tap a car to hear its letter, then drag it up to the train, or tap the train. A letter that looks a little like it rolls back. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
+  if (game.hitch === 'two') return 'The engine carries a picture, and its name is two words in one. Six cars carry words to read. Hook on the word it starts with, and then the word it ends with. Tap a car to hear its word, then drag it up to the train, or tap the train. A wrong word rolls back. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
   if (game.kind === 'hitch') return 'The engine carries a picture, and six cars wait. Two of them rhyme with it. Tap a car to hear its word, then drag it up to the train, or tap the train. A car that rhymes hooks on, and a car that does not rolls back. When two cars are on, the train leaves. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
   if (game.kind === 'drum' && game.drum === 'band') return 'A card shows four signs. A quarter note is one tap, two eighth notes are two quick taps, and a quarter rest is quiet. Largo is a slow beat, and allegro is a fast one. The sticks tick four times, and then you play the card on the drum. Your own first tap starts it. If a sign gets a red-brown edge, listen to the card and try again. Four cards, and then the band plays them all as one song. The best counts the cards that came right the first time.';
   if (game.kind === 'drum') return 'The pictures play a beat: a clap, a tap on the drum, a shake, or a wait. Then you tap the same pictures in the same order. Take all the time you like. After a wrong picture the beat plays again, and you start it again from the first one. The ones you had right stay in their places, faintly, to help you. Six beats, and then they all play as one song. The best counts the beats that came right the first time.';
@@ -23590,6 +23620,8 @@ function gameInstructionsAll(game) {
   if (game.kind === 'spot') return 'A picture made of lines and shapes in six colors, and a voice that asks for one piece at a time: the circle, the zigzag line, the blue shape. Tap the piece it asks for and it lights up; a wrong one gets a red-brown ring. Three to find in every picture, four pictures, and the clock counts up.';
   // GB (pass QZ)
   if (game.kind === 'set') return 'Friends sit down for a picnic, and each one needs one cup. Drag a cup from the basket to a friend, or tap a friend to hand one over. The voice counts each cup as it lands, and the last number tells how many. When everyone has a cup, tap the jug, and everybody drinks. A second cup for one friend goes back to the basket. If you tap the jug too soon, a friend with no cup holds up two empty hands. Four blankets.';
+  if (game.steps === 'wagon') return 'Listen to all three steps before you start. Then put the three things in the wagon in order, first, next and last. Drag each one, or tap it. Tap a thing in the wagon to take it back before the third one is in. If the three are not right, they go back to the shelf and you can try again. Tap the speaker to hear the steps again. On a device with no voice, three small pictures show the steps. Four loads, and then a picnic in the park.';
+  if (game.steps === 'book') return 'Three pages fell out of a book. Put them back in order, what happened first, next and last. Drag each page, or tap it, and it says what it shows. Tap a page in the book to take it out again before the third one is in. If the order is not right, the pages come back out and you can try again. In the last two books, one loose page is from some other book. Four books, and there is no clock.';
   if (game.kind === 'steps') return 'Listen to both steps before you start. Then bring the two things to the table in order, first one and then the other. Drag each one, or tap it. Tap a thing on the table to take it back before the second one is down. If the two are not right, they go back to the shelf and you can try again. Tap the speaker to hear the steps again. On a device with no voice, two small pictures show the steps. Five pairs, and then a party.';
   if (game.kind === 'share') return 'A pile of cookies and two or three plates, and one fair rule: the same on every plate. Tap a plate to put a cookie on it, or tap it again to take one back, until the pile is empty and every plate matches, then tap Check. Four rounds, and the clock counts up.';
   // Which Sense's instructions in plain words (pass MQ, Mikey: "the first part of the sentence and a couple of other sections kind of
@@ -24349,6 +24381,7 @@ function bestLine(game, kept) {
 function GameThumb({ kind, game = null }) {
   const k = '#2E2E2E';
   // GC (pass QZ): a little train; four pads, one lit; and a drum under two signs.
+  if (game && game.kind === 'hitch' && game.hitch !== 'rhymes') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 34h36" stroke={k} strokeWidth="1.4" /><g stroke={k} strokeWidth="1.1" strokeLinejoin="round"><path d="M5 17l-1-6h6l-1 6z" fill="#4A4F55" /><rect x="3" y="17" width="9" height="12" rx="3" fill="#4FB3A5" /><rect x="11" y="10" width="12" height="19" rx="1.5" fill="#4FB3A5" /><rect x="13.2" y="13" width="7.6" height="8" rx="1" fill="#fff" /><rect x="26" y="14" width="12" height="15" rx="2" fill="#F2C230" /><path d="M23 26h3" /><rect x="27.6" y="16" width="8.8" height="9" rx="1" fill="#fff" />{[7, 17, 29, 35].map((x) => <circle key={x} cx={x} cy="30.4" r="3" fill="#4A4F55" />)}</g>{game.hitch === 'small' ? <g fontFamily="sans-serif" fontWeight="700" textAnchor="middle" fill={k}><text x="17" y="19.8" fontSize="8">B</text><text x="32" y="23.4" fontSize="8">b</text></g> : <g><g transform="translate(13.4 13.2)"><IconPic name="cupcake" size={7.4} /></g><text x="32" y="22.6" fontSize="5" fontFamily="sans-serif" fontWeight="700" textAnchor="middle" fill={k}>cup</text></g>}<circle cx="12" cy="6" r="2.4" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /><circle cx="18" cy="4.4" r="1.8" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /></svg>;
   if (kind === 'hitch') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 34h36" stroke={k} strokeWidth="1.4" /><g stroke={k} strokeWidth="1.1" strokeLinejoin="round"><path d="M5 17l-1-6h6l-1 6z" fill="#4A4F55" /><rect x="3" y="17" width="9" height="12" rx="3" fill="#4FB3A5" /><rect x="11" y="10" width="12" height="19" rx="1.5" fill="#4FB3A5" /><rect x="13.2" y="13" width="7.6" height="8" rx="1" fill="#fff" /><rect x="26" y="14" width="12" height="15" rx="2" fill="#F2C230" /><path d="M23 26h3" /><rect x="28.2" y="17" width="7.6" height="7" rx="1" fill="#fff" />{[7, 17, 29, 35].map((x) => <circle key={x} cx={x} cy="30.4" r="3" fill="#4A4F55" />)}</g><circle cx="12" cy="6" r="2.4" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /><circle cx="18" cy="4.4" r="1.8" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /></svg>;
   if (kind === 'drum' && game && game.drum === 'band') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g transform="translate(12 10) scale(0.5)">{qwsuiSign('q', 0, 0)}</g><g transform="translate(26 10) scale(0.5)">{qwsuiSign('e', 0, 0)}</g><g transform="translate(20 29) scale(0.36)">{PP4UI_MAKER.drum('a', pp4uiSt(3), PP4UI)}</g></svg>;
   if (kind === 'drum') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{['c', 't', 's', 'w'].map((s, i) => <g key={s} transform={`translate(${2 + (i % 2) * 18.5} ${2 + Math.floor(i / 2) * 18.5})`}><rect width="17.5" height="17.5" rx="4" fill={i === 1 ? '#FFE9A8' : '#FFFFFF'} stroke={i === 1 ? '#A87B12' : k} strokeWidth={i === 1 ? 1.8 : 1} /><svg x="1.8" y="2" width="14" height="13.5" viewBox="0 0 96 92"><DrumPic s={s} size={96} skin={GC_SKINS[i % 2]} /></svg></g>)}</svg>;
@@ -24408,6 +24441,8 @@ function GameThumb({ kind, game = null }) {
   if (game && game.kind === 'shade') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M1 32 L39 32 L39 39 L1 39 Z" fill="#F5F9FC" stroke="#8FB2C6" strokeWidth="0.8" /><circle cx="6" cy="12" r="4.4" fill="#F8D24A" stroke="#8A5A00" strokeWidth="1" /><path d="M6 4.4 L6 2.6 M12.6 7.4 L13.8 6 M6 19.6 L6 21.4" stroke="#B07608" strokeWidth="1.2" strokeLinecap="round" /><path d="M14 9 L18 7 L18 33 L14 35 Z" fill="#E4473B" stroke={OH1_INK} strokeWidth="0.9" strokeLinejoin="round" /><g transform="translate(28.6 36) scale(0.6)">{shadeMan('beanie')}</g></svg>;
   if (game && game.kind === 'sort' && game.by === 'again') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g transform="translate(1 1) scale(0.18)"><path d={QRS3_SHAPES.star} fill={QRS3_INKS.red[0]} stroke={QRS3_INKS.red[1]} strokeWidth="6" strokeLinejoin="round" /></g><g transform="translate(21 21) scale(0.18)"><path d={QRS3_SHAPES.ball} fill={QRS3_INKS.yellow[0]} stroke={QRS3_INKS.yellow[1]} strokeWidth="6" /></g><path d="M23 7 Q33 7 33 17 M29.6 13.6 L33 17.6 L36.4 13.6 M17 33 Q7 33 7 23 M3.6 26.4 L7 22.4 L10.4 26.4" fill="none" stroke={k} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   if (game && game.kind === 'set') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M5 27 L35 27 L39 39 L1 39 Z" fill="#F2A7A0" stroke="#B4473C" strokeWidth="0.8" strokeLinejoin="round" /><path d="M12.5 27 L10 39 M20 27 L20 39 M27.5 27 L30 39 M3 33 L37 33" stroke="#FFFFFF" strokeWidth="1.6" /><g transform="translate(3 1) scale(0.29)"><KidFace k={KID_LOOKS[2]} /></g><g transform="translate(30 27) scale(0.62)">{picnicCup('#3E7FD1', true)}</g></svg>;
+  if (game && game.steps === 'wagon') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M36 24Q39 19 38 13" fill="none" stroke="#4A4F55" strokeWidth="1.6" strokeLinecap="round" /><g transform="translate(3 6)"><IconPic name="teddy" size={17} /></g><g transform="translate(19 6)"><IconPic name="ball" size={16} /></g><rect x="2" y="21" width="35" height="11" rx="2" fill="#D94A3D" stroke={k} strokeWidth="1.1" />{[10, 29].map((x) => <circle key={x} cx={x} cy="33.4" r="3.6" fill="#4A4F55" stroke={k} strokeWidth="0.8" />)}</svg>;
+  if (game && game.steps === 'book') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="2" y="17" width="36" height="20" rx="2" fill="#3F78B4" stroke={k} strokeWidth="1" /><path d="M4 19.5Q12 16.5 20 19.5V35Q12 32 4 35ZM20 19.5Q28 16.5 36 19.5V35Q28 32 20 35Z" fill="#FFFDF5" stroke={k} strokeWidth="0.9" strokeLinejoin="round" /><text x="12" y="29.4" fontSize="8" fontWeight="700" textAnchor="middle" fill={k} fontFamily="sans-serif">1</text><g transform="rotate(12 28 10)"><LoosePage id="flower" s={17} /></g><g transform="translate(20 1) rotate(10)"><LoosePage id="snowman" s={15} /></g></svg>;
   if (game && game.kind === 'steps') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="1" y="27" width="38" height="4" rx="1.4" fill="#C98F4E" stroke="#8A5A26" strokeWidth="0.8" /><g transform="translate(0 9)"><IconPic name="hat" size={18} /></g><g transform="translate(22 9)"><IconPic name="ball" size={18} /></g><path d="M18 19h4M20.4 17l2 2-2 2" fill="none" stroke={k} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /><text x="9" y="38.6" fontSize="7.4" fontWeight="700" textAnchor="middle" fill={k} fontFamily="sans-serif">1</text><text x="31" y="38.6" fontSize="7.4" fontWeight="700" textAnchor="middle" fill={k} fontFamily="sans-serif">2</text></svg>;
   if (game && game.kind === 'share') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><ellipse cx="12" cy="26" rx="10" ry="6" fill={C.paperBoard} stroke={k} strokeWidth="1" /><ellipse cx="28" cy="26" rx="10" ry="6" fill={C.paperBoard} stroke={k} strokeWidth="1" /><circle cx="9" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="15" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="25" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="31" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="20" cy="10" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /></svg>;
   if (game && game.kind === 'spot' && game.spot === 'letters') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" />{[['B', 13, true], ['T', 27, false]].map(([ch, x, ringed]) => <g key={ch}><circle cx={x} cy="20" r="7.6" fill={ringed ? B.greenSoft : '#FFFFFF'} stroke={ringed ? B.green : k} strokeWidth={ringed ? 1.8 : 0.8} /><text x={x} y="20.6" fontSize="12" fontWeight="700" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill={B.green}>{ch}</text></g>)}</svg>;

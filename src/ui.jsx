@@ -14530,7 +14530,7 @@ let SPEECH_NUDGE = 0;
 // The young voice (pass MQ, Mikey: "For the younger learners whose questions/lessons are spoken to them.   I think the speed of the
 // sentences can slow a little bit with small pauses between sentences and emphasized words where there make sense.  Should be
 // spoken in a natural way."): wherever a young learner hears the device's voice outside a story (a read-aloud course's lessons,
-// questions, explanations, results, Wonder cards and celebration; an early learner's overview, Let's Color and games), it reads a
+// questions, explanations, results, Wonder cards and celebration; an early learner's overview, coloring and games), it reads a
 // little slower, YOUNG_RATE of its pace, and rests YOUNG_PAUSE_MS between one sentence and the next. A word at play (a one-word
 // sentence, a letter named, an example word) keeps its own slow, lifted shape, which is how the device's voice stresses a word (it
 // cannot stress a word inside a sentence without cutting the sentence into pieces, which sounds choppier, not more natural; the
@@ -15687,7 +15687,7 @@ g[role="button"] { -webkit-tap-highlight-color: transparent; }
   @media (prefers-reduced-motion: reduce) { .edu-sparkle { display: none; } }
   .edu-fit { display: block; width: 100%; min-width: 0; } .edu-fit > svg { width: 100%; height: auto; }
   html[data-theme="dark"] .edu-colorwash-soft { background-image: linear-gradient(120deg, #3D3417, #43291E, #432329, #30264A, #1C2E45, #1E3827, #3D3417); }
-  /* With motion off, the soft wash behind Let's Color's and Let's Play's tiles shows all its jewel tones at once, as the bright
+  /* With motion off, the soft wash behind Let's Play's tiles shows all its jewel tones at once, as the bright
      wash does (pass MH), rather than freezing on its first, olive end. The light theme keeps its look. */
   @media (prefers-reduced-motion: reduce) { html[data-theme="dark"] .edu-colorwash-soft { background-size: 100% 100%; background-position: 50% 50%; } }
   /* The dark theme prints as ink on white paper. Since round three's screen read (pass MS) a gradient goes too, which a background
@@ -16390,7 +16390,7 @@ function StoryCover({ serial, title, label, onClick, disabled = false, attrs = n
 function PlayWash() { return <span aria-hidden="true" data-play-wash="" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, pointerEvents: 'none', background: 'rgba(150,158,152,0.72)' }} />; }
 // A number and its word never part at a line's end: "5" waits for "minutes" (pass RB).
 const withItsWord = (text) => String(text).replace(/(\d+) (?=minute)/g, '$1\u00a0');
-// The play clock as a bar (pass RB): how much of its ten minutes is held, by one scale wherever it is drawn, over the games and pages and
+// The play clock as a bar (pass RB): how much of its fifteen minutes is held, by one scale wherever it is drawn, over the games and pages and
 // inside each, so the same length is always the same time.
 function PlayBar({ seconds, height = 10, slides = false }) {
   return (
@@ -16399,7 +16399,30 @@ function PlayBar({ seconds, height = 10, slides = false }) {
     </div>
   );
 }
-// What stands over the tiles when Let's Play or Let's Color is open (pass RB). With time on the clock: how much, with its bar. With none:
+// The switch at the top of Let's Play (Mikey, pass RB): Games on the left, Coloring on the right, the chosen side filled. Each side is one
+// tall button with its own picture, a ball or a crayon, so a child who cannot read can choose, and hears its name when she taps it.
+function PlaySwitch({ sides, side, onPick }) {
+  return (
+    <div role="group" aria-label="Games or coloring" data-play-switch={side} style={{ background: C.mode === 'dark' ? C.surface : C.greenSoft, padding: '14px 14px 0' }}>
+      <div style={{ display: 'flex', gap: 4, maxWidth: 420, margin: '0 auto', padding: 4, borderRadius: 18, border: `2px solid ${C.green}`, background: C.mode === 'dark' ? C.bg : C.surface }}>
+        {sides.map((x) => {
+          const on = x.id === side;
+          return (
+            <button key={x.id} type="button" aria-pressed={on} data-play-side={x.id} onClick={() => { speak(x.name); onPick(x.id); }} className="edu-press"
+              style={{ fontFamily: FONT, flex: '1 1 0', minWidth: 0, minHeight: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 6, borderRadius: 13, border: 'none', cursor: 'pointer', fontSize: 18, fontWeight: 700, background: on ? C.green : 'transparent', color: on ? C.onAccent : C.ink }}>
+              <svg viewBox="4 4 40 40" width="34" height="34" aria-hidden="true" style={{ background: C.paperBoard, borderRadius: 9, flex: 'none' }}>{x.id === 'games' ? <PlayBall x={24} y={24} r={15} /> : <PlayCrayon x={24} y={24} />}</svg>
+              {x.name}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+// The two little drawings that stand for play: a ball and a crayon.
+function PlayBall({ x, y, r }) { const k = r / 11; return <g transform={`translate(${x} ${y}) scale(${k})`}><circle r="11" fill={CRAYONS[4]} stroke={B.ink} strokeWidth="1.8" /><path d="M-10.5 -3 Q0 3 10.5 -3 M0 -11 Q-6 0 0 11" fill="none" stroke="#FFFFFF" strokeWidth="2.2" /></g>; }
+function PlayCrayon({ x, y }) { return <g transform={`translate(${x} ${y}) rotate(38) translate(-33 -20)`}><rect x="28.5" y="12" width="9" height="24" rx="1.5" fill={CRAYONS[0]} stroke={B.ink} strokeWidth="1.8" /><path d="M29.5 12 L33 4 L36.5 12 Z" fill={CRAYONS[0]} stroke={B.ink} strokeWidth="1.8" strokeLinejoin="round" /><path d="M28.5 17 H37.5 M28.5 31 H37.5" stroke={B.ink} strokeWidth="1.4" /></g>; }
+// What stands over the tiles when Let's Play is open, games or coloring (pass RB). With time on the clock: how much, with its bar. With none:
 // how to get some, and one tap to the next lesson. The words are playTimeWords and playWaitWords in logic.mjs. A young learner can hear
 // either from the speaker, hears the second as it appears, and taps a big arrow; a reader has a button that names the lesson. The bar
 // stands still here: nothing counts down, and there is no badge.
@@ -16428,18 +16451,17 @@ function PlayNewsLine({ news }) {
   const good = news.kind === 'unlocked' || news.kind === 'full';
   return <p data-play-news={news.kind} style={{ fontSize: good ? 18 : 16, margin: '12px 0 0', textAlign: 'center', textWrap: 'balance', ...(good ? { fontWeight: 700, color: C.green } : { color: C.muted }) }}>{withItsWord(news.line)}</p>;
 }
-// The one quiet way to the games and pages, on a result whose round filled the play clock (pass RB): smaller than the way on to the next
+// The one quiet way to Let's Play, by its own name, on a result whose round filled the play clock (pass RB): smaller than the way on to the next
 // lesson and under it. A young learner's has a picture, a crayon and a ball; a reader's has its words alone.
 function ShelfButton({ young = false, onClick, busy = false }) {
-  if (!young) return <div data-play-shelf-way="" className="edu-no-print" style={{ textAlign: 'center' }}><Btn kind="secondary" onClick={onClick} disabled={busy}>Play a game</Btn></div>;
+  if (!young) return <div data-play-shelf-way="" className="edu-no-print" style={{ textAlign: 'center' }}><Btn kind="secondary" onClick={onClick} disabled={busy}>Let's Play</Btn></div>;
   return (
     <div data-play-shelf-way="" className="edu-no-print" style={{ display: 'flex', justifyContent: 'center', margin: '18px auto 14px' }}>
       <button type="button" onClick={onClick} disabled={busy} className="edu-press" style={{ fontFamily: FONT, display: 'flex', alignItems: 'center', gap: 10, padding: '6px 16px 6px 8px', borderRadius: 14, background: C.surface, color: C.ink, border: `2px solid ${C.green}`, fontSize: 16, fontWeight: 600, cursor: 'pointer' }}>
         <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" style={{ background: C.paperBoard, borderRadius: 9 }}>
-          <circle cx="17" cy="30" r="11" fill={CRAYONS[4]} stroke={B.ink} strokeWidth="1.8" /><path d="M6.5 27 Q17 33 27.5 27 M17 19 Q11 30 17 41" fill="none" stroke="#FFFFFF" strokeWidth="2.2" />
-          <g transform="rotate(38 33 19)"><rect x="28.5" y="12" width="9" height="24" rx="1.5" fill={CRAYONS[0]} stroke={B.ink} strokeWidth="1.8" /><path d="M29.5 12 L33 4 L36.5 12 Z" fill={CRAYONS[0]} stroke={B.ink} strokeWidth="1.8" strokeLinejoin="round" /><path d="M28.5 17 H37.5 M28.5 31 H37.5" stroke={B.ink} strokeWidth="1.4" /></g>
+          <PlayBall x={17} y={30} r={11} /><PlayCrayon x={33} y={20} />
         </svg>
-        Play or color
+        Let's Play
       </button>
     </div>
   );
@@ -26614,6 +26636,7 @@ function EduSphereScreens() {
   const [wonderLit, setWonderLit] = useState(-1);   // the choice a pre-reader is hearing now, lit on screen (pass IS)
   const [wonderStartedAt, setWonderStartedAt] = useState(0);
   const [openSubject, setOpenSubject] = useState(null); // the one subject a learner has opened, if any
+  const [playSide, setPlaySide] = useState('games');   // the side of Let's Play used last since sign-in, games or color (pass RB)
   const [showFinished, setShowFinished] = useState(false); // young learners: finished modules stay folded away
 
   // Everything the screens need is recomputed from the event log on every render.
@@ -26763,7 +26786,7 @@ function EduSphereScreens() {
 
   async function startWithName(name) {
     if (!name.trim()) return;
-    setOpenSubject(null); setShowFinished(false);
+    setOpenSubject(null); setPlaySide('games'); setShowFinished(false);
     // Opening a student ends any educator session at once, so the next Educator Login asks for the PIN.
     setLastActive(0); setIdleWarning(false);
     setBusy(true); setErrorMsg('');
@@ -26850,7 +26873,7 @@ function EduSphereScreens() {
     const band = levelFor(level);
     const ids = COURSES.filter((c) => band && band.grades.includes(c.grade)).map((c) => c.id);
     const events = [makeCoursesEnabledEvent(ids, new Date().toISOString())];
-    setOpenSubject(null); setShowFinished(false);
+    setOpenSubject(null); setPlaySide('games'); setShowFinished(false);
     setRecord({ name: 'Walk-through', events, preview: true, level });
     setEducatorRecord(null);
     setScreen('overview');
@@ -27063,7 +27086,7 @@ function EduSphereScreens() {
   const course = mod ? getCourse(mod.courseId) : null;
   const readAloud = !!(course && course.readAloud);
   // The young voice for a pre-reader's lesson, questions, results, Wonder cards and celebration, and an early learner's overview and
-  // Let's Color (pass MQ): speak() and speakSequence() read it when they are called, in a layout effect, so it is set before any
+  // coloring (pass MQ): speak() and speakSequence() read it when they are called, in a layout effect, so it is set before any
   // effect of the same render speaks (the practice question below). A story keeps its own pace; an open game sets its own (GamePad).
   React.useLayoutEffect(() => { setYoungVoice('page', youngVoiceOn({ screen, readAloud, youngLearner })); }, [readAloud, screen, youngLearner]);   // the rule lives in logic (youngVoiceOn)
   // The one-breath hiss (pass NC): a phoneme lesson's lines and story, and a question of a phoneme lesson's bank wherever it is asked
@@ -27088,11 +27111,10 @@ function EduSphereScreens() {
     if (youngLearner) return news;
     const list = gamesOnList(); const openIds = unlockedGameIds(record.events, list); return list.some((g) => openIds.has(g.id)) ? news : null;
   }, [screen, lastEvent, quickResult, record]);
-  // The way there opens Let's Play, or Let's Color for a young learner with no game yet, and brings the games and pages to the top.
+  // The way there opens Let's Play and brings it to the top; the child picks what to play or color.
   const goToShelf = () => {
-    const list = gamesOnList(); const openIds = unlockedGameIds(record.events, list);
     setStoryVoiceOn(false); setStoryReward(null); setAttempt(null); setQuickResult(null);
-    setOpenSubject(list.some((g) => openIds.has(g.id)) ? '__play' : '__coloring'); pendingScroll.current = { screen: 'overview', shelf: true }; setScreen('overview');
+    setOpenSubject('__play'); pendingScroll.current = { screen: 'overview', shelf: true }; setScreen('overview');
   };
   const shelfWay = () => (roundNews && (roundNews.kind === 'unlocked' || roundNews.kind === 'full') ? <ShelfButton young={youngLearner} onClick={goToShelf} busy={busy} /> : null);
   const readAloudNext = () => {
@@ -27266,7 +27288,7 @@ function EduSphereScreens() {
     if (screen !== 'story' && screen !== 'course-story') fromShelf.current = false;   // a shelf story's mark ends with it
     if (typeof window !== 'undefined' && window.scrollTo) {
       const back = pendingScroll.current; pendingScroll.current = null;
-      // From a result's way to the games (goToShelf, pass RB): the first of Let's Color and Let's Play comes to the top as the page
+      // From a result's way to the games (goToShelf, pass RB): Let's Play comes to the top as the page
       // settles, unless the person moves first.
       if (back && back.screen === screen && back.shelf) {
         let touched = false; const mark = () => { touched = true; }; const evs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
@@ -27809,9 +27831,8 @@ function EduSphereScreens() {
     : [];
   // The one tap to the next lesson beside the words for a child with no play time left (nextLessonFromHome); worked out only then.
   const nextFromHome = screen === 'overview' && record && !record.preview && !clock.open ? nextLessonFromHome(shownCourses.filter((c) => youngLearner || !placementPending.includes(c.subject)), statuses, record.events, new Date().toISOString()) : null;   // a subject still waiting for its starting point offers no lesson, as on the page
-  // The words over Let's Play and Let's Color: how much play time there is, or how to get some. A young learner has pages to color too.
-  const playOrColor = youngLearner ? 'play or color' : 'play';
-  const shelfWords = screen !== 'overview' || !record ? '' : clock.open ? playTimeWords(clock.seconds, playOrColor) : playWaitWords(clock, playOrColor, nextFromHome ? (getCourse((getModule(nextFromHome.id) || {}).courseId) || {}).grade || null : null);
+  // The words over Let's Play: how much play time there is, or how to get some.
+  const shelfWords = screen !== 'overview' || !record ? '' : clock.open ? playTimeWords(clock.seconds) : playWaitWords(clock, nextFromHome ? (getCourse((getModule(nextFromHome.id) || {}).courseId) || {}).grade || null : null);
   async function skipPlacement(subject) {
     // Starting at the beginning is a placement decision too: nothing cleared, first grade of the band,
     // and the subject's courses switch to that grade so the student really does start there.
@@ -28136,82 +28157,6 @@ function EduSphereScreens() {
             </div>
           );
         })}
-        {/* Let's Color: a grid of drawings, no words. One more picture for every module passed.
-            Since pass RB every page and game shares one play clock, which finished rounds fill (playClock in logic.mjs). */}
-        {(() => {
-          // Coloring is for pre-K through grade 2. Once a student has graduated the early years it goes.
-          if (!youngLearner) return null;
-          // An educator's walk-through sees every picture, unlocked and open, so they can look at all of them.
-          const unlocked = record.preview ? COLORING_PICTURES.length : coloringUnlocked(record.events); const open = openSubject === '__coloring';
-          // With no play time left the pages wait in gray under the words that say how to get one, unless no lesson is open today: then the
-          // fold goes, since a young learner sees only what they can open (Mikey, 2026-09-24).
-          const waiting = !(record.preview || clock.open);
-          if (waiting && !nextFromHome) return null;
-          return (
-            <div data-play-shelf="" style={{ ...card, padding: 0, overflow: 'hidden', marginBottom: 12, ...(C.mode === 'dark' ? { border: 'none' } : {}) }}>
-              <button type="button" aria-expanded={open} aria-label="Let's Color" onClick={() => setOpenSubject(open ? null : '__coloring')}
-                className="edu-colorwash edu-press"
-                style={{ fontFamily: FONT, width: '100%', border: 'none', padding: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
-                <span className="edu-sparkle" aria-hidden="true" />
-                <span className="edu-sparkle edu-sparkle-2" aria-hidden="true" />
-                <span className="edu-sparkle edu-sparkle-3" aria-hidden="true" />
-                <span className="edu-sparkle edu-sparkle-4" aria-hidden="true" />
-                <span style={{ fontSize: 20, fontWeight: 700, position: 'relative' }}>Let's Color</span>
-                <span aria-hidden="true" style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', fontSize: 14, color: '#24291F' }}>{open ? '▴' : '▾'}</span>
-              </button>
-              {open && !record.preview && <PlayStrip key={String(waiting)} words={shelfWords} seconds={clock.seconds} waiting={waiting} young next={nextFromHome} onNext={() => openModule(nextFromHome.id)} busy={busy} />}
-              {open && (
-                <div className={C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash'} data-fold-body="color" style={{ padding: 14 }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 }}>
-                    {COLORING_PICTURES.map((pic, i) => {
-                      const locked = i >= unlocked;
-                      const waits = !locked && waiting;
-                      // The picture's title in its label as lowerTitle writes it (pass NQ, F3): Letter A reads "letter A", not "letter a".
-                      return (
-                        <button key={pic} type="button" disabled={locked || waits} aria-label={locked ? 'Locked picture' : `${waits ? 'Waiting for play time: ' : 'Color '}the ${pic === 'my-name' ? 'name' : lowerTitle(pictureTitle(pic))}`}
-                          onClick={() => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); })} className={`edu-breathe${!locked && !waits ? ' edu-press' : ''}`}
-                          style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || waits ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || waits ? 'default' : 'pointer', '--beat': locked || waits ? 0 : 1, ...inBeat(2.2) }}>
-                          {locked ? (
-                            <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke={C.muted} strokeWidth="2" strokeLinecap="round" /><rect x="5" y="10" width="14" height="10" rx="2" fill={C.line} stroke={C.muted} strokeWidth="1.5" /></svg>
-                          ) : (
-                            <>
-                              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}><ColorThumb picture={pic} name={displayName} size="100%" /></span>
-                              {waits && <PlayWash />}
-                            </>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  {(() => {
-                    // Pages from lessons (2026-09-24, Mikey): each early-years lesson has its own coloring page, and it joins
-                    // here once the lesson is passed and its painting has arrived. Until the paintings come, nothing shows.
-                    const hasArt = (serial) => typeof window !== 'undefined' && Array.isArray(window.__eduColoringArt) && window.__eduColoringArt.includes(serial);
-                    const pages = lessonColorPages(record.preview ? Object.keys(COLOR_PAGES) : deriveProgress(record.events).passedIds, hasArt, COLOR_PAGES);
-                    if (!pages.length) return null;
-                    return (
-                      <>
-                        <p style={{ margin: '16px 0 8px', fontSize: 14, fontWeight: 700, color: C.muted, textAlign: 'center' }}>From your lessons</p>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 }}>
-                          {pages.map((pic) => {
-                            return (
-                              <button key={pic} type="button" disabled={waiting} aria-label={`${waiting ? 'Waiting for play time: ' : 'Color '}${pictureTitle(pic)}`}
-                                onClick={() => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); })} className={`edu-breathe${waiting ? '' : ' edu-press'}`}
-                                style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: C.paperBoard, border: `2px solid ${C.line}`, '--beat': waiting ? 0 : 1, ...inBeat(2.2) }}>
-                                <ColorThumb picture={pic} name={displayName} size="100%" />
-                                {waiting && <PlayWash />}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </>
-                    );
-                  })()}
-                </div>
-              )}
-              {open && <FoldEnd label="Let's Color" onCollapse={() => setOpenSubject(null)} />}
-            </div>
-          ); })()}
         {/* Let's Read: one longer story per course, unlocked when the whole course is mastered. An older student sees the locked
             ones with how many modules are still to go; an early learner sees only the open ones (pass LI). Until pass MB an early
             return here hid the list from every early learner, so a finished pre-K course's story could not be read again. */}
@@ -28248,7 +28193,7 @@ function EduSphereScreens() {
           const unlockedCount = longRows.filter((r) => r.unlocked).length;
           return (
             <div style={{ ...card, padding: 0, overflow: 'hidden', marginTop: 18, ...(C.mode === 'dark' ? { border: 'none' } : {}) }}>
-              {/* The same crayon strip as Let's Play and Let's Color (2026-09-23, Mikey): the title centered, only a chevron at the edge. */}
+              {/* The same crayon strip as Let's Play (2026-09-23, Mikey): the title centered, only a chevron at the edge. */}
               <button type="button" aria-expanded={open} aria-label="Let's Read" onClick={() => setOpenSubject(open ? null : '__read')}
                 className={`edu-colorwash${unlockedCount + heardStories.length > 0 ? ' edu-press' : ''}`}
                 style={{ fontFamily: FONT, width: '100%', border: 'none', padding: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
@@ -28318,7 +28263,7 @@ function EduSphereScreens() {
                             <p style={{ margin: 0, fontWeight: 600 }}>{titleCase(st.title)}</p>
                             <p style={{ margin: '2px 0 0', fontSize: 13, color: C.muted }}>{heardGroups.length > 1 || !gc ? '' : `${titleCase(gc.title)} · `}{m ? titleCase(m.title) : ''}</p>
                           </div>
-                          {/* The same gold book a child tapped to earn the story, breathing like Let's Color's pictures, since a worded
+                          {/* The same gold book a child tapped to earn the story, breathing like the coloring pictures, since a worded
                               button means nothing to a pre-reader (the screen check, pass MD); its name says which story it opens. */}
                           <GoldBook size={52} breathe disabled={busy} label={`Hear ${titleCase(st.title)} again`} onClick={() => openHeardStory(id)} />
                         </div>
@@ -28332,8 +28277,11 @@ function EduSphereScreens() {
             </div>
           );
         })()}
-        {/* Let's Play: the same fold as Let's Color, for games. A young learner's games open
-            after their lessons, an older student's when the course is mastered; since pass RB all of them and the pages share one play clock. Harder games wait for the grade that suits them. */}
+        {/* Let's Play: one fold for games and coloring (Mikey, pass RB; until then coloring had a fold of its own). A young learner's games open
+            after their lessons, an older student's when the course is mastered, and all of them and the pages share one play clock
+            (playClock in logic.mjs). Harder games wait for the grade that suits them. A switch at the top goes between the two sides,
+            where a student has both (playSidesFor): coloring is for pre-K through grade 2, so once a student has graduated the early
+            years there are games alone and no switch. */}
         {(() => {
           // Young learners get the games of their early-years courses and the Star; older students get the games of their own
           // courses, the matching-pairs decks (fractions, roots, elements, dates, formulas) and Pong, so play reaches every age
@@ -28341,7 +28289,6 @@ function EduSphereScreens() {
           // The list lives in logic since pass MC (playList), so the rules test reads the same list a child sees: older lists take
           // turns between kinds (2026-09-23, Mikey), and the most playful game that may open on day one leads (2026-10-02; pass MC).
           const games = gamesOnList();
-          if (!games.length) return null;
           // A game opens when its course is finished (2026-09-24, Mikey): each course has its own, so finishing one always brings
           // something new, and the walk-through opens them all. Since pass MM (Q45) an early-years course's game opens when every
           // lesson is passed once, and since pass RA (Q170) right after the lesson the game plays, with a maze open from day one; logic
@@ -28349,7 +28296,61 @@ function EduSphereScreens() {
           const openIds = unlockedGameIds(record.events, games); const isOpen = (g) => record.preview || openIds.has(g.id); const open = openSubject === '__play';
           const played = gamesPlayed(record.events); const isNew = (g) => !record.preview && openIds.has(g.id) && !played.has(g.id);   // open and never played: it stands first and says New (pass RB)
           const waiting = !(record.preview || clock.open);   // no play time left: the open games wait in gray under the words that say how to get one
-          if (youngLearner && (!games.some(isOpen) || (waiting && !nextFromHome))) return null;   // a young learner sees only what they can open (Mikey, 2026-09-24)
+          // With no play time left the games and pages wait in gray under the words that say how to get some, unless no lesson is open today:
+          // then the fold goes for a young learner, who sees only what they can open (Mikey, 2026-09-24).
+          const sides = playSidesFor({ games: youngLearner ? games.some(isOpen) : games.length > 0, coloring: youngLearner }); const side = playSideShown(sides, playSide);
+          if (!side || (youngLearner && waiting && !nextFromHome)) return null;
+          // The Coloring side: a grid of drawings, no words, one more for every lesson passed, and the pages from the lessons under them. An
+          // educator's walk-through sees every picture, unlocked and open, so they can look at all of them.
+          const coloringTiles = () => { const unlocked = record.preview ? COLORING_PICTURES.length : coloringUnlocked(record.events); return (
+            <div className={C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash'} data-fold-body="color" style={{ padding: 14 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 }}>
+                {COLORING_PICTURES.map((pic, i) => {
+                  const locked = i >= unlocked;
+                  const waits = !locked && waiting;
+                  // The picture's title in its label as lowerTitle writes it (pass NQ, F3): Letter A reads "letter A", not "letter a".
+                  return (
+                    <button key={pic} type="button" disabled={locked || waits} aria-label={locked ? 'Locked picture' : `${waits ? 'Waiting for play time: ' : 'Color '}the ${pic === 'my-name' ? 'name' : lowerTitle(pictureTitle(pic))}`}
+                      onClick={() => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); })} className={`edu-breathe${!locked && !waits ? ' edu-press' : ''}`}
+                      style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || waits ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || waits ? 'default' : 'pointer', '--beat': locked || waits ? 0 : 1, ...inBeat(2.2) }}>
+                      {locked ? (
+                        <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke={C.muted} strokeWidth="2" strokeLinecap="round" /><rect x="5" y="10" width="14" height="10" rx="2" fill={C.line} stroke={C.muted} strokeWidth="1.5" /></svg>
+                      ) : (
+                        <>
+                          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}><ColorThumb picture={pic} name={displayName} size="100%" /></span>
+                          {waits && <PlayWash />}
+                        </>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              {(() => {
+                // Pages from lessons (2026-09-24, Mikey): each early-years lesson has its own coloring page, and it joins
+                // here once the lesson is passed and its painting has arrived. Until the paintings come, nothing shows.
+                const hasArt = (serial) => typeof window !== 'undefined' && Array.isArray(window.__eduColoringArt) && window.__eduColoringArt.includes(serial);
+                const pages = lessonColorPages(record.preview ? Object.keys(COLOR_PAGES) : deriveProgress(record.events).passedIds, hasArt, COLOR_PAGES);
+                if (!pages.length) return null;
+                return (
+                  <>
+                    <p style={{ margin: '16px 0 8px', fontSize: 14, fontWeight: 700, color: C.muted, textAlign: 'center' }}>From your lessons</p>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 }}>
+                      {pages.map((pic) => {
+                        return (
+                          <button key={pic} type="button" disabled={waiting} aria-label={`${waiting ? 'Waiting for play time: ' : 'Color '}${pictureTitle(pic)}`}
+                            onClick={() => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); })} className={`edu-breathe${waiting ? '' : ' edu-press'}`}
+                            style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: C.paperBoard, border: `2px solid ${C.line}`, '--beat': waiting ? 0 : 1, ...inBeat(2.2) }}>
+                            <ColorThumb picture={pic} name={displayName} size="100%" />
+                            {waiting && <PlayWash />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
+          ); };
           return (
             <div data-play-shelf="" style={{ ...card, padding: 0, overflow: 'hidden', marginBottom: 12, ...(C.mode === 'dark' ? { border: 'none' } : {}) }}>
               <button type="button" aria-expanded={open} aria-label="Let's Play" onClick={() => setOpenSubject(open ? null : '__play')}
@@ -28362,7 +28363,8 @@ function EduSphereScreens() {
                 <span style={{ fontSize: 20, fontWeight: 700, position: 'relative' }}>Let's Play</span>
                 <span aria-hidden="true" style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', fontSize: 14, color: '#24291F' }}>{open ? '▴' : '▾'}</span>
               </button>
-              {open && !record.preview && games.some(isOpen) && <PlayStrip key={String(waiting)} words={shelfWords} seconds={clock.seconds} waiting={waiting} young={youngLearner} next={nextFromHome} onNext={() => openModule(nextFromHome.id)} busy={busy} />}
+              {open && sides.length > 1 && <PlaySwitch sides={sides} side={side} onPick={setPlaySide} />}
+              {open && !record.preview && (side === 'color' || games.some(isOpen)) && <PlayStrip key={String(waiting)} words={shelfWords} seconds={clock.seconds} waiting={waiting} young={youngLearner} next={nextFromHome} onNext={() => openModule(nextFromHome.id)} busy={busy} />}
               {/* A locked tile says nothing on its own (the code check, pass MC), so while one shows, a reader sees how a game opens,
                   in a strip like Let's Read's note: on the moving wash the words fell to 2.74 to 1 in the light theme (the screen
                   check). A young learner sees no sentence here, since a pre-reader's screens explain with pictures (DESIGN.md). */}
@@ -28371,7 +28373,8 @@ function EduSphereScreens() {
                   <p data-play-note style={{ margin: 0, fontSize: 14, color: C.mode === 'dark' ? '#16201B' : C.ink, textAlign: 'center' }}>{playLockedNote(games.filter((g) => !isOpen(g)))}</p>
                 </div>
               )}
-              {open && (
+              {open && side === 'color' && coloringTiles()}
+              {open && side === 'games' && (
                 <div className={C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash'} data-fold-body="play" style={{ padding: 14 }}>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 }}>
                     {openFirst(games, isOpen, isNew).map((g, i) => {
@@ -29408,7 +29411,7 @@ function EduSphereScreens() {
     // once, spoken and tap-only (Mikey, 2026-09-28: right after a failed round is when a question about failure or feelings
     // lands). readAloudNext holds that order, and a reward story's arrow follows it too (pass MD).
     // Coloring is not offered here on purpose: a picture in the middle of a round pulls a student
-    // away from the work. The pictures wait in Let's Color, where they choose one themselves.
+    // away from the work. The pictures wait in Let's Play, where they choose one themselves.
     // The story as a reward (pass MD, Mikey: "They can play after the lesson as a reward like you mentioned."): the first passed
     // round of a lesson with a story (mastered here means the round was passed; the star waits for another day) turns the arrow
     // into a book, and the story reads itself aloud before the round's next

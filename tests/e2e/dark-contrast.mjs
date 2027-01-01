@@ -272,16 +272,18 @@ const tapInk = () => page.evaluate(() => {
 // dropdowns as much as the old multi-colored dropdowns"; frozen, the drifting wash had stopped on its gold end).
 const checkStrips = async (where, expected) => {
   const seen = [];
-  for (const label of ["Let's Color", "Let's Play", "Let's Read"]) {
+  for (const label of ["Let's Play", "Let's Read"]) {
     const b = page.getByRole('button', { name: label }).first(); if (!(await b.count())) continue;
     const wash = await b.evaluate((el) => { const cs = getComputedStyle(el); return { size: cs.backgroundSize, stops: (cs.backgroundImage.match(/rgb\(/g) || []).length, motion: matchMedia('(prefers-reduced-motion: reduce)').matches, theme: document.documentElement.getAttribute('data-theme'), sparkles: [...el.querySelectorAll('.edu-sparkle')].filter((s) => getComputedStyle(s).display !== 'none').length }; });
     ok(`${label} (${where}) shows the whole rainbow at once with motion off in the dark theme, never one gold end, and no still sparkle`, wash.motion && wash.theme === 'dark' && wash.size === '100% 100%' && wash.stops >= 6 && wash.sparkles === 0, JSON.stringify(wash));
     await b.click(); await page.waitForTimeout(300);
     ok(`${label} (${where}) opens in the dark theme with readable words`, (await audit()).length === 0, (await audit()).slice(0, 3).join(' | '));
-    if (label === "Let's Color" && /early/.test(where)) {
+    if (label === "Let's Play" && /early/.test(where)) {   // its Coloring side, one tap away on the switch (pass RB)
+      await page.locator('[data-play-side="color"]').click(); await page.waitForTimeout(300);
+      ok("Let's Play's Coloring side reads in the dark theme, its switch too", (await audit()).length === 0, (await audit()).slice(0, 3).join(' | '));
       const tiles = await b.evaluate((el) => { const box = el.parentElement; const ring = (t) => { const m = getComputedStyle(t).boxShadow.match(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/); return !!m && Number(m[4]) >= 3; };
         const ready = [...box.querySelectorAll('button.edu-breathe')].filter((t) => !t.disabled); return { ready: ready.length, ringed: ready.filter(ring).length }; });
-      ok("Let's Color's ready pictures wear the still green ring too, with motion off", tiles.ready >= 3 && tiles.ringed === tiles.ready, JSON.stringify(tiles));
+      ok("the Coloring side's ready pictures wear the still green ring too, with motion off", tiles.ready >= 3 && tiles.ringed === tiles.ready, JSON.stringify(tiles));
     }
     await b.click().catch(() => {}); await page.waitForTimeout(200);
     seen.push(label);
@@ -317,7 +319,7 @@ if (await early.count()) {
   ok('inside the open group every ready module invites a tap', pulses >= 2 && pulses === cardsNow, `${pulses} of ${cardsNow} pulsing`);
   ok('the open group still reads in the dark theme', (await audit()).length === 0, (await audit()).slice(0, 3).join(' | '));
   await page.evaluate(() => { const b = document.querySelector('button[aria-expanded="true"]'); if (b) b.click(); }); await page.waitForTimeout(300);
-  await checkStrips('in an early years walk-through', ["Let's Color", "Let's Play", "Let's Read"]);
+  await checkStrips('in an early years walk-through', ["Let's Play", "Let's Read"]);
   // The Let's Wonder! title a pre-reader sees on every Wonder question (pass MG): the sweep above never opens a Wonder screen, and
   // there the light theme's deep green read 2.66 to 1. Every color its shimmer passes through must read at 3 to 1 on the page.
   await page.evaluate(() => window.__eduTest.openWonderVoices('w-ants-elephant', 'count-to-5')); await page.waitForTimeout(400);

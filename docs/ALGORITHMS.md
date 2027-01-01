@@ -612,7 +612,7 @@ quarter second between paragraphs (0.55 on the snail), and on the snail a third 
 
 A young learner, one with early-years lessons not yet mastered, hears the device's voice at 0.9 of its pace (YOUNG_RATE) with a
 rest of 450 ms between one sentence and the next (YOUNG_PAUSE_MS) wherever it reads outside a story: a read-aloud course's lessons,
-questions, explanations, results, Wonder cards and celebrations, the early learner's overview and Let's Color, and every game the
+questions, explanations, results, Wonder cards and celebrations, the early learner's overview and coloring, and every game the
 young learner opens (Mikey: "I think the speed of the sentences can slow a little bit with small pauses between sentences"). Each
 sentence goes to the voice on its own and the next waits 450 ms after it ends when it starts a sentence (a capital, a digit, a quotation mark or a bracket; startsSentence and restBefore since round three's alignment read, so "What number makes 7 + 2 = 2 + ? true?", which the sentence rule cuts at a "?" that stands for a number, has no rest inside it, and the voice check page rests by the same rule); a word at play (a one-word sentence, a letter named,
 an example word) keeps its own slow, lifted shape, the only stress a device's voice can give a word without cutting a sentence into
@@ -910,22 +910,24 @@ educator's clock does not cover (EARMARKS A131), each with its reason.
 ## The play clock, and a page's colors kept (pass RB, Q173 and Q174; the colors from pass NY)
 
 One clock serves every game and every coloring page (Mikey's answer to Q173, December 31, 2026). Finishing rounds adds five minutes to it,
-`PLAY_UNLOCK_SECONDS`, at every age ("5 minutes instead of 3 was on purpose since they are sharing games and coloring"). It holds ten at most,
-`PLAY_HELD_SECONDS`, so play cannot be saved up into an afternoon. Until pass RB each game and page had a clock of its own: three minutes to
-grade 2, 2.5, 2 and 1.5 above, and then a rest of 15, 30, 45 or 60 minutes.
+`PLAY_UNLOCK_SECONDS`, at every age ("5 minutes instead of 3 was on purpose since they are sharing games and coloring"). It holds fifteen at most,
+`PLAY_HELD_SECONDS` (Mikey: "Maybe we should cap the amount they can earn at 15 minutes", then "I meant saved up time"), so play cannot be
+saved up into an afternoon. A day has no limit of its own. Until pass RB each game and page had a clock of its own: three minutes to
+grade 2, 2.5, 2 and 1.5 above, and then a rest of 15, 30, 45 or 60 minutes. Older students got less so that their day tilted toward the lessons (pass AP); he chose the
+same for every grade, and the rounds hold that balance now.
 
 `playClock` reads the log since the latest reset, from start to end, and stores nothing:
 
 - It starts at five minutes, so nobody's first day meets a locked door.
 - A finished round counts, passed or not. So do a Quick Review, a checkpoint, a quick check that was read and a paper handed in, one a
   lesson until an educator marks it. When the rounds since the last five minutes reach `CONFIG.ROUNDS_TO_PLAY`, five more are added and the
-  count starts again. The setting has one number for rounds in a pre-K course and one for rounds from kindergarten up. Both are 2 until Mikey
-  answers Q174. The course the round is in decides, not the child's grade, so the log alone gives the answer.
+  count starts again. The setting has one number for rounds in a pre-K course and one for rounds from kindergarten up. Both are 2,
+  Mikey's answer to Q174, "Every two finished rounds". The course the round is in decides, not the child's grade, so the log alone gives the answer.
 - A round in a reader's course that was tapped through does not count (`roundTappedThrough`): three in five of its answers came in under
   `RUSHED_ANSWER_MS`, two seconds, and it was not passed. Without this five minutes would cost twenty seconds of tapping. A quick round that is
   passed counts. A read-aloud course has no such rule, since each question there stays until it is right.
 - A visit takes the seconds its event says it played, at any game or page. What it leaves waits. A visit logged before pass RB says no
-  seconds and takes nothing, since it ran on a clock of its own, so an older record opens with five or ten minutes. A game closed before Begin
+  seconds and takes nothing, since it ran on a clock of its own, so an older record opens with five, ten or fifteen minutes. A game closed before Begin
   takes nothing.
 - Under twenty seconds, `PLAY_LEAST_SECONDS`, nothing opens, since a game would end as it began. Those seconds are kept, and they join the
   next five minutes.
@@ -936,7 +938,7 @@ page closed in the middle of play is logged when the student is next here, from 
 (`visitLeftOpen`), so closing the page never hands play time back. One student open in two tabs has a clock in each until the page is opened
 again, and can play the same five minutes twice.
 
-A day's play for a child who plays as soon as she can, worked out by the rules test, in each choice of Q174, beside one favorite game under
+A day's play for a child who plays as soon as she can, worked out by the rules test, in each choice of Q174, A being his answer, beside one favorite game under
 the old rests (a round taken as seven minutes, ten from grade 4 up). A first day has five minutes more.
 
 | Child | Rounds | Before | A: every two rounds | B: every round | C: one in pre-K, two after |
@@ -949,7 +951,7 @@ the old rests (a round taken as seven minutes, ten from grade 4 up). A first day
 | Grade 10 | 8 | 3 | 20 | 40 | 20 |
 
 Before, a child who hopped from game to game had no such limit: with six or more open, one was always rested, and a day with no round at
-all could be all play. Now a day with no round gives what the clock holds and no more, ten minutes at most.
+all could be all play. Now a day with no round gives what the clock holds and no more, fifteen minutes at most.
 
 When the time runs out, a page keeps the colors the child put on (Mikey's answer to Q131: "Yes, the color pages can keep the colors from
 the child's previous coloring time even after timer resets."), so it opens with them again; a game keeps none. Every writer (the five-second save and the end of a visit) stores a picture's colors
@@ -957,7 +959,7 @@ through `keptArt`: each point taken to one decimal of the picture's 100 units (`
 has moved `ART_STEP` (half a unit) from the last one kept, and a page's colors thinned to `ART_BUDGET` (16,000 characters of JSON) by
 `thinArt`, which drops every other inner point of each stroke as often as needed, each stroke keeping its two ends and every fill kept.
 Measured in pass NY by script: a three-minute visit of steady scribbling at 60 pointer moves a second took about 418,000 characters
-before, and 10,600 to 15,300 after. The clock bar, its whole the ten minutes the clock can hold, shows what is left from the first frame the screen paints (set before the paint, in a layout
+before, and 10,600 to 15,300 after. The clock bar, its whole the fifteen minutes the clock can hold, shows what is left from the first frame the screen paints (set before the paint, in a layout
 effect, and held still until the second frame, so it never slides from the last picture's time; round one's screen read, its S6).
 
 ## Where the records are kept, and two waits (pass OA, Mikey's answer to Q135 (a))

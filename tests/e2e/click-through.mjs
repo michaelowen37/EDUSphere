@@ -1236,12 +1236,14 @@ ok('a child answering a question never sees the stand-in note', studentNotes ===
 await page.waitForTimeout(400); await page.getByRole('button', { name: 'Walk through early years' }).click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'overview');
 await page.waitForTimeout(300);
-await page.getByRole('button', { name: "Let's Color" }).first().click({ force: true });
-await page.waitForTimeout(200);
+// Since pass RB one Let's Play holds games and coloring, with a switch at its top (Mikey).
+ok("games and coloring share one Let's Play, and no Let's Color stands beside it", (await page.getByRole('button', { name: "Let's Play", exact: true }).count()) === 1 && (await page.getByRole('button', { name: "Let's Color" }).count()) === 0);
+await page.getByRole('button', { name: "Let's Play", exact: true }).click({ force: true }); await page.waitForTimeout(200);
+await page.locator('[data-play-side="color"]').click(); await page.waitForTimeout(200);
 // An educator's walk-through shows every picture open (2026-09-20); a student earns them one per module passed.
 ok('the walk-through shows every coloring picture unlocked for the educator', (await page.getByRole('button', { name: 'Locked picture' }).count()) === 0 && (await page.getByRole('button', { name: /^Color the / }).count()) >= 20);
-// Let's Play (2026-09-21): the same fold for games, every game open in the walk-through, opened by its tile.
-await page.getByRole('button', { name: "Let's Play" }).click();
+// Let's Play's games (2026-09-21), every one open in the walk-through, opened by its tile.
+await page.locator('[data-play-side="games"]').click(); await page.waitForTimeout(200);
 ok('the walk-through shows every game unlocked', (await page.getByRole('button', { name: 'Locked game' }).count()) === 0 && (await page.getByRole('button', { name: /^Play / }).count()) >= 10);
 await page.getByRole('button', { name: 'Play Pairs' }).click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'coloring');
@@ -1253,9 +1255,9 @@ await page.getByRole('button', { name: 'Card' }).first().click();
 ok('a tapped card turns over', (await page.getByRole('button', { name: 'Card' }).count()) === 5);
 await page.getByRole('button', { name: 'Close game' }).click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'overview');
-// Opening Let's Play folded Let's Color away; open it again for the picture steps below.
-const letsColor = page.getByRole('button', { name: "Let's Color" });
-if ((await letsColor.getAttribute('aria-expanded')) !== 'true') await letsColor.click();
+// Closing a game comes back to the games; the switch goes to coloring for the picture steps below.
+ok('closing a game comes back to the Games side', (await page.locator('[data-play-side="games"]').getAttribute('aria-pressed')) === 'true' && (await page.locator('[data-fold-body="play"]').count()) === 1);
+await page.locator('[data-play-side="color"]').click(); await page.waitForTimeout(200);
 await page.getByRole('button', { name: /^Color the / }).first().click({ force: true });
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'coloring');
 await page.locator('svg[role=img] > *').first().click({ force: true });

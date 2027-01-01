@@ -39,8 +39,9 @@ export const CONFIG = {
   MASTERY_MIN_CORRECT: 4,          // how many of those must be right to count as mastered
   REVIEW_QUESTIONS_PER_ATTEMPT: 2, // memory-check questions from lessons passed (they measure retention and never affect the gate)
   CHOICES_PER_QUESTION: 4,         // options shown for multiple-choice questions
-  // How many finished rounds unlock five minutes of play (pass RB, Q174, open): prek for a round in a pre-K 3 or pre-K 4 course, later for
-  // one from kindergarten up. This line is the whole choice: 2 and 2 is every two rounds, 1 and 1 every round, 1 and 2 one in pre-K.
+  // How many finished rounds unlock five minutes of play (pass RB; Mikey's answer to Q174, "Every two finished rounds", in every
+  // grade): prek for a round in a pre-K 3 or pre-K 4 course, later for one from kindergarten up. This line is the whole choice: 2 and 2 is
+  // his; 1 and 1 would be every round, 1 and 2 one in pre-K.
   ROUNDS_TO_PLAY: { prek: 2, later: 2 },
 };
 
@@ -6298,7 +6299,7 @@ export const ART_STEP = 0.5;
 // a full three-minute visit of steady scribbling at 60 pointer moves a second (10,800 points) took about 418,000 characters with each
 // point's two full-precision numbers and 128,000 with one decimal; with the step rule too, 50,000 to 128,000 as the finger moves 10 to
 // 80 units a second (34 to 275 pixels a second across a phone's picture; at 80 every move passes the step), thinned here to 10,600 to
-// 15,300, its points then 2 to 17 units apart. At the budget a child's 65 Let's Color pictures hold at most about 1,040,000 characters
+// 15,300, its points then 2 to 17 units apart. At the budget a child's 65 coloring pictures hold at most about 1,040,000 characters
 // (each entry's own keys beside its colors), and with every one of the 296 lesson pages painted and opened about 5,800,000. A stroke
 // down to its two ends is about 67 characters, so a page of more than about 235 strokes passes the budget on its strokes' ends alone,
 // and grows by a stroke's ends with each stroke after. Thinned by its bends (thinArt), a page holds where the child drew it until it is full: by round two's
@@ -111565,7 +111566,7 @@ export function coloringBreaks(events) { return activeEvents(events).filter((e) 
 // The young voice (pass MQ, Mikey: "For the younger learners whose questions/lessons are spoken to them.   I think the speed of the
 // sentences can slow a little bit with small pauses between sentences"): the screens of a read-aloud course where the device's voice
 // reads a little slower and rests between sentences, a lesson, its practice and every result, the Wonder cards and the course's
-// celebration, and for an early learner the overview and Let's Color too; a story's screens keep their own pace and are never here.
+// celebration, and for an early learner the overview and coloring too; a story's screens keep their own pace and are never here.
 // The page asks youngVoiceOn on every screen (ui.jsx), and the rules test reads it part by part (round one's code check moved the
 // rule here from the screens, where taking practice out of the list passed every test).
 export const YOUNG_VOICE_SCREENS = ['lesson', 'practice', 'result', 'wonder', 'wonder-voices', 'course-done', 'light-review-result', 'checkpoint-result', 'quick-result'];
@@ -111627,7 +111628,8 @@ export function gameBreaks(events) { return activeEvents(events).filter(isGameBr
 // minutes of play time!"" and "5 minutes instead of 3 was on purpose since they are sharing games and coloring"). In plain terms: there is
 // one clock for every game and every coloring page. Finishing rounds adds five minutes to it (PLAY_UNLOCK_SECONDS, the same at every age),
 // it runs only while a child plays or colors, and what is left waits for the next time, at any game or page and on any day. It never holds
-// more than ten minutes (PLAY_HELD_SECONDS), so play is not saved up into an afternoon. A first day, or a fresh start after a reset, opens
+// more than fifteen minutes (PLAY_HELD_SECONDS; Mikey: "Maybe we should cap the amount they can earn at 15 minutes", and then "I meant
+// saved up time"), so play is not saved up into an afternoon, and a day has no limit of its own. A first day, or a fresh start after a reset, opens
 // with five, so nobody meets a locked door. Nothing here is stored: playClock reads the student's log from its start to its end and works
 // the clock out each time, in the order the log holds, by no time of day, so a device with the wrong time gives the same answer, and two
 // devices' logs joined together give one.
@@ -111644,7 +111646,7 @@ export function gameBreaks(events) { return activeEvents(events).filter(isGameBr
 //   Under twenty seconds (PLAY_LEAST_SECONDS) no game opens, since it would end as it began; those seconds are kept and join the next five
 //   minutes.
 export const PLAY_UNLOCK_SECONDS = 300;
-export const PLAY_HELD_SECONDS = 600;
+export const PLAY_HELD_SECONDS = 900;
 export const PLAY_LEAST_SECONDS = 20;
 export const RUSHED_ANSWER_MS = 2000;   // an answer faster than this was not read; the quick check reads it too
 export function roundTappedThrough(e) {
@@ -111680,8 +111682,8 @@ export function playClock(events, rule = CONFIG.ROUNDS_TO_PLAY) {
 export function roundsLeftToPlay(clock, grade = null, rule = CONFIG.ROUNDS_TO_PLAY) { return Math.max(1, roundsToPlayFor(grade || clock.grade, rule) - clock.rounds); }
 const inMinutes = (seconds) => { const n = Math.round(seconds / 60); return seconds < 60 ? 'less than a minute' : `${n * 60 === seconds ? '' : 'about '}${n} ${n === 1 ? 'minute' : 'minutes'}`; };
 // What a child is told as a round ends (e, the round's own event), or null for nothing. unlocked: the clock was filled. full: it was filled
-// up to its ten minutes, by less than five. soon: one more round unlocks it. fast: the round was tapped through, so it did not count. A
-// clock already at ten minutes says nothing, since nothing is added and nothing is missing.
+// up to its fifteen minutes, by less than five. soon: one more round unlocks it. fast: the round was tapped through, so it did not count. A
+// clock already at fifteen minutes says nothing, since nothing is added and nothing is missing.
 export function playNews(events, e, rule = CONFIG.ROUNDS_TO_PLAY) {
   if (!e || !events) return null;
   const at = events.findIndex((x) => x === e || (x.type === e.type && x.at === e.at && x.moduleId === e.moduleId)); if (at < 0) return null;
@@ -111693,12 +111695,19 @@ export function playNews(events, e, rule = CONFIG.ROUNDS_TO_PLAY) {
   return null;
 }
 // What a child reads or hears over the games and pages. With time on the clock: how much. With none: how to get some, and nothing else.
-// what names what can be done there, 'play', 'color' or 'play or color'.
-export function playTimeWords(seconds, what = 'play') { return `You have ${inMinutes(seconds)} to ${what}.`; }
-export function playWaitWords(clock, what = 'play', grade = null, rule = CONFIG.ROUNDS_TO_PLAY) {
+// Play time is the one name for it, for a game and a page alike, as the round's own news calls it.
+export function playTimeWords(seconds) { return `You have ${inMinutes(seconds)} of play time.`; }
+export function playWaitWords(clock, grade = null, rule = CONFIG.ROUNDS_TO_PLAY) {
   const n = roundsLeftToPlay(clock, grade, rule); const rounds = n === 1 ? 'one round' : `${NUMBER_NAMES[n] || n} rounds`;
-  return `${clock.tapped ? `Take your time on ${rounds}` : `Finish ${rounds}`}, and you can ${what} again.`;
+  return `${clock.tapped ? `Take your time on ${rounds}` : `Finish ${rounds}`} to unlock play time.`;
 }
+// The two sides of Let's Play (Mikey, pass RB: "Instead of two separate let's color and let's play buttons, let's combine those into one
+// "Let's Play"  On that screen they can toggle on the top between games and coloring."). A student has the sides with something on them:
+// games when the list has any (for a young learner, when one is open), and coloring for a young learner. The switch shows only where there
+// are two, so nobody taps a side with nothing behind it. It opens on the side used last since sign-in, games the first time.
+export const PLAY_SIDES = [{ id: 'games', name: 'Games' }, { id: 'color', name: 'Coloring' }];
+export function playSidesFor({ games = false, coloring = false } = {}) { return PLAY_SIDES.filter((x) => (x.id === 'games' ? games : coloring)); }
+export function playSideShown(sides, last) { return (sides.find((x) => x.id === last) || sides[0] || { id: null }).id; }
 // The next lesson from the courses page, for the one tap beside those words: the course of the student's last round goes on where it can,
 // else the first open lesson of the courses the screen shows (nextCourseToStart). Null when nothing is open today.
 export function nextLessonFromHome(courses, statuses, events, now) {
@@ -112969,7 +112978,7 @@ export function recentReads(events, now = new Date()) {
 
 // ---------- Coloring pages from lessons (2026-09-24, Mikey) ----------
 // Given the lessons a student has passed, a way to ask whether a page's art exists, and the pages themselves
-// (COLOR_PAGES), this returns the picture ids to show in Let's Color, in the order the lessons were passed.
+// (COLOR_PAGES), this returns the picture ids to show on Let's Play's Coloring side, in the order the lessons were passed.
 export function lessonColorPages(passedIds, hasArt, pages) {
   return passedIds.filter((id) => pages[id] && hasArt(pages[id][0])).map((id) => `lesson-${id}`);
 }

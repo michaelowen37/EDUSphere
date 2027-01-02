@@ -158,7 +158,7 @@ ok('the classroom page no longer carries the coverage line', !t.includes('course
 await page.getByRole('button', { name: 'Open report' }).first().click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'educator-report');
 t = await text();
-ok('a new student starts on the lowest grade of their band', t.includes('pre-K 4 math') && !t.includes('Kindergarten') && !t.includes('third grade'));
+ok('a new student starts on the lowest grade of their band', t.includes('pre-K 4 courses') && !t.includes('Kindergarten') && !t.includes('third grade'));
 await page.getByRole('button', { name: /^Show other courses/ }).click();
 ok('other courses fold into grade dropdowns, earliest grade first', (await text()).indexOf('Kindergarten') < (await text()).indexOf('Grade 4') && (await page.getByRole('button', { name: 'Electives' }).count()) === 1);
 // Elective folds are titled by band, so the closed list never looks as if it skipped a grade (pass GY, Mikey).
@@ -750,8 +750,9 @@ ok('the summary never shows the storage id', !t.includes('s_1042'));
 { const t2 = await text(); const expectRule = (/reflection question/i.test(t2) && /Practice so far|ground to make up/i.test(t2)) || /Coloring breaks taken/.test(t2);
   ok('the summary carries short rules between its thoughts', !expectRule || (await page.locator('[data-summary-rule]').count()) >= 1); }
 // The mastered list sits centered inside its tinted box, shrunk to its longest line, with the bullets lined up on the left (pass GW, Mikey).
-{ const m = await page.evaluate(() => { const box = document.querySelector('[data-summary-list="mastered"]'); if (!box) return null; const ul = box.querySelector('ul'); const b = box.getBoundingClientRect(); const u = ul.getBoundingClientRect(); return { boxW: b.width, ulW: u.width, leftGap: u.left - b.left, rightGap: b.right - u.right, align: getComputedStyle(ul).textAlign }; });
-  ok('the mastered list is narrower than its box and centered, with left-aligned lines', !!m && m.ulW < m.boxW - 40 && Math.abs(m.leftGap - m.rightGap) < 4 && m.align === 'left'); }
+{ const m = await page.evaluate(() => { const box = document.querySelector('[data-summary-list="mastered"]'); if (!box) return null; const ul = box.querySelector('ul'); const b = box.getBoundingClientRect(); const u = ul.getBoundingClientRect(); return { boxW: b.width, ulW: u.width, leftGap: u.left - b.left, rightGap: b.right - u.right, align: getComputedStyle(ul).textAlign, wraps: [...ul.querySelectorAll('li')].some((li) => li.getBoundingClientRect().height > 1.5 * parseFloat(getComputedStyle(li).lineHeight)) }; });
+  // A line that names several courses can be longer than a phone is wide (pass RC); it wraps, and then the list is as wide as its box allows.
+  ok('the mastered list is narrower than its box and centered, with left-aligned lines', !!m && (m.wraps ? m.ulW <= m.boxW - 20 : m.ulW < m.boxW - 40) && Math.abs(m.leftGap - m.rightGap) < 4 && m.align === 'left'); }
 ok('assigned courses lead with the course name', t.includes('Assigned Now') && t.includes('KG - Math'));
 ok('courses are split into assigned and other', t.includes('Assigned Now') && t.includes('Show other courses'));
 // A course that needs a touch screen shows a small red i after its title instead of a tag; tapping it shows the warning (pass HA, Mikey).

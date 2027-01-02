@@ -258,10 +258,10 @@ ok('the coloring line still reads as before', (lines.find((x) => x.key === 'colo
     await page.evaluate(() => { window.__said = []; });
     const need = L.roundsToPlayFor(L.getCourse(FINISH).grade); const mods = L.getCourse(FINISH).modules.map((m) => m.id); const seen = [];
     await log([{ type: 'story_read', at: new Date(Date.now() - 9 * 86400000).toISOString(), moduleId: mods[0] }]);   // its story was read last week, since beside a story still to come the way waits for the story's end (an old day, so the shelf of heard stories below keeps its order)
-    for (let i = 0; i < need; i++) { await passRound(mods[0]); seen.push(await news()); if (i < need - 1) { await page.evaluate(() => { window.__said = []; }); await page.getByRole('button', { name: 'Back', exact: true }).first().click(); await screenIs('overview'); await page.waitForTimeout(400); } }
+    for (let i = 0; i < need; i++) { await passRound(mods[0]); await page.waitForFunction(() => { const n = document.querySelector('[data-play-news]'); return n && (window.__said || []).join(' ').includes(n.textContent.replace(/\u00a0/g, ' ')); }, null, { timeout: 8000 }).catch(() => {}); seen.push(await news()); if (i < need - 1) { await page.evaluate(() => { window.__said = []; }); await page.getByRole('button', { name: 'Back', exact: true }).first().click(); await screenIs('overview'); await page.waitForTimeout(400); } }
     const last = seen[need - 1]; const near = need > 1 ? seen[need - 2] : null;
     ok("a round that fills the play clock says You've unlocked 5 minutes of play time! in print and aloud, with one quiet way to the games under the larger way on, and the round before it says only that one more will do it (pass RB)", last.kind === 'unlocked' && last.words === "You've unlocked 5 minutes of play time!" && last.said.includes(last.words) && !!last.way && !!last.go && last.way.top >= last.go.bottom && last.way.h < last.go.h
-      && (!near || (near.kind === 'soon' && near.words === 'One more round unlocks play time.' && !near.way)), seen);
+      && (!near || (near.kind === 'soon' && near.words === 'One more round unlocks play time.' && !near.way)), [...seen].reverse());
     await page.locator('[data-play-shelf-way] button').click(); await screenIs('overview'); await settle(); await page.waitForTimeout(300);
     const landed = await page.evaluate(() => { const t = document.querySelector('[data-play-shelf]'); return { top: t && Math.round(t.getBoundingClientRect().top), open: document.querySelector('button[aria-label="Let\'s Play"]').getAttribute('aria-expanded'), side: document.querySelector('[data-fold-body]').getAttribute('data-fold-body'), games: [...document.querySelectorAll('[data-fold-body] button:not([disabled])')].length, screen: window.__eduTest.screen }; });
     ok("that way opens Let's Play on the side used last, here the pages, with its tiles to choose from, at the top of the page, and starts none of them (pass RB)", landed.side === 'color' && landed.open === 'true' && landed.games > 1 && landed.top !== null && landed.top >= 0 && landed.top < 200 && landed.screen === 'overview', landed);
@@ -496,10 +496,10 @@ await page.getByRole('button', { name: /S-56$/ }).first().click(); await page.wa
   ok("the book opens the course's next story, which reads itself aloud from its title on the self-reading page, with the same way home and no arrow", saidCs[0] === `${ST.MASTERY_STORIES[FINISH].title}.` && (await page.locator('[data-read-aloud-story="reward"][data-course-story-page]').count()) === 1 && (await page.getByLabel('Return Home').count()) === 1 && (await page.getByLabel('Keep going').count()) === 0 && (await page.getByRole('button', { name: 'Back to my courses' }).count()) === 0, saidCs.slice(0, 2));
   await settle(); await page.getByLabel('Return Home').click(); await page.waitForTimeout(900);
   const after = await screen();
-  // The celebration ends at home (pass MF, Mikey's answer to Q22), where the course the result named (Next: First Sounds and
-  // Letters) waits with its first lesson open to start, by the page's own statuses: finishing First Steps switches on the grade 1
+  // The celebration ends at home (pass MF, Mikey's answer to Q22), where the course the result named (Next: Numbers, Sizes and
+  // Time since pass RC, First Sounds and Letters until then) waits with its first lesson open to start, by the page's own statuses: finishing First Steps switches on the grade 1
   // Numbers course too, locked behind kindergarten, and that one must not be the course the result named.
-  const nextCourse = L.getCourse('first-sounds-pk'); const nextFirst = [...nextCourse.modules].sort((a, b) => a.order - b.order)[0];
+  const nextCourse = L.getCourse('counting-pk4'); const nextFirst = [...nextCourse.modules].sort((a, b) => a.order - b.order)[0];
   const landed = await page.evaluate(() => ({ module: window.__eduTest.moduleId, visible: window.__eduTest.visibleModuleIds() }));
   ok("the story's Return Home button goes home, where the next course's first lesson is open to start", after === 'overview' && landed.visible.includes(nextFirst.id), { after, landed });
   ok('the result had named that course, the first open one, never the locked course the finish switched on', t2.includes(`Next: ${L.titleCase(nextCourse.title)}.`), t2.slice(0, 200));
